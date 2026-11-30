@@ -57,13 +57,6 @@ export function LinksDesktop() {
           </NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink asChild>
-            <Link href="/game" className={navigationMenuTriggerStyle()}>
-              {t('navbar.game')}
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
           <NavigationMenuTrigger>{t('navbar.collections')}</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="grid gap-3 p-4 md:w-[520px] lg:w-[620px] lg:grid-cols-[.85fr_1fr]">
