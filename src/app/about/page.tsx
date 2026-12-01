@@ -66,7 +66,7 @@ export default function AboutPage() {
 
         {/* Partnerships section */}
         <section className="mt-16">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 items-center justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-8 items-center justify-items-center">
             <Link href="https://www.facebook.com/dora.isabel.batista" target="_blank" rel="noopener noreferrer" aria-label="Decorações do Rita">
               <Image
                 src="/parcerias/decoracoesdorita.jpg"
@@ -100,6 +100,15 @@ export default function AboutPage() {
                 alt="For The Culture"
                 width={200}
                 height={120}
+                className="h-16 w-auto object-contain rounded-md grayscale hover:grayscale-0 transition duration-300 ease-in-out"
+              />
+            </Link>
+            <Link href="https://www.instagram.com/bee.creative.nature/" target="_blank" rel="noopener noreferrer" aria-label="Bee Creative Nature">
+              <Image
+                src="/parcerias/beecreativenature.jpg"
+                alt="Bee Creative Nature"
+                width={150}
+                height={150}
                 className="h-16 w-auto object-contain rounded-md grayscale hover:grayscale-0 transition duration-300 ease-in-out"
               />
             </Link>

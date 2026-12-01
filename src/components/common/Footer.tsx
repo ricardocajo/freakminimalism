@@ -120,6 +120,15 @@ export const Footer = () => {
                 For The Culture
               </Link>
             </li>
+            <li className={liStyles}>
+              <Link
+                href="https://www.instagram.com/bee.creative.nature/"
+                target="_blank"
+                className={linkStyles}
+              >
+                Bee Creative Nature
+              </Link>
+            </li>
           </ul>
         </div>
       </nav>
