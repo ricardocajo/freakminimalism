@@ -41,8 +41,11 @@ export const AddToCart = ({
     };
 
     startTransition(() => {
-      addToCart(cartItem);
-      toast.success(t('cart.added_to_cart'), { duration: 1500 });
+      if (addToCart(cartItem)) {
+        toast.success(t('cart.added_to_cart'), { duration: 1500 });
+      } else {
+        toast.error(t('cart.limit_reached'));
+      }
     });
   }, [product, selectedColor, selectedSize, addToCart, t, i18n.language]);
 

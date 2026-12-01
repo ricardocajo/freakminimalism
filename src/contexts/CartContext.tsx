@@ -11,7 +11,8 @@ interface CartContextType {
   cart: CartItem[];
   totalItems: number;
   total: number;
-  addToCart: (item: CartItem) => void;
+  /** Returns false when the product is already at MAX_PER_PRODUCT. */
+  addToCart: (item: CartItem) => boolean;
   removeFromCart: (item: CartItem) => void;
   decrementQuantity: (item: CartItem) => void;
   emptyCart: () => void;
@@ -19,6 +20,14 @@ interface CartContextType {
 
 // Versioned schema so we can throw away old cart shapes when the type changes.
 const CART_STORAGE_KEY = "cart";
+
+// Units of one product (all its colours/sizes together) a cart may hold. The
+// checkout route applies the same limit per price ID; keep the two in step so
+// the cart never builds an order the server will refuse.
+export const MAX_PER_PRODUCT = 20;
+
+export const unitsOfProduct = (cart: CartItem[], productId: string) =>
+  cart.reduce((n, item) => (item._id === productId ? n + item.quantity : n), 0);
 const CART_SCHEMA_VERSION = 2;
 
 const sameVariant = (a: CartItem, b: CartItem) =>
@@ -31,7 +40,7 @@ const productById = new Map(products.map((p) => [p._id, p]));
 function reconcile(item: CartItem): CartItem | null {
   const product = productById.get(item._id);
   if (!product) return null; // discarded: product no longer exists in catalog
-  const qty = Math.max(1, Math.min(20, Number.isInteger(item.quantity) ? item.quantity : 1));
+  const qty = Math.max(1, Math.min(MAX_PER_PRODUCT, Number.isInteger(item.quantity) ? item.quantity : 1));
   // Prices come from the catalog, but sanity-check them anyway (negative or astronomically
   // large values would indicate a corrupted catalog entry rather than tampered storage).
   if (product.price < 0 || product.price > 10_000) return null;
@@ -112,18 +121,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     // Reconcile the incoming item against the catalog so a tampered call to
     // addToCart can't slip a fake price/name into the rendered cart.
     const reconciled = reconcile(item);
-    if (!reconciled) return;
+    if (!reconciled) return false;
+    if (unitsOfProduct(cart, reconciled._id) >= MAX_PER_PRODUCT) return false;
     setCart((prev) => {
+      // Re-checked against the latest state in case of rapid repeated clicks.
+      if (unitsOfProduct(prev, reconciled._id) >= MAX_PER_PRODUCT) return prev;
       const existing = prev.find((cartItem) => sameVariant(cartItem, reconciled));
       if (existing) {
         return prev.map((cartItem) =>
           sameVariant(cartItem, reconciled)
-            ? { ...cartItem, quantity: Math.min(20, cartItem.quantity + 1) }
+            ? { ...cartItem, quantity: Math.min(MAX_PER_PRODUCT, cartItem.quantity + 1) }
             : cartItem,
         );
       }
-      return [...prev, reconciled];
+      return [...prev, { ...reconciled, quantity: 1 }];
     });
+    return true;
   };
 
   const removeFromCart = (item: CartItem) => {

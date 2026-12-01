@@ -1,6 +1,6 @@
 {
-  "welcome": "Bem-vindo à Freak Minimalism!",
   "cart": {
+    "limit_reached": "Podes adicionar até 20 unidades de cada produto.",
     "title": "Carrinho",
     "added_to_cart": "Adicionado ao carrinho",
     "add_to_cart": "Adicionar ao carrinho",
@@ -34,19 +34,6 @@
     "groupWear": "Para Vestir",
     "groupCreations": "Criações"
   },
-  "values": {
-    "title": "Os Nossos Valores",
-    "list": [
-      { "value": "Qualidade" },
-      { "value": "Práticas Sustentáveis" },
-      { "value": "Design Intemporal" },
-      { "value": "Satisfação do Cliente" }
-    ]
-  },
-  "mission": {
-    "title": "A Nossa Missão",
-    "content": "Criar uma coleção de roupa minimalista que permita expressar o teu estilo pessoal mantendo uma aparência limpa e sofisticada."
-  },
   "search": {
     "placeholder": "Procurar Produtos...",
     "results": "Resultados da Pesquisa",
@@ -71,6 +58,7 @@
     "no_size_message": "Tens de selecionar um tamanho para guardar o produto"
   },
   "cartPage": {
+    "emailInvalid": "Este email não parece correto. Verifica-o ou deixa o campo vazio.",
     "title": "O TEU CARRINHO DE COMPRAS",
     "empty": {
       "title": "O TEU CARRINHO ESTÁ VAZIO",
@@ -97,31 +85,6 @@
     "care": "CUIDADOS",
     "youMightAlsoLike": "TAMBÉM PODERÁS GOSTAR DE...",
     "color": "Cor"
-  },
-  "customizePage": {
-    "title": "Personaliza o teu Pedido",
-    "description": "Na Freak Minimalism, entendemos que cada pessoa é única. Por isso, oferecemos um serviço de personalização para garantir que obtenhas exatamente o que desejas.",
-    "personalization": {
-      "title": "Opções de Personalização",
-      "options": [
-        "Bordado personalizado",
-        "Combinações de cores personalizadas",
-        "Ajustes de tamanho personalizados",
-        "Pedidos especiais"
-      ]
-    },
-    "howTo": {
-      "title": "Como Personalizar (Contactar através de)",
-      "steps": [
-        "WhatsApp. (+351 963 601 750)",
-        "Email",
-        "Instagram"
-      ]
-    },
-    "leadTime": {
-      "title": "Prazo de Entrega",
-      "description": "Os pedidos personalizados demoram aproximadamente 2-3 semanas a ser concluídos. Isto permite-nos garantir a mais alta qualidade e atenção aos detalhes."
-    }
   },
   "sizeGuidePage": {
     "title": "Guia de Tamanhos",
@@ -191,5 +154,16 @@
     "title": "Página não encontrada",
     "description": "A página que procuras não existe ou foi movida.",
     "button": "Voltar à loja"
+  },
+  "checkoutErrors": {
+    "invalid_promo": "Este código promocional não existe, expirou ou não se aplica a esta encomenda.",
+    "too_many_units": "Podes comprar até 20 unidades de cada produto por encomenda.",
+    "invalid_item": "Um produto do teu carrinho já não está disponível. Remove-o e tenta novamente.",
+    "empty_cart": "O teu carrinho está vazio."
+  },
+  "errorPage": {
+    "title": "Algo correu mal",
+    "description": "Houve um problema ao carregar esta página. Pode ser temporário, tenta novamente.",
+    "retry": "Tentar novamente"
   }
 }

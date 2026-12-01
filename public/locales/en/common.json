@@ -1,6 +1,6 @@
 {
-  "welcome": "Welcome to Freak Minimalism!",
   "cart": {
+    "limit_reached": "You can add up to 20 units of each product.",
     "title": "Cart",
     "added_to_cart": "Added to cart",
     "add_to_cart": "Add to cart",
@@ -34,19 +34,6 @@
     "groupWear": "To Wear",
     "groupCreations": "Creations"
   },
-  "values": {
-    "title": "Our Values",
-    "list": [
-      { "value": "Quality Craftsmanship" },
-      { "value": "Sustainable Practices" },
-      { "value": "Timeless Design" },
-      { "value": "Customer Satisfaction" }
-    ]
-  },
-  "mission": {
-    "title": "Our Mission",
-    "content": "To create a collection of minimalist clothing that allows you to express your personal style while maintaining a clean, sophisticated look."
-  },
   "search": {
     "placeholder": "Search Products...",
     "results": "Search Results",
@@ -71,6 +58,7 @@
     "no_size_message": "You have to select a size to save the product"
   },
   "cartPage": {
+    "emailInvalid": "This email doesn't look right. Check it, or leave it empty.",
     "title": "YOUR SHOPPING CART",
     "empty": {
       "title": "YOUR CART IS EMPTY",
@@ -97,31 +85,6 @@
     "care": "CARE",
     "youMightAlsoLike": "YOU MIGHT ALSO LIKE...",
     "color": "Color"
-  },
-  "customizePage": {
-    "title": "Customize Your Order",
-    "description": "At Freak Minimalism, we understand that every individual is unique. That's why we offer a customization service to ensure you get exactly what you want.",
-    "personalization": {
-      "title": "Personalization Options",
-      "options": [
-        "Custom text embroidery",
-        "Custom color combinations",
-        "Custom sizing adjustments",
-        "Special requests"
-      ]
-    },
-    "howTo": {
-      "title": "How to Customize (Contact us by)",
-      "steps": [
-        "WhatsApp. (+351 963 601 750)",
-        "Email",
-        "Instagram"
-      ]
-    },
-    "leadTime": {
-      "title": "Lead Time",
-      "description": "Custom orders take approximately 2-3 weeks to complete. This allows us to ensure the highest quality and attention to detail."
-    }
   },
   "sizeGuidePage": {
     "title": "Size Guide",
@@ -191,5 +154,16 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
     "button": "Back to the shop"
+  },
+  "checkoutErrors": {
+    "invalid_promo": "This promo code doesn't exist, has expired or doesn't apply to this order.",
+    "too_many_units": "You can buy up to 20 units of each product per order.",
+    "invalid_item": "A product in your cart is no longer available. Remove it and try again.",
+    "empty_cart": "Your cart is empty."
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "There was a problem loading this page. It may be temporary, please try again.",
+    "retry": "Try again"
   }
 }

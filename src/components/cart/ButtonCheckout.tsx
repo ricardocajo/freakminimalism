@@ -11,9 +11,14 @@ interface ButtonCheckoutProps {
   promoCode?: string;
   freakCardEmail?: string;
   freakCardUserId?: string;
+  /** Blocks checkout, e.g. while the FREAK CARD email is invalid. */
+  disabled?: boolean;
 }
 
-export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCardUserId }: ButtonCheckoutProps) => {
+// Error codes the checkout route returns with a 4xx, each with its own message.
+const KNOWN_ERRORS = ["invalid_promo", "too_many_units", "invalid_item", "empty_cart"];
+
+export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCardUserId, disabled }: ButtonCheckoutProps) => {
   const [isPending, startTransition] = useTransition();
   const { t } = useTranslation();
 
@@ -25,6 +30,11 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
         body: JSON.stringify({ cartItems, promoCode, freakCardEmail, freakCardUserId }),
       });
       if (!res.ok) {
+        const { error } = await res.json().catch(() => ({ error: undefined }));
+        if (KNOWN_ERRORS.includes(error)) {
+          toast.error(t(`checkoutErrors.${error}`));
+          return;
+        }
         throw new Error(`Checkout failed (${res.status})`);
       }
       const { url } = await res.json();
@@ -41,7 +51,7 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
   return (
     <button
       onClick={() => startTransition(handleCheckout)}
-      disabled={isPending}
+      disabled={isPending || disabled}
       className="w-full bg-black text-white py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {isPending ? <Loader height={20} width={20} /> : t("cartPage.checkout")}

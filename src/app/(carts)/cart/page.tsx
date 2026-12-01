@@ -1,6 +1,7 @@
 "use client";
 
-import { useCart } from "@/contexts/CartContext";
+import { useCart, MAX_PER_PRODUCT, unitsOfProduct } from "@/contexts/CartContext";
+import { isValidEmail } from "@/lib/email";
 import { CartItem } from "@/contexts/CartContext";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -36,6 +37,10 @@ export default function CartPage() {
   const { t, i18n } = useTranslation();
   const [promoCode, setPromoCode] = useState<string>("");
   const [freakCardEmail, setFreakCardEmail] = useState<string>("");
+  const emailInvalid = freakCardEmail !== "" && !isValidEmail(freakCardEmail);
+  // Shown once the field loses focus, not on every keystroke while typing.
+  const [emailTouched, setEmailTouched] = useState(false);
+  const showEmailError = emailInvalid && emailTouched;
   // Signed-in FREAK CARD member, if the card app left an identity cookie on the
   // shared parent domain. Lets us attribute points without asking them to retype.
   const [member, setMember] = useState<FreakCardMember | null>(null);
@@ -157,7 +162,9 @@ export default function CartPage() {
                     <button
                       aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
-                      className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary"
+                      disabled={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT}
+                      title={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT ? t("cart.limit_reached") : undefined}
+                      className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary disabled:opacity-40 disabled:hover:text-[#A1A1A1]"
                     >
                       +
                     </button>
@@ -179,7 +186,9 @@ export default function CartPage() {
                     <button
                       aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
-                      className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary"
+                      disabled={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT}
+                      title={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT ? t("cart.limit_reached") : undefined}
+                      className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary disabled:opacity-40 disabled:hover:text-[#A1A1A1]"
                     >
                       +
                     </button>
@@ -243,8 +252,16 @@ export default function CartPage() {
                   className="flex-1 bg-transparent border border-border-primary rounded px-3 py-2 text-sm placeholder:text-[#777] focus:outline-none focus:border-border-secondary"
                   aria-label={i18n.language === 'pt' ? 'Email FREAK CARD' : 'FREAK CARD email'}
                   autoComplete="email"
+                  onBlur={() => setEmailTouched(true)}
+                  aria-invalid={showEmailError}
+                  aria-describedby={showEmailError ? "fc-email-error" : undefined}
                 />
               </div>
+              {showEmailError && (
+                <p id="fc-email-error" className="text-xs text-[#ff6b6b] px-1">
+                  {t("cartPage.emailInvalid")}
+                </p>
+              )}
               <a
                 href="https://cliente.freak-minimalism.com/login.html"
                 className="text-xs underline opacity-60 hover:opacity-100 px-1"
@@ -269,6 +286,7 @@ export default function CartPage() {
                 promoCode={promoCode && PROMO_RE.test(promoCode) ? promoCode : undefined}
                 freakCardEmail={member?.email || freakCardEmail || undefined}
                 freakCardUserId={member?.id}
+                disabled={!member && emailInvalid}
               />
             </div>
           </div>
