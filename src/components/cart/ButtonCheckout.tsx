@@ -4,6 +4,7 @@ import { useCallback, useTransition } from "react";
 import { Loader } from "../common/Loader";
 import { toast } from "sonner";
 import { CartItem } from "@/contexts/CartContext";
+import { useTranslation } from "react-i18next";
 
 interface ButtonCheckoutProps {
   cartItems: CartItem[];
@@ -14,6 +15,7 @@ interface ButtonCheckoutProps {
 
 export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCardUserId }: ButtonCheckoutProps) => {
   const [isPending, startTransition] = useTransition();
+  const { t } = useTranslation();
 
   const handleCheckout = useCallback(async () => {
     try {
@@ -32,9 +34,9 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
       window.location.href = url;
     } catch (error) {
       console.error("Error creating checkout session:", error);
-      toast.error("Failed to create checkout session");
+      toast.error(t("cartPage.checkoutError"));
     }
-  }, [cartItems, promoCode, freakCardEmail, freakCardUserId]);
+  }, [cartItems, promoCode, freakCardEmail, freakCardUserId, t]);
 
   return (
     <button
@@ -42,7 +44,7 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
       disabled={isPending}
       className="w-full bg-black text-white py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
     >
-      {isPending ? <Loader height={20} width={20} /> : "Checkout"}
+      {isPending ? <Loader height={20} width={20} /> : t("cartPage.checkout")}
     </button>
   );
 };

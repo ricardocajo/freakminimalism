@@ -75,13 +75,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const hydrated = useRef(false);
 
-  // Hydrate from localStorage once on mount. Using a ref prevents the
-  // persist effect from writing the empty default before hydration.
-  useEffect(() => {
-    setCart(loadInitialCart());
-    hydrated.current = true;
-  }, []);
-
+  // Persist. Declared before the hydrate effect on purpose: effects run in
+  // order, so on mount this one sees hydrated === false and skips writing the
+  // empty default over the saved cart.
   useEffect(() => {
     if (!hydrated.current) return;
     try {
@@ -95,6 +91,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
     }
   }, [cart]);
+
+  // Hydrate from localStorage once on mount.
+  useEffect(() => {
+    setCart(loadInitialCart());
+    hydrated.current = true;
+  }, []);
+
+  // Keep several open tabs in step: without this, the last tab to change the
+  // cart silently overwrites what the others added.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CART_STORAGE_KEY) setCart(loadInitialCart());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const addToCart = (item: CartItem) => {
     // Reconcile the incoming item against the catalog so a tampered call to

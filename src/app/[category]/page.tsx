@@ -1,5 +1,6 @@
 import { Products } from "@/components/products/Products";
-import { getCategoryProducts } from "../actions";
+import { notFound } from "next/navigation";
+import { getCategoryProducts, isKnownCategory } from "../actions";
 import ProductSkeleton from "@/components/skeletons/ProductSkeleton";
 import { Suspense } from "react";
 
@@ -11,6 +12,7 @@ const capitalizeFirstLetter = (s: string) => s.charAt(0).toUpperCase() + s.slice
 
 export async function generateMetadata({ params }: Props) {
   const { category } = await params;
+  if (!isKnownCategory(category)) return {};
   const capitalized = capitalizeFirstLetter(category);
 
   return {
@@ -26,6 +28,7 @@ const CategoryProducts = ({ category }: { category: string }) => {
 
 const CategoryPage = async ({ params }: Props) => {
   const { category } = await params;
+  if (!isKnownCategory(category)) notFound();
   return (
     <section>
       <Suspense fallback={<ProductSkeleton extraClassname="" numberProducts={6} />}>

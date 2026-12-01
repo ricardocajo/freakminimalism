@@ -54,7 +54,7 @@ export default function DeliveryPage() {
   ];
 
   return (
-    <main className="flex flex-col gap-12 max-w-5xl mx-auto px-4 py-8">
+    <div className="flex flex-col gap-12 max-w-5xl mx-auto px-4 py-8">
       <header className="space-y-3">
         <h1 className="text-3xl font-bold">{translations.title}</h1>
         <p className="text-lg text-[#A1A1A1] max-w-2xl">{translations.description}</p>
@@ -85,6 +85,6 @@ export default function DeliveryPage() {
         <h2 className="text-xl font-semibold mb-3">{translations.tracking.title}</h2>
         <p className="text-[#A1A1A1]">{translations.tracking.description}</p>
       </section>
-    </main>
+    </div>
   );
 }

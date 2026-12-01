@@ -29,7 +29,7 @@ export function LanguageSelector() {
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger className="flex items-center px-3 py-1.5 rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
+      <DropdownMenuTrigger className="flex items-center px-3 py-1.5 rounded-md transition-colors hover:bg-white/10">
         <div className="w-6 h-6">
           <Image
             src={`/images/flags/${currentLocale === 'pt' ? 'pt' : 'uk'}.svg`}

@@ -86,7 +86,11 @@
       "label": "Tem um código promocional?",
       "placeholder": "Insira o código promocional"
     },
-    "checkout": "Continuar"
+    "checkout": "Continuar",
+    "checkoutError": "Não foi possível iniciar o pagamento. Tenta novamente.",
+    "remove": "Remover artigo",
+    "increase": "Aumentar quantidade",
+    "decrease": "Diminuir quantidade"
   },
   "productDetails": {
     "composition": "COMPOSIÇÃO",
@@ -182,5 +186,10 @@
     "title": "Pagamento efetuado com sucesso!",
     "description": "Obrigado pela tua compra. Vais ser redirecionado para a página inicial em breve.",
     "toast": "Pagamento efetuado! A tua encomenda foi recebida."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "A página que procuras não existe ou foi movida.",
+    "button": "Voltar à loja"
   }
 }

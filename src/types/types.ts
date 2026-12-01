@@ -33,5 +33,4 @@ export interface CartItem {
   size: string;
   image: string;
   quantity: number;
-  stripePriceId?: string;
 }

@@ -108,7 +108,7 @@ export default function SizeGuidePage() {
   }
 
   return (
-    <main className="flex flex-col gap-12">
+    <div className="flex flex-col gap-12">
       <h1 className="text-2xl font-bold">{translations.title}</h1>
       <div className="max-w-2xl">
         <p className="text-lg mb-6">
@@ -149,6 +149,6 @@ export default function SizeGuidePage() {
           })}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SingleProduct } from "@/components/products/SingleProduct";
 import { Products } from "@/components/products/Products";
-import { getProduct, getRandomProducts, products } from "@/app/actions";
+import { getProduct, getRandomProducts, productHref, products } from "@/app/actions";
 import { YouMightAlsoLikeHeading } from "./YouMightAlsoLike";
 
 interface ProductPageProps {
@@ -32,6 +32,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return {
     title: name,
     description: description || undefined,
+    // The [category] segment is cosmetic, so one product is reachable under
+    // many URLs; point search engines at the one the site links to.
+    alternates: { canonical: productHref(id) },
     // Internal test products are reachable by direct URL so we can run real
     // checkouts against them — they must never end up in a search index.
     ...(product.categories.includes("test")

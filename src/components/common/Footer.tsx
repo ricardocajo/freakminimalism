@@ -50,7 +50,9 @@ export const Footer = () => {
                 />
               </Link>
             ))}
-            <span className="flex items-center text-sm text-[#A1A1A1]">
+            {/* The page is prerendered at build time, so after New Year the
+              * built year can differ from the visitor's clock until redeploy. */}
+            <span className="flex items-center text-sm text-[#A1A1A1]" suppressHydrationWarning>
               &copy; {new Date().getFullYear()}
             </span>
             <span className="flex items-center text-sm text-[#A1A1A1] mt-2">

@@ -8,7 +8,6 @@ import { Footer } from "@/components/common/Footer";
 import { Navbar } from "@/components/common/Navbar";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Providers from "./Providers";
 import { Toaster } from "sonner";
 
 const quicksand = Quicksand({
@@ -18,6 +17,8 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
+  // Resolves relative canonical URLs (product pages) to absolute ones.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://freak-minimalism.com"),
   title: {
     default: "Freak Minimalism",
     template: "%s | Freak Minimalism",
@@ -36,18 +37,16 @@ export default function RootLayout({
       <body className={quicksand.className} style={{ minHeight: "100vh" }}>
         <I18nProvider>
           <CartProvider>
-            <Providers>
-              {/* Navbar reads useSearchParams() — Next 14.2+ requires a
-                * Suspense boundary so static prerender can bail out cleanly. */}
-              <Suspense fallback={null}>
-                <Navbar />
-              </Suspense>
-              <main className="pointer-events-auto">{children}</main>
-              <Toaster position="top-right" />
-              <Analytics />
-              <SpeedInsights />
-              <Footer />
-            </Providers>
+            {/* Navbar reads useSearchParams() — Next 14.2+ requires a
+              * Suspense boundary so static prerender can bail out cleanly. */}
+            <Suspense fallback={null}>
+              <Navbar />
+            </Suspense>
+            <main className="pointer-events-auto">{children}</main>
+            <Toaster position="top-right" />
+            <Analytics />
+            <SpeedInsights />
+            <Footer />
           </CartProvider>
         </I18nProvider>
       </body>

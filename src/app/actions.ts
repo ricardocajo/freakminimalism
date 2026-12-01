@@ -21,9 +21,27 @@ const categorySlugAlias: Record<string, string> = {
   handcraft: "artesanato",
 };
 
-export const getCategoryProducts = (category: string) => {
+// Categories the menu links to. They stay valid pages (an empty grid) even if
+// every product in them sells out, so a menu link never turns into a 404.
+const menuCategories = ["3dworks", "accessories", "art", "artesanato", "hats", "kids", "man", "parcerias", "woman"];
+
+const resolveCategory = (category: string) => {
   const slug = category.replace("category-", "").toLowerCase();
-  const resolved = categorySlugAlias[slug] ?? slug;
+  return categorySlugAlias[slug] ?? slug;
+};
+
+// Anything else under /[category] is a typo or a made-up URL and should 404
+// instead of rendering an empty "category" that search engines index.
+export const isKnownCategory = (category: string) => {
+  const resolved = resolveCategory(category);
+  return (
+    menuCategories.includes(resolved) ||
+    products.some((product) => product.categories.some((cat) => cat.toLowerCase() === resolved))
+  );
+};
+
+export const getCategoryProducts = (category: string) => {
+  const resolved = resolveCategory(category);
   // Mixed as well: even a single family reads better with its sub-groups
   // spread out.
   return mixProducts(

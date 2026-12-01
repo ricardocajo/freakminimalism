@@ -5,7 +5,10 @@ import ProductSkeleton from "@/components/skeletons/ProductSkeleton";
 
 const Home = async () => {
   return (
-    <main>
+    <div>
+      {/* Visually hidden: the home page has no visible title, but search
+        * engines and screen readers expect one <h1>. */}
+      <h1 className="sr-only">Freak Minimalism — roupa e acessórios minimalistas</h1>
       {/* Top tagline bar */}
       <section className="py-2 text-center">
         <span className="text-sm text-[#A1A1A1]">◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑</span>
@@ -16,7 +19,7 @@ const Home = async () => {
           <AllProducts />
         </Suspense>
       </section>
-    </main>
+    </div>
   );
 };
 

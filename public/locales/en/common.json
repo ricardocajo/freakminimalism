@@ -86,7 +86,11 @@
       "label": "Have a promo code?",
       "placeholder": "Enter promo code"
     },
-    "checkout": "Continue"
+    "checkout": "Continue",
+    "checkoutError": "Could not start the payment. Please try again.",
+    "remove": "Remove item",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity"
   },
   "productDetails": {
     "composition": "COMPOSITION",
@@ -182,5 +186,10 @@
     "title": "Payment successful!",
     "description": "Thank you for your purchase. You will be redirected to the home page shortly.",
     "toast": "Payment successful! Your order has been placed."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "button": "Back to the shop"
   }
 }

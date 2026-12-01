@@ -38,7 +38,6 @@ export const AddToCart = ({
       size: selectedSize,
       image: product.images[0],
       quantity: 1,
-      stripePriceId: product._id // Using product ID as stripePriceId for now
     };
 
     startTransition(() => {

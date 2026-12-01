@@ -61,9 +61,17 @@ const SuccessHandler = ({ onValid }: { onValid: () => void }) => {
     }
 
     toast.success(t("successPage.toast"));
+  }, [router, emptyCart, searchParams, onValid, t]);
+
+  // Kept out of the guarded effect above: that one re-runs (and would cancel
+  // this timer) when the language switches from PT to EN shortly after load,
+  // and its `handled` guard would then stop the redirect from being rescheduled.
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (!sessionId || !STRIPE_SESSION_ID_RE.test(sessionId)) return;
     const redirect = setTimeout(() => router.push("/"), 3000);
     return () => clearTimeout(redirect);
-  }, [router, emptyCart, searchParams, onValid, t]);
+  }, [router, searchParams]);
 
   return null;
 };

@@ -246,9 +246,11 @@ export default function CustomizePage() {
       setFrontAreaId(DEFAULT_FRONT_AREA_ID);
       setBackAreaId("");
       setSimpleSide("Frente");
-      // Fabric weight belongs to the previous product (e.g. T-shirt 150 g/m²);
-      // the image effect sets the right default for products that have one.
-      setDensity(null);
+      // Fabric weight belongs to the previous product (e.g. T-shirt 150 g/m²).
+      // Set the new product's default here rather than in the image effect:
+      // changing `density` there re-ran the effect and fetched the list twice.
+      const [, cat, model] = (sub?.path ?? "").split("/").filter(Boolean);
+      setDensity(isModelWithDensity(cat, model) ? (model === "POLO" ? "240" : "150") : null);
     }
     setSelectedSubcategory(sub);
   };
@@ -626,7 +628,7 @@ export default function CustomizePage() {
   const labelBase = "block text-sm font-medium text-[#D4D4D4] mb-1";
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-6xl">
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
       <h1 className="text-3xl font-bold mb-8 text-center">Personalização</h1>
 
       <div className="flex flex-col md:flex-row gap-8">
@@ -1044,6 +1046,6 @@ export default function CustomizePage() {
           )}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

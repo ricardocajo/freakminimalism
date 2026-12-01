@@ -124,18 +124,18 @@ When a product sells out and leaves the catalogue, archive it in Stripe
 - Persisted to `localStorage` key `"cart"`
 - Variant identity: `_id + color + size` (the `sameVariant` helper). A product can appear multiple times if it has different color/size selections.
 - `decrementQuantity` takes a full `CartItem` object, not just an ID.
-- Hydration race fixed with a `useRef(false)` flag — the persist effect skips the first render before localStorage has been read.
+- Hydration race fixed with a `useRef(false)` flag. The persist effect is declared *before* the hydrate effect so it runs first on mount and skips writing the empty default; keep that order. A `storage` listener keeps several open tabs in sync.
 
 ## Routing & Categories
 
-URL slugs are mapped to category tags in [src/app/actions.ts](src/app/actions.ts) via `categorySlugAlias`. Currently: `/partnerships` → `parcerias`, `/handcraft` → `artesanato`. Add new aliases here when the URL name differs from the category tag in `products.ts`.
+URL slugs are mapped to category tags in [src/app/actions.ts](src/app/actions.ts) via `categorySlugAlias`. Unknown slugs 404 (`isKnownCategory`); categories linked from the menu are listed in `menuCategories` so they stay valid pages even when they sell out — add new menu categories there too. Currently: `/partnerships` → `parcerias`, `/handcraft` → `artesanato`. Add new aliases here when the URL name differs from the category tag in `products.ts`.
 
 The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (Stripe price ID) only. `generateStaticParams` pre-renders every product page at build time.
 
 ## i18n
 
 - Config: [src/i18n.ts](src/i18n.ts) — translations are bundled (not fetched at runtime)
-- Locale files: `public/locales/en/translation.json` and `public/locales/pt/translation.json`
+- Locale files: `public/locales/en/common.json` and `public/locales/pt/common.json`
 - First render is always Portuguese (server and client) so hydration matches; `I18nProvider` switches to the saved/browser language once the page has loaded and is idle, and saves later changes to `localStorage` (`i18nextLng`). Switching earlier makes the streamed Suspense boundaries (Navbar, product grid) fail hydration.
 - `useTranslation()` can only be used in client components. Server components must use English fallbacks or extract translated parts into small `"use client"` child components (see `YouMightAlsoLike.tsx` pattern).
 - The `Navbar` is wrapped in `<Suspense>` in layout.tsx because it uses `useSearchParams()` (required since Next 14.2).
@@ -153,7 +153,7 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 - The home page (`/`) has no hero: the tagline bar sits directly above the product grid so products show first on desktop and mobile. (The storefront photo/address block was removed on purpose; `public/images/storefront.webp` is kept if it's ever wanted back.)
 - Customize page: the green print-area box over the product photo comes from `printProfileFor(cat, model)` in `customize/data.ts`. Each profile (adult, Queen, Kid, trousers, hat) has its own areas (mm at size M, position as % of the square supplier photo) and an mm→% scale; sized profiles grow with S–XL. Kid Snapback/Fraser/Panama use the hat profile. Single-photo products (Hood, Sweat, Zipp, Hooded Kids, Zipp Kids) have no back photo: the arrows flip to an approximate back (front photo blurred, badge "vista aproximada") so back areas can still be shown.
 - Customize colour picker shows swatches whose colours come from `customize/swatches.json`, sampled from the photos by `scripts/build-color-swatches.mjs`. **After adding or replacing photos in `public/images/personalizar/`, first run `node scripts/darken-personalizar-photos.mjs` (black background, removes the supplier logo, shrinks to 1600px; preview with `--out DIR`, check any photos it lists as suspicious), then `npm run swatches`** (a colour without an entry shows a striped placeholder). Photos in front/side/back folders must be named `<Model>_<Colour>_Front|Side|Back.jpg` (or `_F/_L/_C`); a misnamed front photo isn't found by the page.
-- Cart icon is a PNG shopping bag (`/images/cart.png`). Keep it; use `drop-shadow` for polish.
+- Cart icon is a PNG shopping bag (`/carrinho.png`). Keep it; use `drop-shadow` for polish.
 - Color scheme: dark site, all new UI should follow dark theme conventions.
 
 ## Supabase / FREAK CARD Integration
@@ -192,7 +192,7 @@ After editing `package.json` (e.g. bumping `stripe` version), run `npm install` 
 
 ## Known Limitations / Non-Issues
 
-- 5 `npm audit` moderate vulnerabilities remain — all are `postcss` in Next's internal dependency tree, unfixable without a Next upstream fix. Not a concern.
+- `npm audit` flags `i18next` (moderate, prototype issue when merging untrusted resources). Translations are bundled, so it doesn't apply here; the fix is a major version bump (i18next 27).
 - No image optimization beyond Next's built-in `<Image>` — Vercel free tier has limited optimization quota, so some images use plain `<img>` tags intentionally.
 - No database — product catalog changes require editing `src/data/products.ts` and redeploying.
 

@@ -7,20 +7,26 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
-import { productHref } from "@/app/actions";
+import { getProduct, productHref } from "@/app/actions";
+import { resolveLang } from "@/libs/utils";
 import { readMemberCookie, clearMemberCookie, type FreakCardMember } from "@/lib/freakCard";
 
 const ButtonCheckout = dynamic(
   () => import("@/components/cart/ButtonCheckout"),
   {
     ssr: false,
-    loading: () => (
-      <p className="flex items-center justify-center w-full h-full text-sm">
-        Continue
-      </p>
-    ),
+    loading: () => <CheckoutPlaceholder />,
   }
 );
+
+function CheckoutPlaceholder() {
+  const { t } = useTranslation();
+  return (
+    <p className="flex items-center justify-center w-full h-full text-sm">
+      {t("cartPage.checkout")}
+    </p>
+  );
+}
 
 // Promo codes are uppercase alphanumeric, 3-20 chars — reject anything else before hitting the API.
 const PROMO_RE = /^[A-Z0-9]{3,20}$/;
@@ -69,9 +75,13 @@ export default function CartPage() {
             </Link>
           </div>
         ) : (
-          cart.map((item: CartItem) => (
+          cart.map((item: CartItem) => {
+            // The stored name is whatever language was active when it was added;
+            // read it from the catalogue so it follows the language and renames.
+            const name = getProduct(item._id)?.translations[resolveLang(i18n.language)].name ?? item.name;
+            return (
             <div
-              key={item._id}
+              key={`${item._id}|${item.color}|${item.size}`}
               className="flex justify-between border border-solid border-border-primary rounded-md overflow-hidden flex-row sm:flex-col"
             >
               <Link
@@ -81,7 +91,7 @@ export default function CartPage() {
                 <div className="relative w-full h-32 sm:h-48">
                   <Image
                     src={item.image}
-                    alt={item.name}
+                    alt={name}
                     className="object-cover brightness-90"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -91,10 +101,10 @@ export default function CartPage() {
               <div className="w-6/12 sm:w-full flex justify-between flex-col gap-2.5 p-3.5 bg-background-secondary z-10">
                 <div className="flex justify-between w-full">
                   <Link href={productHref(item._id)} className="w-10/12">
-                    <h2 className="text-sm font-semibold truncate">{item.name}</h2>
+                    <h2 className="text-sm font-semibold truncate">{name}</h2>
                   </Link>
                   <button
-                    aria-label="Delete item"
+                    aria-label={t("cartPage.remove")}
                     onClick={() => removeFromCart(item)}
                     className="transition-all hover:text-white"
                   >
@@ -135,6 +145,7 @@ export default function CartPage() {
                 <div className="flex items-center justify-between sm:hidden">
                   <div className="flex bg-black w-min">
                     <button
+                      aria-label={t("cartPage.decrease")}
                       onClick={() => decrementQuantity(item)}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-l text-[#A1A1A1] transition-all hover:text-white border-border-primary"
                     >
@@ -144,17 +155,19 @@ export default function CartPage() {
                       {item.quantity}
                     </span>
                     <button
+                      aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary"
                     >
                       +
                     </button>
                   </div>
-                  <div className="text-sm">{(item.price * item.quantity).toFixed(2)}€</div>
+                  <div className="text-sm">{((item.discountPrice ?? item.price) * item.quantity).toFixed(2)}€</div>
                 </div>
                 <div className="items-center justify-between hidden sm:flex">
                   <div className="flex bg-black w-min">
                     <button
+                      aria-label={t("cartPage.decrease")}
                       onClick={() => decrementQuantity(item)}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-l text-[#A1A1A1] transition-all hover:text-white border-border-primary"
                     >
@@ -164,6 +177,7 @@ export default function CartPage() {
                       {item.quantity}
                     </span>
                     <button
+                      aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary"
                     >
@@ -177,7 +191,8 @@ export default function CartPage() {
                 </div>
               </div>
             </div>
-          ))
+            );
+          })
         )}
         <div className="fixed left-[50%] translate-x-[-50%] bottom-4 pb-[env(safe-area-inset-bottom)] w-[90%] z-10 sm:w-[420px] rounded-xl overflow-hidden flex flex-col bg-black border border-solid border-border-primary h-min">
           <div className="flex items-center gap-2 p-2.5 border-b border-border-primary bg-background-secondary">

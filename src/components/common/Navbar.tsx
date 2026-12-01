@@ -62,6 +62,9 @@ export const Navbar = () => {
         className={`fixed top-0 left-0 h-screen w-full bg-background-secondary py-6 px-3.5 xs:px-6 transition ease duration-200 z-20 ${
           isHeaderOpen ? "translate-x-0" : "translate-x-hide"
         }`}
+        // Off-screen but still in the DOM: inert keeps its links out of the
+        // Tab order and away from screen readers while it is closed.
+        inert={!isHeaderOpen}
       >
         <ul className="flex justify-between text-sm gap-9">
           <li>
