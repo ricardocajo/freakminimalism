@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
 import { AlertTriangle, ChevronLeft, ChevronRight, Info, MessageCircle } from "lucide-react";
 import {
   CATEGORIES,
@@ -13,7 +14,6 @@ import {
   PrintProfile,
   PrintSide,
   Subcategory,
-  VIEW_LABEL_PT,
   VIEW_ORDER,
   VIEW_TO_SIDE,
   View,
@@ -98,19 +98,20 @@ const ColorSwatches = ({
   value: string | null;
   onChange: (value: string) => void;
 }) => {
+  const { t } = useTranslation();
   const current = options.find((o) => o.value === value);
   return (
     <div>
       <p className="block text-sm font-medium text-[#D4D4D4] mb-2">
-        Cor
+        {t("customize.color")}
         {current ? <span className="ml-2 font-normal text-[#A1A1A1]">{current.label}</span> : null}
       </p>
       {options.length === 0 ? (
-        <p className="text-sm text-[#7F7F7F]">Sem cores disponíveis</p>
+        <p className="text-sm text-[#7F7F7F]">{t("customize.noColors")}</p>
       ) : (
         <div
           role="radiogroup"
-          aria-label="Cor"
+          aria-label={t("customize.color")}
           className="grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] justify-items-center gap-2.5"
         >
           {options.map((o) => {
@@ -158,19 +159,22 @@ const AreaSelect = ({
   size: string;
   className: string;
   onChange: (id: string) => void;
-}) => (
-  <select className={className} value={value} onChange={(e) => onChange(e.target.value)}>
-    <option value="">Sem bordado {side === "Frente" ? "na frente" : "nas costas"}</option>
-    {profile.areas.filter((a) => a.side === side).map((a) => {
-      const mm = printAreaMm(profile, a, size);
-      return (
-        <option key={a.id} value={a.id}>
-          {a.label} — {mm.width} × {mm.height} mm
-        </option>
-      );
-    })}
-  </select>
-);
+}) => {
+  const { t } = useTranslation();
+  return (
+    <select className={className} value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="">{t(side === "Frente" ? "customize.noEmbroideryFront" : "customize.noEmbroideryBack")}</option>
+      {profile.areas.filter((a) => a.side === side).map((a) => {
+        const mm = printAreaMm(profile, a, size);
+        return (
+          <option key={a.id} value={a.id}>
+            {t(`customize.areas.${a.id}`, { defaultValue: a.label })} — {mm.width} × {mm.height} mm
+          </option>
+        );
+      })}
+    </select>
+  );
+};
 
 // Main page ---------------------------------------------------------------
 
@@ -181,6 +185,12 @@ const flipSide = (side: PrintSide): PrintSide => (side === "Frente" ? "Trás" : 
 const DEFAULT_CATEGORY_INDEX = CATEGORIES.findIndex((c) => c.name === "King");
 
 export default function CustomizePage() {
+  const { t } = useTranslation();
+  // Category, model, side and size names are kept in Portuguese internally (the
+  // WhatsApp message to the shop uses them as-is); only what's shown is translated.
+  const nameLabel = (name: string) => t(`customize.names.${name}`, { defaultValue: name });
+  const sideLabel = (side: PrintSide) => t(`customize.sides.${side}`, { defaultValue: side });
+  const sizeLabel = (size: string) => t(`customize.sizes.${size}`, { defaultValue: size });
   // Open on King → T-Shirt so the photo and print area are visible straight away.
   const [selectedCategory, setSelectedCategory] = useState<number | null>(
     DEFAULT_CATEGORY_INDEX >= 0 ? DEFAULT_CATEGORY_INDEX : null,
@@ -233,9 +243,15 @@ export default function CustomizePage() {
   const backArea = resolveArea("Trás", backAreaId);
   const chosenAreas = [frontArea, backArea].filter((a): a is PrintArea => Boolean(a));
   const areaMm = (area: PrintArea) => printAreaMm(profile, area, selectedSize);
+  // Portuguese, for the WhatsApp message to the shop.
   const areaText = (area: PrintArea) => {
     const mm = areaMm(area);
     return `${area.side} — ${area.label} (${mm.width} × ${mm.height} mm)`;
+  };
+  // In the visitor's language, for the page.
+  const areaLabel = (area: PrintArea) => {
+    const mm = areaMm(area);
+    return `${sideLabel(area.side)} — ${t(`customize.areas.${area.id}`, { defaultValue: area.label })} (${mm.width} × ${mm.height} mm)`;
   };
 
   // Switching product resets the per-product fields.
@@ -629,13 +645,13 @@ export default function CustomizePage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <h1 className="text-3xl font-bold mb-8 text-center">Personalização</h1>
+      <h1 className="text-3xl font-bold mb-8 text-center">{t("customize.title")}</h1>
 
       <div className="flex flex-col md:flex-row gap-8">
         {/* Categories Sidebar */}
         <aside className="w-full md:w-1/4">
           <div className={`${card} p-4`}>
-            <h2 className="text-xl font-semibold mb-4">Categorias</h2>
+            <h2 className="text-xl font-semibold mb-4">{t("customize.categoriesTitle")}</h2>
             <div className="space-y-1">
               {CATEGORIES.map((category, index) => {
                 const isActive = selectedCategory === index;
@@ -648,7 +664,7 @@ export default function CustomizePage() {
                         isActive ? "bg-[#1a1a1a] font-semibold text-white" : "hover:bg-[#141414] text-[#D4D4D4]"
                       }`}
                     >
-                      {category.name}
+                      {nameLabel(category.name)}
                     </button>
                     {isActive && category.subcategories.length > 0 && (
                       <div className="ml-3 mt-1 space-y-0.5 pb-2">
@@ -664,7 +680,7 @@ export default function CustomizePage() {
                                   : "text-[#A1A1A1] hover:bg-[#141414] hover:text-white"
                               }`}
                             >
-                              {subcategory.name}
+                              {nameLabel(subcategory.name)}
                             </button>
                           );
                         })}
@@ -681,12 +697,12 @@ export default function CustomizePage() {
         <section className="flex-1">
           {selectedCategory !== null && CATEGORIES[selectedCategory].name === "Patches" ? (
             <div className={`${card} p-6`}>
-              <h2 className="text-2xl font-bold mb-6">Encomenda de Patches</h2>
+              <h2 className="text-2xl font-bold mb-6">{t("customize.patches.title")}</h2>
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className={labelBase}>
-                      Largura (mm) <span className="text-[#E53E3E]">*</span>
+                      {t("customize.patches.width")} <span className="text-[#E53E3E]">*</span>
                     </label>
                     <input
                       type="number"
@@ -698,11 +714,11 @@ export default function CustomizePage() {
                       placeholder="Ex: 100"
                       required
                     />
-                    <p className="text-xs text-[#7F7F7F] mt-1">Máx: 500mm</p>
+                    <p className="text-xs text-[#7F7F7F] mt-1">{t("customize.patches.max")}</p>
                   </div>
                   <div>
                     <label className={labelBase}>
-                      Altura (mm) <span className="text-[#E53E3E]">*</span>
+                      {t("customize.patches.height")} <span className="text-[#E53E3E]">*</span>
                     </label>
                     <input
                       type="number"
@@ -714,13 +730,13 @@ export default function CustomizePage() {
                       placeholder="Ex: 100"
                       required
                     />
-                    <p className="text-xs text-[#7F7F7F] mt-1">Máx: 500mm</p>
+                    <p className="text-xs text-[#7F7F7F] mt-1">{t("customize.patches.max")}</p>
                   </div>
                 </div>
 
                 <div>
                   <label className={labelBase}>
-                    Quantidade <span className="text-[#E53E3E]">*</span>
+                    {t("customize.patches.quantity")} <span className="text-[#E53E3E]">*</span>
                   </label>
                   <input
                     type="number"
@@ -734,65 +750,63 @@ export default function CustomizePage() {
                 </div>
 
                 <NoticeBox tone="warning">
-                  <span className="font-bold">Atenção:</span> Após enviar este formulário, você será
-                  direcionado para o WhatsApp. Por favor, envie uma foto ou imagem de referência do seu
-                  design como uma mensagem separada.
+                  <span className="font-bold">{t("customize.attention")}</span> {t("customize.afterSend")}
                 </NoticeBox>
 
                 <div>
                   <label className={labelBase}>
-                    Detalhes do Design
+                    {t("customize.patches.notesLabel")}
                     <span className="text-xs font-normal text-[#7F7F7F] block">
-                      Descreva as cores, materiais e detalhes do seu design
+                      {t("customize.patches.notesHint")}
                     </span>
                   </label>
                   <textarea
                     value={patchNotes}
                     onChange={(e) => setPatchNotes(e.target.value)}
                     className={`${inputBase} min-h-[100px]`}
-                    placeholder="Ex: Fundo preto com letras brancas, borda dourada, tecido de algodão..."
+                    placeholder={t("customize.patches.notesPlaceholder")}
                   />
                 </div>
 
-                <NoticeBox tone="info" title="Como enviar seu design">
+                <NoticeBox tone="info" title={t("customize.howToTitle")}>
                   <ol className="list-decimal pl-4 space-y-1">
-                    <li>Clique no botão abaixo para abrir o WhatsApp</li>
-                    <li>O aplicativo irá abrir com uma mensagem pré-preenchida</li>
-                    <li>Envie uma foto do seu design como resposta a esta mensagem</li>
-                    <li>Certifique-se que a imagem está nítida e mostra todos os detalhes</li>
+                    <li>{t("customize.howTo1")}</li>
+                    <li>{t("customize.howTo2")}</li>
+                    <li>{t("customize.howTo3")}</li>
+                    <li>{t("customize.howTo4")}</li>
                   </ol>
                 </NoticeBox>
 
                 <WhatsAppButton
                   onClick={handleWhatsAppOrder}
                   disabled={!patchDimensions.width || !patchDimensions.height || !patchQuantity}
-                  label="Enviar Pedido e Anexar Design"
+                  label={t("customize.patches.send")}
                 />
 
                 <p className="text-xs text-[#7F7F7F] text-center">
-                  Você será redirecionado para o WhatsApp para completar seu pedido
+                  {t("customize.redirectNote")}
                 </p>
               </div>
             </div>
           ) : selectedCategory !== null && CATEGORIES[selectedCategory].name === "Pedido Especial" ? (
             <div className={`${card} p-6`}>
-              <h2 className="text-2xl font-bold mb-6">Pedido Especial</h2>
+              <h2 className="text-2xl font-bold mb-6">{t("customize.special.title")}</h2>
               <div className="space-y-6">
                 <div>
                   <label className={labelBase}>
-                    Descreva o seu pedido especial com todos os detalhes:
+                    {t("customize.special.label")}
                   </label>
                   <textarea
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
                     className={`${inputBase} min-h-[200px]`}
-                    placeholder="Por favor, descreva o que precisa com o máximo de detalhes possível, incluindo cores, tamanhos, materiais, etc..."
+                    placeholder={t("customize.special.placeholder")}
                   />
                 </div>
                 <WhatsAppButton
                   onClick={handleWhatsAppOrder}
                   disabled={!customMessage.trim()}
-                  label="Enviar Pedido Especial por WhatsApp"
+                  label={t("customize.special.send")}
                 />
               </div>
             </div>
@@ -808,7 +822,7 @@ export default function CustomizePage() {
                     {currentCatModel && selectedImage ? (
                       <Image
                         src={`/images/personalizar/${currentCatModel.cat}/${imageModelDir || currentCatModel.model}/${imageFolderPrefix}${selectedImage}`}
-                        alt={`${selectedSubcategory.name} - ${CATEGORIES[selectedCategory!].name}`}
+                        alt={`${nameLabel(selectedSubcategory.name)} - ${nameLabel(CATEGORIES[selectedCategory!].name)}`}
                         width={500}
                         height={500}
                         className={`w-full h-full object-contain transition-[filter] duration-300 ${
@@ -818,7 +832,7 @@ export default function CustomizePage() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     ) : (
-                      <span className="text-[#7F7F7F] text-sm">Imagem do produto</span>
+                      <span className="text-[#7F7F7F] text-sm">{t("customize.productImage")}</span>
                     )}
                     {visibleAreas.map((area) => {
                       const box = printAreaBox(profile, area, selectedSize);
@@ -854,7 +868,7 @@ export default function CustomizePage() {
                     })}
                     {approxBack && (
                       <span className="absolute top-2 right-2 rounded bg-black/75 px-2 py-1 text-[11px] text-white">
-                        Costas · vista aproximada
+                        {t("customize.approxBackBadge")}
                       </span>
                     )}
                     {currentCatModel && canChangeView && (
@@ -863,7 +877,7 @@ export default function CustomizePage() {
                             type="button"
                             onClick={() => stepView(-1)}
                             className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black text-white rounded-full p-2.5 shadow-lg transition-colors"
-                            aria-label="Vista anterior"
+                            aria-label={t("customize.prevView")}
                           >
                             <ChevronLeft className="w-5 h-5" strokeWidth={2} />
                           </button>
@@ -871,7 +885,7 @@ export default function CustomizePage() {
                             type="button"
                             onClick={() => stepView(1)}
                             className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black text-white rounded-full p-2.5 shadow-lg transition-colors"
-                            aria-label="Vista seguinte"
+                            aria-label={t("customize.nextView")}
                           >
                             <ChevronRight className="w-5 h-5" strokeWidth={2} />
                           </button>
@@ -880,21 +894,21 @@ export default function CustomizePage() {
                   </div>
                   {currentCatModel && canChangeView && (
                     <div className="mt-2 text-xs text-[#A1A1A1]">
-                      Vista:{" "}
+                      {t("customize.view")}{" "}
                       {hasViews
-                        ? VIEW_LABEL_PT[selectedView]
+                        ? t(`customize.views.${selectedView}`)
                         : approxBack
-                          ? "Costas (aproximada — sem foto das costas)"
-                          : "Frente"}
+                          ? t("customize.approxBack")
+                          : t("customize.views.Front")}
                     </div>
                   )}
                   <div className="mt-2 space-y-1 text-xs text-[#A1A1A1]">
-                    {chosenAreas.length === 0 && <p>Sem bordado selecionado</p>}
+                    {chosenAreas.length === 0 && <p>{t("customize.noEmbroidery")}</p>}
                     {chosenAreas.map((area) => (
                       <p key={area.id} className="flex items-start gap-2">
                         <span className="inline-block shrink-0 mt-0.5 w-3 h-3 bg-[#22ff22]/60 border border-[#00c800]" />
                         <span>
-                          Bordado: {areaText(area)}
+                          {t("customize.embroidery")} {areaLabel(area)}
                         </span>
                       </p>
                     ))}
@@ -903,17 +917,17 @@ export default function CustomizePage() {
 
                 <div className="md:w-1/2">
                   <h2 className="text-2xl font-bold mb-2">
-                    {CATEGORIES[selectedCategory!].name} – {selectedSubcategory.name}
+                    {nameLabel(CATEGORIES[selectedCategory!].name)} – {nameLabel(selectedSubcategory.name)}
                   </h2>
 
                   <div className="space-y-6 mt-8">
                     <div>
-                      <h3 className="font-semibold mb-3 text-[#EDEDED]">Opções de Personalização</h3>
+                      <h3 className="font-semibold mb-3 text-[#EDEDED]">{t("customize.options")}</h3>
                       <div className="space-y-4">
                         {currentCatModel &&
                           isModelWithDensity(currentCatModel.cat, currentCatModel.model) && (
                             <div>
-                              <label className={labelBase}>Densidade</label>
+                              <label className={labelBase}>{t("customize.density")}</label>
                               <select
                                 className={selectBase}
                                 value={density ?? (currentCatModel.model === "POLO" ? "240" : "150")}
@@ -942,21 +956,21 @@ export default function CustomizePage() {
                         />
 
                         <div>
-                          <label className={labelBase}>Tamanho</label>
+                          <label className={labelBase}>{t("customize.size")}</label>
                           {isOneSize ? (
                             <div className="w-full border border-border-primary rounded-md p-2 bg-[#0a0a0a] text-sm text-[#A1A1A1]">
-                              Tamanho único
+                              {t("customize.oneSize")}
                             </div>
                           ) : (
                             <select
                               className={selectBase}
-                              aria-label="Tamanho"
+                              aria-label={t("customize.size")}
                               value={selectedSize}
                               onChange={(e) => setSelectedSize(e.target.value)}
                             >
                               {GARMENT_SIZES.map((size) => (
                                 <option key={size} value={size}>
-                                  {size}
+                                  {sizeLabel(size)}
                                 </option>
                               ))}
                             </select>
@@ -964,7 +978,7 @@ export default function CustomizePage() {
                         </div>
 
                         <div>
-                          <label className={labelBase}>Bordado na Frente</label>
+                          <label className={labelBase}>{t("customize.embroideryFront")}</label>
                           <AreaSelect
                             profile={profile}
                             side="Frente"
@@ -977,7 +991,7 @@ export default function CustomizePage() {
 
                         {hasBackAreas && (
                           <div>
-                            <label className={labelBase}>Bordado nas Costas</label>
+                            <label className={labelBase}>{t("customize.embroideryBack")}</label>
                             <AreaSelect
                               profile={profile}
                               side="Trás"
@@ -990,33 +1004,31 @@ export default function CustomizePage() {
                         )}
 
                         <div>
-                          <label className={labelBase}>Detalhes da Personalização</label>
+                          <label className={labelBase}>{t("customize.detailsLabel")}</label>
                           <textarea
                             className={`${inputBase} min-h-[100px]`}
-                            placeholder="Descreva como deseja personalizar o seu item..."
+                            placeholder={t("customize.detailsPlaceholder")}
                             value={customizationDetails}
                             onChange={(e) => setCustomizationDetails(e.target.value)}
                           />
                         </div>
 
                         <NoticeBox tone="warning">
-                          <span className="font-bold">Atenção:</span> Após enviar este pedido, você será
-                          direcionado para o WhatsApp. Por favor, envie uma foto ou imagem de referência
-                          do seu design como uma mensagem separada.
+                          <span className="font-bold">{t("customize.attention")}</span> {t("customize.afterSend")}
                         </NoticeBox>
 
-                        <NoticeBox tone="info" title="Como enviar seu design">
+                        <NoticeBox tone="info" title={t("customize.howToTitle")}>
                           <ol className="list-decimal pl-4 space-y-1">
-                            <li>Clique no botão abaixo para abrir o WhatsApp</li>
-                            <li>O aplicativo irá abrir com uma mensagem pré-preenchida</li>
-                            <li>Envie uma foto do seu design como resposta a esta mensagem</li>
-                            <li>Certifique-se que a imagem está nítida e mostra todos os detalhes</li>
+                            <li>{t("customize.howTo1")}</li>
+                            <li>{t("customize.howTo2")}</li>
+                            <li>{t("customize.howTo3")}</li>
+                            <li>{t("customize.howTo4")}</li>
                           </ol>
                         </NoticeBox>
                       </div>
                     </div>
 
-                    <WhatsAppButton onClick={handleWhatsAppOrder} label="Enviar Pedido por WhatsApp" />
+                    <WhatsAppButton onClick={handleWhatsAppOrder} label={t("customize.send")} />
                   </div>
                 </div>
               </div>
@@ -1037,9 +1049,9 @@ export default function CustomizePage() {
                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
                   />
                 </svg>
-                <h3 className="mt-3 text-lg font-medium text-white">Nenhuma categoria selecionada</h3>
+                <h3 className="mt-3 text-lg font-medium text-white">{t("customize.noneSelectedTitle")}</h3>
                 <p className="mt-1 text-sm text-[#A1A1A1]">
-                  Selecione uma categoria no menu à esquerda para ver os modelos disponíveis.
+                  {t("customize.noneSelectedText")}
                 </p>
               </div>
             </div>

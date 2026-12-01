@@ -165,5 +165,66 @@
     "title": "Algo correu mal",
     "description": "Houve um problema ao carregar esta página. Pode ser temporário, tenta novamente.",
     "retry": "Tentar novamente"
+  },
+  "customize": {
+    "title": "Personalização",
+    "categoriesTitle": "Categorias",
+    "color": "Cor",
+    "noColors": "Sem cores disponíveis",
+    "noEmbroideryFront": "Sem bordado na frente",
+    "noEmbroideryBack": "Sem bordado nas costas",
+    "patches": {
+      "title": "Encomenda de Patches",
+      "width": "Largura (mm)",
+      "height": "Altura (mm)",
+      "max": "Máx: 500mm",
+      "quantity": "Quantidade",
+      "notesLabel": "Detalhes do design",
+      "notesHint": "Descreve as cores, materiais e detalhes do teu design",
+      "notesPlaceholder": "Ex: Fundo preto com letras brancas, borda dourada, tecido de algodão...",
+      "send": "Enviar pedido e anexar design"
+    },
+    "special": {
+      "title": "Pedido Especial",
+      "label": "Descreve o teu pedido especial com todos os detalhes:",
+      "placeholder": "Descreve o que precisas com o máximo de detalhe possível: cores, tamanhos, materiais, etc...",
+      "send": "Enviar pedido especial por WhatsApp"
+    },
+    "attention": "Atenção:",
+    "afterSend": "Depois de enviares, abre-se o WhatsApp. Envia uma foto ou imagem de referência do teu design numa mensagem à parte.",
+    "howToTitle": "Como enviar o teu design",
+    "howTo1": "Carrega no botão abaixo para abrir o WhatsApp",
+    "howTo2": "A aplicação abre com uma mensagem já preenchida",
+    "howTo3": "Envia uma foto do teu design em resposta a essa mensagem",
+    "howTo4": "Confirma que a imagem está nítida e mostra todos os detalhes",
+    "redirectNote": "Vais ser encaminhado para o WhatsApp para concluir o pedido",
+    "productImage": "Imagem do produto",
+    "approxBackBadge": "Costas · vista aproximada",
+    "prevView": "Vista anterior",
+    "nextView": "Vista seguinte",
+    "view": "Vista:",
+    "approxBack": "Costas (aproximada — sem foto das costas)",
+    "noEmbroidery": "Sem bordado selecionado",
+    "embroidery": "Bordado:",
+    "options": "Opções de personalização",
+    "density": "Densidade",
+    "size": "Tamanho",
+    "oneSize": "Tamanho único",
+    "embroideryFront": "Bordado na frente",
+    "embroideryBack": "Bordado nas costas",
+    "detailsLabel": "Detalhes da personalização",
+    "detailsPlaceholder": "Descreve como queres personalizar o teu artigo...",
+    "send": "Enviar pedido por WhatsApp",
+    "noneSelectedTitle": "Nenhuma categoria selecionada",
+    "noneSelectedText": "Escolhe uma categoria no menu para veres os modelos disponíveis.",
+    "views": {
+      "Front": "Frente",
+      "Side": "Lado",
+      "Back": "Costas"
+    },
+    "sides": {
+      "Frente": "Frente",
+      "Trás": "Costas"
+    }
   }
 }

@@ -154,12 +154,6 @@ export const WHATSAPP_PHONE = "351963601750";
 export const VIEW_ORDER = ["Front", "Side", "Back"] as const;
 export type View = (typeof VIEW_ORDER)[number];
 
-export const VIEW_LABEL_PT: Record<View, string> = {
-  Front: "Frente",
-  Side: "Lado",
-  Back: "Costas",
-};
-
 export const isModelWithDensity = (cat?: string, model?: string) =>
   (model === "T-SHIRT" || model === "POLO") && (cat === "KING" || cat === "QUEEN");
 

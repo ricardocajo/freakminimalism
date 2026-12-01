@@ -16,9 +16,25 @@ but the first product sold in S/M/L will arrive without the size.
   500 characters).
 - Do this before adding any product with more than one size or colour.
 
+## Rate limit the checkout endpoint (you, in the Vercel dashboard)
+
+Anyone can call `/api/stripe/checkout_sessions` in a loop: it creates real
+Checkout Sessions on the live Stripe account and lets a script guess promo
+codes. Vercel's firewall can cap it without code changes.
+
+1. Vercel dashboard → the freakminimalism project → **Firewall** → **Rules** → **Add rule**.
+2. Name: `Checkout rate limit`.
+3. If: **Request Path** **equals** `/api/stripe/checkout_sessions`.
+4. Then: **Rate Limit** — fixed window, **10 requests per 60 seconds**, keyed by **IP**.
+   Action when exceeded: **Deny** (429).
+5. Save, then **Publish** the firewall changes.
+
+10 a minute is far above what a real customer needs (one click per checkout,
+plus a few retries after a wrong promo code). Rate-limit rules are available on
+the free plan with a limited number of rules; if the option is missing, check
+the plan's firewall limits.
+
 ## Later
 
-- Rate limit `/api/stripe/checkout_sessions` (Vercel Firewall rule).
-- Content-Security-Policy header (needs tuning for Stripe and Vercel scripts).
 - Upgrade i18next to v27 (moderate advisory; doesn't apply to bundled translations).
 - Remaining lint errors (React 19 "setState in effect" rules).

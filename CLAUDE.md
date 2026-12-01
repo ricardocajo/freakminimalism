@@ -144,6 +144,7 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 
 - [src/app/customize/page.tsx](src/app/customize/page.tsx) — client component, handles customization orders via WhatsApp
 - [src/app/customize/data.ts](src/app/customize/data.ts) — all static data extracted here: `CATEGORIES`, `COLOR_CODE_MAP`, helper functions, WhatsApp phone number
+- Translated (PT/EN) via the `customize` group in the locale files. Category/model names, sides (`Frente`/`Trás`), sizes and area labels stay Portuguese in `data.ts` because the WhatsApp message to the shop is always Portuguese; the page translates them only for display (`customize.names`, `customize.sides`, `customize.sizes`, `customize.areas`, each falling back to the Portuguese value). A new model name only needs an English entry in `customize.names` if it isn't already understood in English.
 - Images are served by [src/app/api/personalizar/images/route.ts](src/app/api/personalizar/images/route.ts). Path traversal is prevented with `SAFE_SEGMENT = /^[a-zA-Z0-9 ._-]+$/` (spaces allowed — real folder names like `MANGA CUMPRIDA` contain spaces) plus a `path.resolve` prefix check.
 - `AbortController` is used for fetch calls so that rapid category/density changes don't cause stale responses to overwrite newer ones.
 
@@ -208,6 +209,10 @@ After editing `package.json` (e.g. bumping `stripe` version), run `npm install` 
 4. Run `npm run game:export` to refresh the "Keep It Minimal" game on the FREAK CARD site (writes product thumbnails + `js/jogo-produtos.js` into `../FREAK-CLIENTE`), then commit there and bump `CACHE` in its `sw.js`.
 
 Products tagged with the `test` category are excluded from `storefrontProducts` (used by the home page and search) but stay in `products`, so they keep a working direct URL at `/test/<price-id>` for end-to-end checkout tests.
+
+## Security headers
+
+`next.config.js` sends a Content-Security-Policy plus `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` and `Permissions-Policy` on every route. The CSP allows only this domain (`'self'`), with inline scripts allowed because Next inlines page data (nonces would turn off static pre-rendering). **Adding anything loaded from another domain** (an embed, a font CDN, a chat widget, an external image host) **needs that domain added to the matching CSP directive**, or the browser blocks it. Stripe Checkout is a full-page redirect and links (WhatsApp, Instagram) are navigation, so neither needs an entry.
 
 ## Common Gotchas
 

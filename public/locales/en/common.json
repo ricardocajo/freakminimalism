@@ -165,5 +165,96 @@
     "title": "Something went wrong",
     "description": "There was a problem loading this page. It may be temporary, please try again.",
     "retry": "Try again"
+  },
+  "customize": {
+    "title": "Customisation",
+    "categoriesTitle": "Categories",
+    "color": "Colour",
+    "noColors": "No colours available",
+    "noEmbroideryFront": "No embroidery on the front",
+    "noEmbroideryBack": "No embroidery on the back",
+    "patches": {
+      "title": "Patch order",
+      "width": "Width (mm)",
+      "height": "Height (mm)",
+      "max": "Max: 500mm",
+      "quantity": "Quantity",
+      "notesLabel": "Design details",
+      "notesHint": "Describe the colours, materials and details of your design",
+      "notesPlaceholder": "E.g. black background with white letters, gold border, cotton fabric...",
+      "send": "Send order and attach design"
+    },
+    "special": {
+      "title": "Special request",
+      "label": "Describe your special request in as much detail as you can:",
+      "placeholder": "Describe what you need in as much detail as possible: colours, sizes, materials, etc...",
+      "send": "Send special request on WhatsApp"
+    },
+    "attention": "Note:",
+    "afterSend": "After you send it, WhatsApp opens. Send a photo or reference image of your design as a separate message.",
+    "howToTitle": "How to send your design",
+    "howTo1": "Press the button below to open WhatsApp",
+    "howTo2": "The app opens with a message already filled in",
+    "howTo3": "Reply to that message with a photo of your design",
+    "howTo4": "Make sure the image is sharp and shows every detail",
+    "redirectNote": "You'll be taken to WhatsApp to complete your order",
+    "productImage": "Product image",
+    "approxBackBadge": "Back · approximate view",
+    "prevView": "Previous view",
+    "nextView": "Next view",
+    "view": "View:",
+    "approxBack": "Back (approximate — no photo of the back)",
+    "noEmbroidery": "No embroidery selected",
+    "embroidery": "Embroidery:",
+    "options": "Customisation options",
+    "density": "Fabric weight",
+    "size": "Size",
+    "oneSize": "One size",
+    "embroideryFront": "Front embroidery",
+    "embroideryBack": "Back embroidery",
+    "detailsLabel": "Customisation details",
+    "detailsPlaceholder": "Describe how you'd like your item customised...",
+    "send": "Send order on WhatsApp",
+    "noneSelectedTitle": "No category selected",
+    "noneSelectedText": "Choose a category in the menu to see the available models.",
+    "views": {
+      "Front": "Front",
+      "Side": "Side",
+      "Back": "Back"
+    },
+    "sides": {
+      "Frente": "Front",
+      "Trás": "Back"
+    },
+    "sizes": {
+      "Pequeno (S)": "Small (S)",
+      "Médio (M)": "Medium (M)",
+      "Grande (L)": "Large (L)",
+      "Extra Grande (XL)": "Extra large (XL)"
+    },
+    "areas": {
+      "peito": "Chest",
+      "frente-media": "Front, medium",
+      "frente-grande": "Front, large",
+      "nuca": "Back of neck",
+      "costas-media": "Back, medium",
+      "costas-grande": "Back, large",
+      "perna": "Leg",
+      "chapeu-frente": "Front panel"
+    },
+    "names": {
+      "Pedido Especial": "Special request",
+      "Chapéus": "Hats",
+      "Manga Comprida": "Long sleeve",
+      "Calças": "Trousers",
+      "Basebol": "Baseball",
+      "Boina": "Beret",
+      "Clássico": "Classic",
+      "Gola": "Neck warmer",
+      "Gorro": "Beanie",
+      "Panamá": "Panama",
+      "Panamá Curto": "Short-brim panama",
+      "Tradicional": "Traditional"
+    }
   }
 }
