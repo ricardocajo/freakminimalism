@@ -22,9 +22,32 @@ the Vercel preview of the `review-fixes` branch (or right after it goes live).
   Stripe page; after paying, the points appear on that FREAK CARD account.
 - [ ] **Customize page:** switch to English, pick a product, press "Send order
   on WhatsApp" → the message is still in Portuguese.
+- [ ] **Stripe page language:** with the site in English, the Stripe page opens
+  in English and the shipping line reads "Shipping (Portugal)"; in Portuguese
+  it opens in Portuguese with "Envio para Portugal". The total there matches the
+  cart's total (shipping included).
+- [ ] **Share preview:** paste a product link into WhatsApp → it shows the
+  product photo and name.
+- [ ] **Google Search Console:** submit `https://freak-minimalism.com/sitemap.xml`.
 - [ ] **Security headers:** browse home, a product, customize and cart with the
   browser console open: no "Content Security Policy" errors.
 
+
+## Write product descriptions
+
+Every product's `description`, `composition` and `care` is empty in
+`src/data/products.ts` (both `pt` and `en`). Filling them in would do more for
+Google and for shoppers than anything else on this list: product pages
+currently have no text besides the name and price, so search engines have
+nothing to index and shoppers can't see what a piece is made of or how to wash
+it.
+
+- `description`: a sentence or two on the piece (design, embroidery, fit).
+  It also becomes the page's Google description and its product data.
+- `composition`: e.g. "100% algodão orgânico" / "100% organic cotton".
+- `care`: washing instructions.
+- The product page already shows each one as soon as it's filled in, and
+  hides it while empty.
 
 ## Send size and colour to Stripe
 
@@ -41,26 +64,3 @@ but the first product sold in S/M/L will arrive without the size.
   compact `metadata.items` on the session (`priceId:size:color:qty`, under
   500 characters).
 - Do this before adding any product with more than one size or colour.
-
-## Rate limit the checkout endpoint (you, in the Vercel dashboard)
-
-Anyone can call `/api/stripe/checkout_sessions` in a loop: it creates real
-Checkout Sessions on the live Stripe account and lets a script guess promo
-codes. Vercel's firewall can cap it without code changes.
-
-1. Vercel dashboard → the freakminimalism project → **Firewall** → **Rules** → **Add rule**.
-2. Name: `Checkout rate limit`.
-3. If: **Request Path** **equals** `/api/stripe/checkout_sessions`.
-4. Then: **Rate Limit** — fixed window, **10 requests per 60 seconds**, keyed by **IP**.
-   Action when exceeded: **Deny** (429).
-5. Save, then **Publish** the firewall changes.
-
-10 a minute is far above what a real customer needs (one click per checkout,
-plus a few retries after a wrong promo code). Rate-limit rules are available on
-the free plan with a limited number of rules; if the option is missing, check
-the plan's firewall limits.
-
-## Later
-
-- Upgrade i18next to v27 (moderate advisory; doesn't apply to bundled translations).
-- Remaining lint errors (React 19 "setState in effect" rules).

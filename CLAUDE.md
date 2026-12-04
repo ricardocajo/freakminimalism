@@ -12,7 +12,7 @@ At the start of every conversation, always activate the Serena project by callin
 
 **Freak Minimalism** is a Portuguese minimalist clothing/accessories brand. The site is a Next.js e-commerce storefront hosted on Vercel's free tier. It uses Stripe Checkout for payments — there is no database, no user auth, and no CMS. All product data lives in a static TypeScript file.
 
-The primary markets is Portugal only. The site is bilingual (PT/EN) with i18n via react-i18next.
+The only market is Portugal (checkout ships to Portuguese addresses only). The site is bilingual (PT/EN) with i18n via react-i18next.
 
 ## Tech Stack
 
@@ -40,9 +40,12 @@ src/
     customize/
       page.tsx            # Customization order page (client component, large)
       data.ts             # Static data: CATEGORIES, COLOR_CODE_MAP, helpers
+    delivery/             # Delivery info (Portugal only; price from lib/shop.ts)
+    size-guide/           # Supplier size charts per category (`charts` list in page.tsx)
     success/              # Post-checkout success page
     actions.ts            # Product lookup helpers (pure functions, no async)
-    layout.tsx            # Root layout with Providers, Navbar in Suspense
+    layout.tsx            # Root layout with Providers, Navbar in Suspense, site-wide metadata
+    sitemap.ts, robots.ts # Generated from the catalogue (see SEO)
   components/
     cart/                 # Cart UI components
     common/               # Navbar, Footer, SearchInput, I18nProvider, etc.
@@ -51,6 +54,13 @@ src/
     ui/                   # shadcn/ui primitives (accordion, dialog, etc.)
   contexts/
     CartContext.tsx        # Cart state with localStorage persistence
+  lib/
+    shop.ts               # Shipping rate, test-cart rule, formatPrice: shared by checkout and the UI
+    site.ts               # SITE_URL (from NEXT_PUBLIC_SITE_URL)
+    freakCard.ts          # FREAK CARD member cookie
+    email.ts              # Email validation
+  libs/utils.ts           # resolveLang, misc helpers
+  helpers/colorMapping.ts # Product colour name → CSS colour for swatches
   data/
     products.ts           # SOURCE OF TRUTH for all products (static array)
   types/
@@ -84,7 +94,8 @@ interface Product {
 ## Stripe Integration
 
 - **File**: [src/app/api/stripe/checkout_sessions/route.ts](src/app/api/stripe/checkout_sessions/route.ts)
-- Shipping: Portugal only (`allowed_countries: ['PT']`), fixed €5.50 (`amount: 550`)
+- Shipping: Portugal only (`allowed_countries: ['PT']`, which includes Madeira and the Azores), flat rate from `SHIPPING_CENTS` in [src/lib/shop.ts](src/lib/shop.ts). The cart total, the product-page shipping note, the delivery page and the product JSON-LD all read the same constant — change shipping there, never as a literal.
+- Stripe's page language follows the site: the cart sends `locale`, the route sets `locale: 'pt' | 'en-GB'` and a matching shipping label.
 - Promo codes: resolved server-side via `stripe.promotionCodes.list()` before session creation
 - Success URL includes `?session_id={CHECKOUT_SESSION_ID}` — the success page validates this param before clearing the cart. Direct `/success` visits redirect home.
 - Required env vars: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`
@@ -122,9 +133,11 @@ When a product sells out and leaves the catalogue, archive it in Stripe
 
 - Context: [src/contexts/CartContext.tsx](src/contexts/CartContext.tsx)
 - Persisted to `localStorage` key `"cart"`
+- `localStorage` is the store: the context reads it with `useSyncExternalStore` (server and hydration render see an empty cart, then the saved one), and every change writes it straight back. It also listens to `storage`, so several open tabs stay in sync. `hydrated` (false on the server/first render) lets pages avoid flashing "empty cart".
+- Anything rendering a cart-derived value inside a Suspense boundary that can hydrate late (the Navbar) must gate it on its own `useSyncExternalStore` hydration flag, or a saved cart makes it differ from the server HTML (see the cart badge in `Navbar.tsx`).
+- The cart's checkout panel is `sticky`, not `fixed`, so the footer is never hidden behind it on phones. Its total includes shipping (same rule as checkout); the promo and FREAK CARD fields fold into tap-to-open rows to keep it short.
 - Variant identity: `_id + color + size` (the `sameVariant` helper). A product can appear multiple times if it has different color/size selections.
 - `decrementQuantity` takes a full `CartItem` object, not just an ID.
-- Hydration race fixed with a `useRef(false)` flag. The persist effect is declared *before* the hydrate effect so it runs first on mount and skips writing the empty default; keep that order. A `storage` listener keeps several open tabs in sync.
 
 ## Routing & Categories
 
@@ -136,8 +149,13 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 
 - Config: [src/i18n.ts](src/i18n.ts) — translations are bundled (not fetched at runtime)
 - Locale files: `public/locales/en/common.json` and `public/locales/pt/common.json`
+- `initAsync: false` in `i18n.ts`: translations are bundled, and i18next's default async init left `t` not ready in some server renders (hydration mismatch).
+- Catalogue values are stored as-is in `products.ts` (colours in English, `Tamanho Único` in Portuguese) and translated only for display via the `colors` and `sizes` groups: `t(`colors.${c}`, { defaultValue: c })`. A new colour needs an entry in both files.
+- Prices are shown with `formatPrice()` from `src/lib/shop.ts` (`16,00 €` / `€16.00`), never `${price}€`.
 - First render is always Portuguese (server and client) so hydration matches; `I18nProvider` switches to the saved/browser language once the page has loaded and is idle, and saves later changes to `localStorage` (`i18nextLng`). Switching earlier makes the streamed Suspense boundaries (Navbar, product grid) fail hydration.
 - `useTranslation()` can only be used in client components. Server components must use English fallbacks or extract translated parts into small `"use client"` child components (see `YouMightAlsoLike.tsx` pattern).
+- Wording: Portuguese is European Portuguese with informal *tu* ("Insere", "Tens", never "você"/"Insira"); English is British ("Customise", "Colour", "Trousers", "shop"). Headings use sentence case in both. A page has one name everywhere — menu, footer, page heading and tab title (`Personalizar`/`Customise`, `Entrega`/`Delivery`) — and the brand is written `FREAK CARD`. All visible text, including `aria-label`s, goes through the locale files.
+- Page titles use the `glow-title` class (the animated glow from the About page's "Essência"); add it to any new page's main heading, plus `mx-auto` if the heading is centred.
 - The `Navbar` is wrapped in `<Suspense>` in layout.tsx because it uses `useSearchParams()` (required since Next 14.2).
 
 ## Customize Page
@@ -156,6 +174,7 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 - Customize colour picker shows swatches whose colours come from `customize/swatches.json`, sampled from the photos by `scripts/build-color-swatches.mjs`. **After adding or replacing photos in `public/images/personalizar/`, first run `node scripts/darken-personalizar-photos.mjs` (black background, removes the supplier logo, shrinks to 1600px; preview with `--out DIR`, check any photos it lists as suspicious), then `npm run swatches`** (a colour without an entry shows a striped placeholder). Photos in front/side/back folders must be named `<Model>_<Colour>_Front|Side|Back.jpg` (or `_F/_L/_C`); a misnamed front photo isn't found by the page.
 - Cart icon is a PNG shopping bag (`/carrinho.png`). Keep it; use `drop-shadow` for polish.
 - Color scheme: dark site, all new UI should follow dark theme conventions.
+- Phones first: product grids are two columns below `sm`; text inputs use `text-base sm:text-sm` (iOS zooms into inputs under 16px); nothing may overflow sideways (wide content such as size charts scrolls inside its own `overflow-x-auto` box). Check new UI at 360px and 390px wide as well as desktop.
 
 ## Supabase / FREAK CARD Integration
 
@@ -193,7 +212,6 @@ After editing `package.json` (e.g. bumping `stripe` version), run `npm install` 
 
 ## Known Limitations / Non-Issues
 
-- `npm audit` flags `i18next` (moderate, prototype issue when merging untrusted resources). Translations are bundled, so it doesn't apply here; the fix is a major version bump (i18next 27).
 - No image optimization beyond Next's built-in `<Image>` — Vercel free tier has limited optimization quota, so some images use plain `<img>` tags intentionally.
 - No database — product catalog changes require editing `src/data/products.ts` and redeploying.
 
@@ -204,11 +222,16 @@ After editing `package.json` (e.g. bumping `stripe` version), run `npm install` 
    Price and writes the real ID back. (Or paste an existing Price ID straight
    from the Stripe dashboard.)
 2. Add product images to `public/images/products/<slug>/`, numbered `1.webp`, `2.webp`, ... — one folder per product. Source photos are converted with sharp: `.rotate()` (bakes in EXIF orientation), resized to 2400px on the long side, WebP quality 90. That lands ~150-500KB per image and matches the `aspect-[2/3]` product grid at 1600x2400.
-3. If it belongs to a new category, add nav links in the Navbar and a `categorySlugAlias` entry in `actions.ts` if the URL slug differs from the category tag.
+3. Fill in `description`, `composition` and `care` in both languages (they are the page's text for shoppers and Google). A colour not used before needs an entry in the `colors` group of both locale files and in `helpers/colorMapping.ts`.
+4. If it belongs to a new category, add nav links in the Navbar, a `categorySlugAlias` entry in `actions.ts` if the URL slug differs from the category tag, the slug in `CATEGORY_PATHS` (`src/app/sitemap.ts`) and, for an aliased slug, `menuKeyFor` in `src/app/[category]/page.tsx` (tab title).
 
-4. Run `npm run game:export` to refresh the "Keep It Minimal" game on the FREAK CARD site (writes product thumbnails + `js/jogo-produtos.js` into `../FREAK-CLIENTE`), then commit there and bump `CACHE` in its `sw.js`.
+5. Run `npm run game:export` to refresh the "Keep It Minimal" game on the FREAK CARD site (writes product thumbnails + `js/jogo-produtos.js` into `../FREAK-CLIENTE`), then commit there and bump `CACHE` in its `sw.js`.
 
 Products tagged with the `test` category are excluded from `storefrontProducts` (used by the home page and search) but stay in `products`, so they keep a working direct URL at `/test/<price-id>` for end-to-end checkout tests.
+
+## SEO
+
+`src/app/sitemap.ts` (pages, menu categories, every storefront product) and `src/app/robots.ts` are generated from the catalogue. Product pages emit schema.org `Product` JSON-LD (price, availability, shipping) and an Open Graph image (first product photo); the site-wide share image is `public/montra.jpg`, set in `layout.tsx`. Metadata is Portuguese.
 
 ## Security headers
 
@@ -221,3 +244,5 @@ Products tagged with the `test` category are excluded from `storefrontProducts` 
 - `useSearchParams()` always requires a `<Suspense>` wrapper in the parent.
 - The `CartItem` type is the single source of truth in `src/types/types.ts`. Do not redefine it elsewhere.
 - `decrementQuantity` accepts a full `CartItem`, not an ID string.
+- `npm run build` without `.env.local` fails while collecting the Stripe route (the client is created at import). For a local build/run, pass a placeholder: `STRIPE_SECRET_KEY=sk_test_placeholder NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run build`.
+- `agentRules: false` in `next.config.js` stops `next dev` (when run by an AI agent) from writing an `AGENTS.md`; this file is the agent guide.

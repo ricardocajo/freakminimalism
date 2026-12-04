@@ -13,7 +13,7 @@ export default function AboutPage() {
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="prose prose-lg max-w-3xl mx-auto about-contrast">
-        <h1 className="text-4xl font-bold mb-12 text-center glow-title">{t('about.title')}</h1>
+        <h1 className="text-4xl font-bold mb-12 mx-auto text-center glow-title">{t('about.title')}</h1>
         <div className="space-y-8">
           {paragraphs.map((paragraph, index) => (
             <p key={index} className="text-lg leading-relaxed text-center">
@@ -28,9 +28,8 @@ export default function AboutPage() {
               <Link
                 href="/"
                 className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-full border border-[#2a2a2a] bg-[#111] text-white hover:bg-[#1a1a1a] hover:border-[#3a3a3a] transition-colors"
-                aria-label="Ver Loja"
               >
-                Ver Loja
+                {t('about.viewShop')}
                 <svg
                   className="w-3.5 h-3.5"
                   fill="none"
@@ -67,19 +66,19 @@ export default function AboutPage() {
         {/* Partnerships section */}
         <section className="mt-16">
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-8 items-center justify-items-center">
-            <Link href="https://www.facebook.com/dora.isabel.batista" target="_blank" rel="noopener noreferrer" aria-label="Decorações do Rita">
+            <Link href="https://www.facebook.com/dora.isabel.batista" target="_blank" rel="noopener noreferrer" aria-label="Decorações Dorita">
               <Image
                 src="/parcerias/decoracoesdorita.jpg"
-                alt="Decorações do Rita"
+                alt="Decorações Dorita"
                 width={200}
                 height={120}
                 className="h-16 w-auto object-contain rounded-md grayscale hover:grayscale-0 transition duration-300 ease-in-out"
               />
             </Link>
-            <Link href="https://www.instagram.com/mandalakaos/" target="_blank" rel="noopener noreferrer" aria-label="Mandalakaos">
+            <Link href="https://www.instagram.com/mandalakaos/" target="_blank" rel="noopener noreferrer" aria-label="MandalaKaos">
               <Image
                 src="/parcerias/mandalakaos.jpg"
-                alt="Mandalakaos"
+                alt="MandalaKaos"
                 width={200}
                 height={120}
                 className="h-16 w-auto object-contain rounded-md grayscale hover:grayscale-0 transition duration-300 ease-in-out"

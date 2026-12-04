@@ -50,7 +50,7 @@ const SearchInput = () => {
       <input
         placeholder={t("search.placeholder")}
         aria-label={t("search.placeholder")}
-        className="w-full h-[40px] px-3 bg-[#0A0A0A] text-sm focus:outline-none"
+        className="w-full min-w-0 h-[40px] px-3 bg-[#0A0A0A] text-base sm:text-sm focus:outline-none"
         type="search"
         value={value}
         onChange={(e) => {

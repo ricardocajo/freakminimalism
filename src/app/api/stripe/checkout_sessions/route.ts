@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import { NextResponse } from 'next/server';
 import { products } from '@/data/products';
 import { isValidEmail } from '@/lib/email';
+import { SHIPPING_CENTS, isTestOnlyCart } from '@/lib/shop';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-08-27.basil',
@@ -31,7 +32,10 @@ interface IncomingCartItem {
 
 export async function POST(request: Request) {
   try {
-    const { cartItems, promoCode, freakCardEmail, freakCardUserId } = await request.json();
+    const { cartItems, promoCode, freakCardEmail, freakCardUserId, locale } = await request.json();
+    // Stripe's page, its shipping label and the receipt follow the language
+    // the customer was browsing in.
+    const english = typeof locale === 'string' && locale.toLowerCase().startsWith('en');
 
     if (!Array.isArray(cartItems) || cartItems.length === 0) {
       return NextResponse.json({ error: 'empty_cart' }, { status: 400 });
@@ -98,14 +102,11 @@ export async function POST(request: Request) {
     // Internal end-to-end test products ship nothing, so charging the €5.50 PT
     // shipping rate on them would make a €0.50 test cost €6.00. Only skip it
     // when the cart is *exclusively* test items — a mixed cart still ships.
-    const isTestOnlyCart = Array.from(aggregated.keys()).every((priceId) =>
-      products.find((p) => p._id === priceId)?.categories.includes('test'),
-    );
 
     const shipping: Pick<
       Stripe.Checkout.SessionCreateParams,
       'shipping_address_collection' | 'shipping_options'
-    > = isTestOnlyCart
+    > = isTestOnlyCart(aggregated.keys())
       ? {}
       : {
           shipping_address_collection: {
@@ -116,10 +117,10 @@ export async function POST(request: Request) {
               shipping_rate_data: {
                 type: 'fixed_amount',
                 fixed_amount: {
-                  amount: 550,
+                  amount: SHIPPING_CENTS,
                   currency: 'eur',
                 },
-                display_name: 'Shipping',
+                display_name: english ? 'Shipping (Portugal)' : 'Envio para Portugal',
               },
             },
           ],
@@ -130,6 +131,7 @@ export async function POST(request: Request) {
         payment_method_types: ['card'],
         line_items: lineItems,
         mode: 'payment',
+        locale: english ? 'en-GB' : 'pt',
         ...promotion,
         ...(email ? { customer_email: email } : {}),
         billing_address_collection: 'required',

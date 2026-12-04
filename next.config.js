@@ -31,6 +31,9 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // `next dev` run by an AI agent writes an AGENTS.md pointing at Next's docs.
+  // This project's agent guide is CLAUDE.md, so don't generate it.
+  agentRules: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

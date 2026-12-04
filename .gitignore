@@ -37,3 +37,6 @@ next-env.d.ts
 # serena
 .serena
 
+
+# Playwright MCP browser-test logs
+.playwright-mcp/

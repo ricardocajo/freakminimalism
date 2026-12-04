@@ -212,8 +212,9 @@ export default function CustomizePage() {
   // whose photos live under "POLAR GAMA WOMEN".
   const [imageModelDir, setImageModelDir] = useState<string>("");
 
-  const [currentCatModel, setCurrentCatModel] = useState<{ cat: string; model: string } | null>(null);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  // Photo picked directly (single-photo products). With front/side/back photos
+  // the shown photo is derived from colour + view: see `selectedImage` below.
+  const [pickedImage, setPickedImage] = useState<string | null>(null);
   const [density, setDensity] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [selectedView, setSelectedView] = useState<View>("Front");
@@ -229,6 +230,7 @@ export default function CustomizePage() {
   // Embroidery areas and photo scale for the selected product family.
   const [, pathCat, pathModel] = selectedSubcategory?.path.split("/").filter(Boolean) ?? [];
   const profile = printProfileFor(pathCat, pathModel);
+  const currentCatModel = pathCat && pathModel ? { cat: pathCat, model: pathModel } : null;
   const isOneSize = !profile.sized;
   const hasBackAreas = profile.areas.some((a) => a.side === "Trás");
 
@@ -267,6 +269,14 @@ export default function CustomizePage() {
       // changing `density` there re-ran the effect and fetched the list twice.
       const [, cat, model] = (sub?.path ?? "").split("/").filter(Boolean);
       setDensity(isModelWithDensity(cat, model) ? (model === "POLO" ? "240" : "150") : null);
+      // Clear the previous product's photos so they don't show under the new
+      // product while its list loads.
+      setProductImages([]);
+      setPickedImage(null);
+      setSelectedColor(null);
+      setSelectedView("Front");
+      if (!sub) setImageMode("simple");
+      if (!sub) setImageFolderPrefix("");
     }
     setSelectedSubcategory(sub);
   };
@@ -291,31 +301,11 @@ export default function CustomizePage() {
 
   // Fetch image set for the current subcategory/density -------------------
   useEffect(() => {
-    if (!selectedSubcategory) {
-      setProductImages([]);
-      setImageMode("simple");
-      setImageFolderPrefix("");
-      setCurrentCatModel(null);
-      setDensity(null);
-      setSelectedColor(null);
-      setSelectedView("Front");
-      return;
-    }
-
-    const parts = selectedSubcategory.path.split("/").filter(Boolean);
-    if (parts.length < 3) {
-      setProductImages([]);
-      setCurrentCatModel(null);
-      setSelectedImage(null);
-      setDensity(null);
-      setSelectedColor(null);
-      setSelectedView("Front");
-      return;
-    }
+    const parts = selectedSubcategory?.path.split("/").filter(Boolean) ?? [];
+    if (parts.length < 3) return;
 
     const cat = parts[1];
     const model = parts[2];
-    setCurrentCatModel({ cat, model });
 
     const controller = new AbortController();
     let cancelled = false;
@@ -427,11 +417,11 @@ export default function CustomizePage() {
               const p = parseTeeName(n);
               return p && p.color === first.color && p.view === "Front";
             }) || null;
-            setSelectedImage(fname);
+            setPickedImage(fname);
             setSelectedView("Front");
           } else {
             setSelectedColor(null);
-            setSelectedImage(null);
+            setPickedImage(null);
             setSelectedView("Front");
           }
         } else if (localMode === "gama") {
@@ -447,16 +437,16 @@ export default function CustomizePage() {
                 const p = localNameMode === "polar_gw" ? parsePolarGWName(n) : parseTeeName(n);
                 return p && p.color === first.color && (p.view === "Front" || p.view === first.view);
               }) || null;
-            setSelectedImage(fname);
+            setPickedImage(fname);
             setSelectedView(first.view);
           } else {
             setSelectedColor(null);
-            setSelectedImage(imgs[0] ?? null);
+            setPickedImage(imgs[0] ?? null);
             setSelectedView("Front");
           }
         } else {
           const first = imgs[0] ?? null;
-          setSelectedImage(first);
+          setPickedImage(first);
           if (first) {
             const code = first.replace(/\.[^.]+$/, "").toUpperCase();
             setSelectedColor(COLOR_CODE_MAP[code] || first.replace(/\.[^.]+$/, ""));
@@ -468,7 +458,7 @@ export default function CustomizePage() {
         if (cancelled) return;
         if ((err as { name?: string })?.name === "AbortError") return;
         setProductImages([]);
-        setSelectedImage(null);
+        setPickedImage(null);
         setSelectedColor(null);
       }
     };
@@ -483,29 +473,26 @@ export default function CustomizePage() {
   // Products with front/side/back photos (density/gama modes).
   const hasViews = imageMode === "density" || imageMode === "gama";
   const parseImageName = imageNameMode === "polar_gw" ? parsePolarGWName : parseTeeName;
-  // Arrows/keys switch views when there is a photo and more than one side to show.
-  const canChangeView = !!selectedImage && (hasViews || hasBackAreas);
 
-  // Keep selectedImage in sync when color/view changes in density/gama modes.
-  useEffect(() => {
-    if (!currentCatModel) return;
-    if (!hasViews) return;
-    if (productImages.length === 0 || !selectedColor) return;
-
+  // With front/side/back photos, show the chosen colour in the chosen view,
+  // falling back to another view of that colour if the photo is missing.
+  const viewImage = useMemo(() => {
+    if (!hasViews || productImages.length === 0 || !selectedColor) return undefined;
+    const parse = imageNameMode === "polar_gw" ? parsePolarGWName : parseTeeName;
     const order: View[] = [selectedView, "Front", "Side", "Back"];
-    let chosen: string | null = null;
     for (const v of order) {
       const match = productImages.find((n) => {
-        const p = imageNameMode === "polar_gw" ? parsePolarGWName(n) : parseTeeName(n);
+        const p = parse(n);
         return p && p.color === selectedColor && p.view === v;
       });
-      if (match) {
-        chosen = match;
-        break;
-      }
+      if (match) return match;
     }
-    setSelectedImage(chosen);
-  }, [selectedColor, selectedView, productImages, currentCatModel, hasViews, imageNameMode]);
+    return null;
+  }, [hasViews, productImages, selectedColor, selectedView, imageNameMode]);
+  const selectedImage = viewImage === undefined ? pickedImage : viewImage;
+
+  // Arrows/keys switch views when there is a photo and more than one side to show.
+  const canChangeView = !!selectedImage && (hasViews || hasBackAreas);
 
   // Keyboard navigation for views (when a density/gama image is visible).
   const imageViewerRef = useRef<HTMLDivElement | null>(null);
@@ -584,9 +571,8 @@ export default function CustomizePage() {
         `📏 *Dimensões:* ${patchDimensions.width || "--"} x ${patchDimensions.height || "--"} mm\n` +
         `🔢 *Quantidade:* ${patchQuantity || "--"}\n` +
         `📝 *Notas adicionais:* ${patchNotes || "Nenhuma"}\n\n` +
-        `🖼️ *ENVIE A FOTO DO SEU DESIGN*\n` +
-        `Por favor, envie a imagem ou referência do seu design como uma mensagem separada logo após enviar este formulário.\n\n` +
-        `ℹ️ Certifique-se que a imagem está nítida e mostra claramente o que deseja personalizar.`;
+        `🖼️ *FOTO DO DESIGN*\n` +
+        `Envio a imagem ou referência do design numa mensagem à parte, logo a seguir a esta.`;
     } else if (selectedSubcategory) {
       const folderDensity = !density && imageFolderPrefix.match(/^(\d+)\//)?.[1];
       const effective = density || folderDensity || null;
@@ -612,7 +598,7 @@ export default function CustomizePage() {
       const trimmedDetails = customizationDetails.trim();
 
       message =
-        `Olá, gostaria de encomendar um item personalizado:\n\n` +
+        `Olá, gostaria de encomendar um artigo personalizado:\n\n` +
         `Categoria: ${categoryName}\n` +
         `Modelo: ${selectedSubcategory.name}\n` +
         (isQueenPolar ? `Gama: GAMA WOMEN\n` : "") +
@@ -645,7 +631,7 @@ export default function CustomizePage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <h1 className="text-3xl font-bold mb-8 text-center">{t("customize.title")}</h1>
+      <h1 className="text-3xl font-bold mb-8 mx-auto text-center glow-title">{t("customize.title")}</h1>
 
       <div className="flex flex-col md:flex-row gap-8">
         {/* Categories Sidebar */}
@@ -673,7 +659,16 @@ export default function CustomizePage() {
                           return (
                             <button
                               key={subcategory.path}
-                              onClick={() => selectSubcategory(subcategory)}
+                              onClick={() => {
+                                selectSubcategory(subcategory);
+                                // On phones the preview sits below the whole category
+                                // list; bring it into view so the tap visibly does something.
+                                if (window.matchMedia("(max-width: 767px)").matches) {
+                                  requestAnimationFrame(() =>
+                                    imageViewerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                                  );
+                                }
+                              }}
                               className={`block w-full text-left py-1.5 px-3 text-sm rounded-md transition-colors ${
                                 isSubActive
                                   ? "bg-[#0f2a3c] text-[#6fc8e4] font-medium"
@@ -952,7 +947,7 @@ export default function CustomizePage() {
                         <ColorSwatches
                           options={colorOptions}
                           value={hasViews ? selectedColor : selectedImage}
-                          onChange={hasViews ? setSelectedColor : setSelectedImage}
+                          onChange={hasViews ? setSelectedColor : setPickedImage}
                         />
 
                         <div>

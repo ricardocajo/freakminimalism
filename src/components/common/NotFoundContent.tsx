@@ -7,7 +7,7 @@ export default function NotFoundContent() {
   const { t } = useTranslation();
   return (
     <section className="flex flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-      <h1 className="text-2xl font-bold">{t("notFound.title")}</h1>
+      <h1 className="text-2xl font-bold glow-title">{t("notFound.title")}</h1>
       <p className="max-w-md text-sm text-[#A1A1A1]">{t("notFound.description")}</p>
       <Link
         href="/"

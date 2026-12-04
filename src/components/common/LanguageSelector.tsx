@@ -6,20 +6,19 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import Image from 'next/image';
 interface Language {
   code: string;
+  /** Each language's name in itself, as language pickers conventionally show it. */
+  label: string;
 }
 
 const languages: Language[] = [
-  {
-    code: "pt",
-  },
-  {
-    code: "en",
-  },
+  { code: "pt", label: "Português" },
+  { code: "en", label: "English" },
 ];
 
 export function LanguageSelector() {
   const { i18n } = useTranslation();
-  const currentLocale = i18n.language;
+  const currentLocale = i18n.language?.startsWith("en") ? "en" : "pt";
+  const current = languages.find((l) => l.code === currentLocale) ?? languages[0];
   const [open, setOpen] = useState(false);
 
   const changeLanguage = async (lng: string) => {
@@ -29,11 +28,14 @@ export function LanguageSelector() {
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger className="flex items-center px-3 py-1.5 rounded-md transition-colors hover:bg-white/10">
+      <DropdownMenuTrigger
+        aria-label={currentLocale === "pt" ? `Idioma: ${current.label}` : `Language: ${current.label}`}
+        className="flex items-center px-3 py-1.5 rounded-md transition-colors hover:bg-white/10"
+      >
         <div className="w-6 h-6">
           <Image
             src={`/images/flags/${currentLocale === 'pt' ? 'pt' : 'uk'}.svg`}
-            alt={`${currentLocale === 'pt' ? 'Portugal' : 'United Kingdom'} flag`}
+            alt=""
             width={24}
             height={24}
             className="object-contain"
@@ -46,12 +48,14 @@ export function LanguageSelector() {
           <DropdownMenuItem
             key={language.code}
             onClick={() => changeLanguage(language.code)}
+            aria-label={language.label}
+            lang={language.code}
             className="p-0.5"
           >
             <div className="w-6 h-6 mx-auto">
               <Image
                 src={`/images/flags/${language.code === 'pt' ? 'pt' : 'uk'}.svg`}
-                alt={`${language.code === 'pt' ? 'Portugal' : 'United Kingdom'} flag`}
+                alt=""
                 width={24}
                 height={24}
                 className="object-contain"

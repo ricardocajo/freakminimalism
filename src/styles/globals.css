@@ -132,6 +132,8 @@ main {
 }
 
 .glow-title {
+  /* Shrink to the text so the tilt pivots on the words, not the full-width line. */
+  width: fit-content;
   will-change: transform, text-shadow;
   animation:
     glow-pulse 2.8s ease-in-out infinite,

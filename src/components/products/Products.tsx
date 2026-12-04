@@ -5,6 +5,7 @@ import { Images } from "./Images";
 import { Product } from "@/types/types";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
+import { formatPrice } from "@/lib/shop";
 
 interface ProductsProps {
   products: Product[];
@@ -18,7 +19,8 @@ export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
     extraClassname.startsWith("category-") || extraClassname === "";
 
   const gridClassname = [
-    "grid gap-x-3.5 gap-y-6 sm:gap-y-9",
+    "grid gap-x-3 gap-y-5 sm:gap-x-3.5 sm:gap-y-9",
+    !extraClassname.endsWith("-mobile") && "grid-cols-2",
     extraClassname === "colums-mobile" && "grid-cols-auto-fill-110",
     extraClassname === "cart-ord-mobile" && "grid-cols-1",
     "sm:grid-cols-auto-fill-250",
@@ -89,21 +91,21 @@ export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
                   </div>
                 </div>
               </Link>
-              <div className="flex flex-col gap-1.5 px-3.5 py-3 border-t border-border-primary">
+              <div className="flex flex-col gap-1 sm:gap-1.5 px-2.5 py-2.5 sm:px-3.5 sm:py-3 border-t border-border-primary">
                 <Link href={`/${product.categories[0] || "shop"}/${product._id}`} className="min-w-0">
-                  <h2 className="text-sm font-semibold truncate">{name}</h2>
+                  <h2 className="text-sm font-semibold line-clamp-2 sm:line-clamp-1">{name}</h2>
                 </Link>
                 {hasDiscount ? (
                   <div className="flex items-baseline gap-2">
                     <span className="text-sm font-semibold">
-                      {product.discountPrice}€
+                      {formatPrice(product.discountPrice as number, i18n.language)}
                     </span>
                     <span className="text-xs line-through text-[#7F7F7F]">
-                      {product.price}€
+                      {formatPrice(product.price, i18n.language)}
                     </span>
                   </div>
                 ) : (
-                  <span className="text-sm">{product.price}€</span>
+                  <span className="text-sm">{formatPrice(product.price, i18n.language)}</span>
                 )}
               </div>
             </div>

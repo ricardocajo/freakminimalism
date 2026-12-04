@@ -7,9 +7,11 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { getProduct, productHref } from "@/app/actions";
 import { resolveLang } from "@/libs/utils";
+import { SHIPPING_EUR, formatPrice, isTestOnlyCart } from "@/lib/shop";
 import { readMemberCookie, clearMemberCookie, type FreakCardMember } from "@/lib/freakCard";
 
 const ButtonCheckout = dynamic(
@@ -33,7 +35,7 @@ function CheckoutPlaceholder() {
 const PROMO_RE = /^[A-Z0-9]{3,20}$/;
 
 export default function CartPage() {
-  const { cart, removeFromCart, decrementQuantity, addToCart, total } = useCart();
+  const { cart, removeFromCart, decrementQuantity, addToCart, total, hydrated } = useCart();
   const { t, i18n } = useTranslation();
   const [promoCode, setPromoCode] = useState<string>("");
   const [freakCardEmail, setFreakCardEmail] = useState<string>("");
@@ -43,19 +45,28 @@ export default function CartPage() {
   const showEmailError = emailInvalid && emailTouched;
   // Signed-in FREAK CARD member, if the card app left an identity cookie on the
   // shared parent domain. Lets us attribute points without asking them to retype.
-  const [member, setMember] = useState<FreakCardMember | null>(null);
-  // Avoid flashing "empty cart" before localStorage has been read by CartContext.
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    setMember(readMemberCookie());
-    setHydrated(true);
-  }, []);
+  // Read once the page is hydrated (no cookies on the server render).
+  const cookieMember = useMemo<FreakCardMember | null>(
+    () => (hydrated ? readMemberCookie() : null),
+    [hydrated],
+  );
+  const [forgotMember, setForgotMember] = useState(false);
+  // The promo and FREAK CARD fields fold into one-line rows so the fixed
+  // checkout panel stays short on phones.
+  const [promoOpen, setPromoOpen] = useState(false);
+  const [cardOpen, setCardOpen] = useState(false);
+  const member = forgotMember ? null : cookieMember;
+
+  const price = (eur: number) => formatPrice(eur, i18n.language);
+  // Same rule as the checkout route, so this total is what Stripe charges.
+  const shipping = cart.length && !isTestOnlyCart(cart.map((i) => i._id)) ? SHIPPING_EUR : 0;
 
   const forgetMember = () => {
     clearMemberCookie();
-    setMember(null);
+    setForgotMember(true);
   };
 
+  // Avoid flashing "empty cart" before CartContext has read localStorage.
   if (!hydrated) {
     return (
       <div className="pt-12 flex items-center justify-center min-h-[40vh]">
@@ -65,8 +76,8 @@ export default function CartPage() {
   }
 
   return (
-    <div className="pt-12">
-      <h2 className="mb-5 text-xl font-bold sm:text-2xl text-center">{t('cartPage.title')}</h2>
+    <div className="pt-12 pb-8">
+      <h2 className="mb-5 text-xl font-bold sm:text-2xl mx-auto text-center glow-title">{t('cartPage.title')}</h2>
       <div className="grid gap-x-3.5 gap-y-6 sm:gap-y-9 grid-cols-1 sm:grid-cols-auto-fill-250 max-w-2xl mx-auto">
         {cart.length === 0 ? (
           <div className="flex flex-col items-center justify-center w-full h-[calc(100vh-500px)] gap-4 max-w-2xl mx-auto px-4">
@@ -132,20 +143,20 @@ export default function CartPage() {
                 </div>
                 {item.discountPrice && (
                   <span className="flex items-center justify-center px-2 py-1 text-xs font-semibold text-white bg-[#E53E3E] rounded-full">
-                    {Math.round(((item.price - item.discountPrice) / item.price) * 100)}% OFF
+                    -{Math.round(((item.price - item.discountPrice) / item.price) * 100)}%
                   </span>
                 )}
                 {item.discountPrice ? (
                   <div className="flex items-center gap-1">
-                    <span className="text-sm line-through text-[#A1A1A1]">{(item.price * item.quantity).toFixed(2)}€</span>
-                    <span className="text-sm font-semibold">{(item.discountPrice * item.quantity).toFixed(2)}€</span>
+                    <span className="text-sm line-through text-[#A1A1A1]">{price(item.price * item.quantity)}</span>
+                    <span className="text-sm font-semibold">{price(item.discountPrice * item.quantity)}</span>
                   </div>
                 ) : (
-                  <div className="text-sm">{(item.price * item.quantity).toFixed(2)}€</div>
+                  <div className="text-sm">{price(item.price * item.quantity)}</div>
                 )}
                 <div className="flex sm:hidden">
-                  <div className="text-sm pr-2.5 border-r">{item.size}</div>
-                  <div className="text-sm pl-2.5">{item.color}</div>
+                  <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
+                  <div className="text-sm pl-2.5">{t(`colors.${item.color}`, { defaultValue: item.color })}</div>
                 </div>
                 <div className="flex items-center justify-between sm:hidden">
                   <div className="flex bg-black w-min">
@@ -169,7 +180,7 @@ export default function CartPage() {
                       +
                     </button>
                   </div>
-                  <div className="text-sm">{((item.discountPrice ?? item.price) * item.quantity).toFixed(2)}€</div>
+                  <div className="text-sm">{price((item.discountPrice ?? item.price) * item.quantity)}</div>
                 </div>
                 <div className="items-center justify-between hidden sm:flex">
                   <div className="flex bg-black w-min">
@@ -194,8 +205,8 @@ export default function CartPage() {
                     </button>
                   </div>
                   <div className="flex">
-                    <div className="text-sm pr-2.5 border-r">{item.size}</div>
-                    <div className="text-sm pl-2.5">{item.color}</div>
+                    <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
+                    <div className="text-sm pl-2.5">{t(`colors.${item.color}`, { defaultValue: item.color })}</div>
                   </div>
                 </div>
               </div>
@@ -203,31 +214,46 @@ export default function CartPage() {
             );
           })
         )}
-        <div className="fixed left-[50%] translate-x-[-50%] bottom-4 pb-[env(safe-area-inset-bottom)] w-[90%] z-10 sm:w-[420px] rounded-xl overflow-hidden flex flex-col bg-black border border-solid border-border-primary h-min">
-          <div className="flex items-center gap-2 p-2.5 border-b border-border-primary bg-background-secondary">
-            <span className="text-sm whitespace-nowrap px-1">
-              {(t('cartPage.promo.label') !== 'cartPage.promo.label')
-                ? t('cartPage.promo.label')
-                : (i18n.language === 'pt' ? 'Tem um código promocional?' : 'Have a promo code?')}
-            </span>
-            <input
-              type="text"
-              value={promoCode}
-              onChange={(e) => {
-                const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
-                setPromoCode(v);
-              }}
-              placeholder={(t('cartPage.promo.placeholder') !== 'cartPage.promo.placeholder')
-                ? t('cartPage.promo.placeholder')
-                : (i18n.language === 'pt' ? 'Insira o código promocional' : 'Enter promo code')}
-              className="flex-1 bg-transparent border border-border-primary rounded px-3 py-2 text-sm placeholder:text-[#777] focus:outline-none focus:border-border-secondary"
-              aria-label={(i18n.language === 'pt' ? 'Código promocional' : 'Promo code')}
-            />
+      </div>
+      {/* Sticky, not fixed: it rides along while the items scroll, then settles
+        * under the last one so the footer is never hidden behind it. */}
+        {cart.length > 0 && (
+        <div className="sticky bottom-[calc(1rem+env(safe-area-inset-bottom))] mt-8 mx-auto w-[92%] z-10 sm:w-[420px] rounded-xl overflow-hidden flex flex-col bg-black border border-solid border-border-primary h-min shadow-[0_-8px_30px_rgba(0,0,0,0.6)]">
+          <div className="border-b border-border-primary bg-background-secondary">
+            <button
+              type="button"
+              onClick={() => setPromoOpen((o) => !o)}
+              aria-expanded={promoOpen || !!promoCode}
+              className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-sm text-left hover:bg-white/5 transition-colors"
+            >
+              <span>{t('cartPage.promo.label')}</span>
+              <span className="flex items-center gap-2 text-[#A1A1A1]">
+                {promoCode && !promoOpen ? <span className="text-white font-medium">{promoCode}</span> : null}
+                <ChevronDown className={`w-4 h-4 transition-transform ${promoOpen ? "rotate-180" : ""}`} aria-hidden />
+              </span>
+            </button>
+            {promoOpen && (
+              <div className="px-3.5 pb-3">
+                <input
+                  type="text"
+                  value={promoCode}
+                  onChange={(e) => {
+                    const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+                    setPromoCode(v);
+                  }}
+                  placeholder={t('cartPage.promo.placeholder')}
+                  autoFocus
+                  autoCapitalize="characters"
+                  className="w-full bg-transparent border border-border-primary rounded px-3 py-2 text-base sm:text-sm placeholder:text-[#777] focus:outline-none focus:border-border-secondary"
+                  aria-label={t('cartPage.promo.ariaLabel')}
+                />
+              </div>
+            )}
           </div>
           {member ? (
-            <div className="flex items-center gap-2 p-2.5 border-b border-border-primary bg-background-secondary">
-              <span className="text-sm px-1 flex-1 min-w-0">
-                {i18n.language === 'pt' ? 'A ganhar pontos como ' : 'Earning points as '}
+            <div className="flex items-center gap-2 px-3.5 py-3 border-b border-border-primary bg-background-secondary">
+              <span className="text-sm flex-1 min-w-0">
+                {t('cartPage.freakCard.earningAs')}
                 <span className="opacity-70 break-all">{member.email}</span>
               </span>
               <button
@@ -235,50 +261,65 @@ export default function CartPage() {
                 onClick={forgetMember}
                 className="text-xs underline opacity-60 hover:opacity-100 whitespace-nowrap"
               >
-                {i18n.language === 'pt' ? 'Não sou eu' : 'Not me'}
+                {t('cartPage.freakCard.notMe')}
               </button>
             </div>
           ) : (
-            <div className="flex flex-col gap-1.5 p-2.5 border-b border-border-primary bg-background-secondary">
-              <div className="flex items-center gap-2">
-                <span className="text-sm whitespace-nowrap px-1">
-                  {i18n.language === 'pt' ? 'É membro FREAK CARD?' : 'FREAK CARD member?'}
-                </span>
-                <input
-                  type="email"
-                  value={freakCardEmail}
-                  onChange={(e) => setFreakCardEmail(e.target.value.trim().toLowerCase())}
-                  placeholder={i18n.language === 'pt' ? 'Email da sua conta (ganha pontos)' : 'Your account email (earn points)'}
-                  className="flex-1 bg-transparent border border-border-primary rounded px-3 py-2 text-sm placeholder:text-[#777] focus:outline-none focus:border-border-secondary"
-                  aria-label={i18n.language === 'pt' ? 'Email FREAK CARD' : 'FREAK CARD email'}
-                  autoComplete="email"
-                  onBlur={() => setEmailTouched(true)}
-                  aria-invalid={showEmailError}
-                  aria-describedby={showEmailError ? "fc-email-error" : undefined}
-                />
-              </div>
-              {showEmailError && (
-                <p id="fc-email-error" className="text-xs text-[#ff6b6b] px-1">
-                  {t("cartPage.emailInvalid")}
-                </p>
-              )}
-              <a
-                href="https://cliente.freak-minimalism.com/login.html"
-                className="text-xs underline opacity-60 hover:opacity-100 px-1"
+            <div className="border-b border-border-primary bg-background-secondary">
+              <button
+                type="button"
+                onClick={() => setCardOpen((o) => !o)}
+                aria-expanded={cardOpen}
+                className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-sm text-left hover:bg-white/5 transition-colors"
               >
-                {i18n.language === 'pt'
-                  ? 'Entrar no FREAK CARD para ganhar pontos automaticamente'
-                  : 'Sign in to FREAK CARD to earn points automatically'}
-              </a>
+                <span>{t('cartPage.freakCard.question')}</span>
+                <span className="flex items-center gap-2 text-[#A1A1A1] min-w-0">
+                  {freakCardEmail && !cardOpen ? <span className="truncate text-white">{freakCardEmail}</span> : null}
+                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${cardOpen ? "rotate-180" : ""}`} aria-hidden />
+                </span>
+              </button>
+              {(cardOpen || showEmailError) && (
+                <div className="flex flex-col gap-1.5 px-3.5 pb-3">
+                  <input
+                    type="email"
+                    value={freakCardEmail}
+                    onChange={(e) => setFreakCardEmail(e.target.value.trim().toLowerCase())}
+                    placeholder={t('cartPage.freakCard.placeholder')}
+                    autoFocus={cardOpen}
+                    className="w-full bg-transparent border border-border-primary rounded px-3 py-2 text-base sm:text-sm placeholder:text-[#777] focus:outline-none focus:border-border-secondary"
+                    aria-label={t('cartPage.freakCard.ariaLabel')}
+                    autoComplete="email"
+                    inputMode="email"
+                    onBlur={() => setEmailTouched(true)}
+                    aria-invalid={showEmailError}
+                    aria-describedby={showEmailError ? "fc-email-error" : undefined}
+                  />
+                  {showEmailError && (
+                    <p id="fc-email-error" className="text-xs text-[#ff6b6b]">
+                      {t("cartPage.emailInvalid")}
+                    </p>
+                  )}
+                  <a
+                    href="https://cliente.freak-minimalism.com/login.html"
+                    className="text-xs underline opacity-60 hover:opacity-100"
+                  >
+                    {t('cartPage.freakCard.signIn')}
+                  </a>
+                </div>
+              )}
             </div>
           )}
           <div className="flex">
             <div className="flex flex-col p-2.5 justify-center w-1/2 gap-2 text-center">
               <div className="flex gap-2.5 justify-center text-sm">
                 <span>{t('cartPage.total.label')}</span>
-                <span>{total.toFixed(2)}€</span>
+                <span className="font-semibold">{price(total + shipping)}</span>
               </div>
-              <span className="text-xs">{t('cartPage.total.tax')}</span>
+              <span className="text-xs text-[#A1A1A1]">
+                {shipping
+                  ? t('cartPage.total.includes', { shipping: price(shipping) })
+                  : t('cartPage.total.vatOnly')}
+              </span>
             </div>
             <div className="w-1/2 border-l border-solid bg-background-secondary border-border-primary">
               <ButtonCheckout
@@ -291,7 +332,7 @@ export default function CartPage() {
             </div>
           </div>
         </div>
-      </div>
+        )}
     </div>
   );
 }

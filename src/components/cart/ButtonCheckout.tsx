@@ -20,14 +20,14 @@ const KNOWN_ERRORS = ["invalid_promo", "too_many_units", "invalid_item", "empty_
 
 export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCardUserId, disabled }: ButtonCheckoutProps) => {
   const [isPending, startTransition] = useTransition();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const handleCheckout = useCallback(async () => {
     try {
       const res = await fetch("/api/stripe/checkout_sessions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cartItems, promoCode, freakCardEmail, freakCardUserId }),
+        body: JSON.stringify({ cartItems, promoCode, freakCardEmail, freakCardUserId, locale: i18n.language }),
       });
       if (!res.ok) {
         const { error } = await res.json().catch(() => ({ error: undefined }));
@@ -46,13 +46,13 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
       console.error("Error creating checkout session:", error);
       toast.error(t("cartPage.checkoutError"));
     }
-  }, [cartItems, promoCode, freakCardEmail, freakCardUserId, t]);
+  }, [cartItems, promoCode, freakCardEmail, freakCardUserId, t, i18n.language]);
 
   return (
     <button
       onClick={() => startTransition(handleCheckout)}
       disabled={isPending || disabled}
-      className="w-full bg-black text-white py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      className="w-full h-full bg-white text-black font-semibold py-3 px-6 hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {isPending ? <Loader height={20} width={20} /> : t("cartPage.checkout")}
     </button>

@@ -52,7 +52,7 @@ export function LinksDesktop() {
               target="_blank"
               className={navigationMenuTriggerStyle()}
             >
-              FreakCard
+              FREAK CARD
             </Link>
           </NavigationMenuLink>
         </NavigationMenuItem>

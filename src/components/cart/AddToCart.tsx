@@ -7,6 +7,8 @@ import { Product, CartItem } from "@/types/types";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
+import Link from "next/link";
+import { SHIPPING_EUR, formatPrice } from "@/lib/shop";
 
 interface AddToCartProps {
   product: Product;
@@ -50,16 +52,19 @@ export const AddToCart = ({
   }, [product, selectedColor, selectedSize, addToCart, t, i18n.language]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <span className="text-sm text-gray-500">{t('productDetails.color')}: {selectedColor}</span>
-      </div>
+    <div className="flex flex-col gap-3 p-5">
+      <span className="text-sm text-[#A1A1A1]">
+        {t('productDetails.color')}: {t(`colors.${selectedColor}`, { defaultValue: selectedColor })}
+      </span>
       <button
-        className="w-full px-4 py-2 text-white bg-black rounded hover:bg-gray-800 transition-colors"
+        className="w-full px-4 py-3 font-semibold text-black bg-white rounded hover:bg-neutral-200 active:scale-[0.99] transition"
         onClick={handleAddToCart}
       >
         {isPending ? t('cart.adding_to_cart') : t('cart.add_to_cart')}
       </button>
+      <Link href="/delivery" className="text-xs text-center text-[#A1A1A1] hover:text-white underline-offset-2 hover:underline">
+        {t('productDetails.shippingNote', { price: formatPrice(SHIPPING_EUR, i18n.language) })}
+      </Link>
     </div>
   );
 }

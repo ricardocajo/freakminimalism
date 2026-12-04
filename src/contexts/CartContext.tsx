@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import { type CartItem } from "@/types/types";
 import { products } from "@/data/products";
 import { toast } from "sonner";
@@ -16,6 +16,8 @@ interface CartContextType {
   removeFromCart: (item: CartItem) => void;
   decrementQuantity: (item: CartItem) => void;
   emptyCart: () => void;
+  /** False until the saved cart has been read (server render and first client render). */
+  hydrated: boolean;
 }
 
 // Versioned schema so we can throw away old cart shapes when the type changes.
@@ -54,11 +56,9 @@ function reconcile(item: CartItem): CartItem | null {
   };
 }
 
-const loadInitialCart = (): CartItem[] => {
-  if (typeof window === "undefined") return [];
+const parseCart = (saved: string | null): CartItem[] => {
+  if (!saved) return [];
   try {
-    const saved = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!saved) return [];
     const parsed = JSON.parse(saved);
     // Old (pre-v2) shape was a bare array. New shape is { v, items }.
     let rawItems: unknown[] = [];
@@ -78,44 +78,71 @@ const loadInitialCart = (): CartItem[] => {
   }
 };
 
+// localStorage is the store; React reads it through useSyncExternalStore. The
+// server and the hydration render see EMPTY_CART, so the HTML matches, then
+// React re-renders with the saved cart.
+const EMPTY_CART: CartItem[] = [];
+
+const readRaw = (): string | null => {
+  try {
+    return window.localStorage.getItem(CART_STORAGE_KEY);
+  } catch {
+    return null; // storage disabled (e.g. some private modes)
+  }
+};
+
+// getSnapshot must return the same array while the stored text is unchanged.
+let cache: { raw: string | null; items: CartItem[] } = { raw: null, items: EMPTY_CART };
+
+const getSnapshot = (): CartItem[] => {
+  const raw = readRaw();
+  if (raw !== cache.raw) cache = { raw, items: parseCart(raw) };
+  return cache.items;
+};
+const getServerSnapshot = () => EMPTY_CART;
+
+const listeners = new Set<() => void>();
+
+// Also listens to `storage`, which fires when another tab changes the cart, so
+// several open tabs stay in step instead of the last one overwriting the rest.
+const subscribe = (onChange: () => void) => {
+  listeners.add(onChange);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === CART_STORAGE_KEY || e.key === null) onChange();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onStorage);
+  };
+};
+
+const setCart = (update: (prev: CartItem[]) => CartItem[]) => {
+  const prev = getSnapshot();
+  const items = update(prev);
+  if (items === prev) return;
+  const raw = JSON.stringify({ v: CART_SCHEMA_VERSION, items });
+  try {
+    window.localStorage.setItem(CART_STORAGE_KEY, raw);
+    cache = { raw, items };
+  } catch (err) {
+    // Keep the change for this page even though it couldn't be saved: the
+    // stored text is unchanged, so getSnapshot keeps returning these items.
+    cache = { raw: cache.raw, items };
+    if (err instanceof DOMException && err.name === "QuotaExceededError") {
+      toast.error("O teu armazenamento local está cheio. O carrinho pode não ter sido guardado.");
+    }
+  }
+  listeners.forEach((l) => l());
+};
+
+const noopSubscribe = () => () => {};
+
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const hydrated = useRef(false);
-
-  // Persist. Declared before the hydrate effect on purpose: effects run in
-  // order, so on mount this one sees hydrated === false and skips writing the
-  // empty default over the saved cart.
-  useEffect(() => {
-    if (!hydrated.current) return;
-    try {
-      window.localStorage.setItem(
-        CART_STORAGE_KEY,
-        JSON.stringify({ v: CART_SCHEMA_VERSION, items: cart }),
-      );
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "QuotaExceededError") {
-        toast.error("O teu armazenamento local está cheio. O carrinho pode não ter sido guardado.");
-      }
-    }
-  }, [cart]);
-
-  // Hydrate from localStorage once on mount.
-  useEffect(() => {
-    setCart(loadInitialCart());
-    hydrated.current = true;
-  }, []);
-
-  // Keep several open tabs in step: without this, the last tab to change the
-  // cart silently overwrites what the others added.
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === CART_STORAGE_KEY) setCart(loadInitialCart());
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  const cart = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   const addToCart = (item: CartItem) => {
     // Reconcile the incoming item against the catalog so a tampered call to
@@ -158,7 +185,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const emptyCart = () => setCart([]);
+  const emptyCart = () => setCart(() => []);
 
   const { totalItems, total } = useMemo(() => {
     let items = 0;
@@ -173,7 +200,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{ cart, totalItems, total, addToCart, removeFromCart, decrementQuantity, emptyCart }}
+      value={{ cart, totalItems, total, addToCart, removeFromCart, decrementQuantity, emptyCart, hydrated }}
     >
       {children}
     </CartContext.Provider>

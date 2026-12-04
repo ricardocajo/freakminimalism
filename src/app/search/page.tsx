@@ -1,13 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
 import { storefrontProducts as allProducts } from "@/data/products";
 import { Product } from "@/types/types";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
+import { formatPrice } from "@/lib/shop";
 
 const normalizeText = (text: string): string => {
   if (!text) return "";
@@ -17,14 +18,14 @@ const normalizeText = (text: string): string => {
 const SearchContent = () => {
   const searchParams = useSearchParams();
   const query = searchParams.get("q") || "";
-  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const { t, i18n } = useTranslation("common");
   const language = resolveLang(i18n.language);
 
-  useEffect(() => {
+  const filteredProducts = useMemo<Product[]>(() => {
+    if (!query) return allProducts;
     const normalizedSearch = normalizeText(query.trim());
 
-    const filtered = allProducts.filter((product) => {
+    return allProducts.filter((product) => {
       const en = normalizeText(product.translations.en.name);
       const pt = normalizeText(product.translations.pt.name);
 
@@ -35,11 +36,7 @@ const SearchContent = () => {
         normalizedSearch.includes(pt)
       );
     });
-
-    setFilteredProducts(query ? filtered : allProducts);
   }, [query]);
-
-  const heading = useMemo(() => t("search.results"), [t, language]);
 
   return (
     <section>
@@ -59,8 +56,8 @@ const SearchContent = () => {
           </div>
         </div>
         <div className="container mx-auto">
-          <h1 className="text-3xl font-bold mb-8">{heading}</h1>
-          <div className="grid gap-x-3.5 gap-y-6 sm:gap-y-9 sm:grid-cols-auto-fill-250">
+          <h1 className="text-3xl font-bold mb-8 glow-title">{t("search.results")}</h1>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-3.5 sm:gap-y-9 sm:grid-cols-auto-fill-250">
             {filteredProducts.length > 0 ? (
               filteredProducts.map((product) => (
                 <div
@@ -84,7 +81,7 @@ const SearchContent = () => {
                   <div className="flex justify-between flex-col gap-2.5 p-3.5 bg-background-secondary z-10">
                     <div className="flex justify-between w-full">
                       <Link href={`/${product.categories[0] || "shop"}/${product._id}`} className="w-10/12">
-                        <h2 className="text-sm font-semibold truncate">
+                        <h2 className="text-sm font-semibold line-clamp-2 sm:line-clamp-1">
                           {product.translations[language].name}
                         </h2>
                       </Link>
@@ -97,11 +94,11 @@ const SearchContent = () => {
                     <div className="flex items-center gap-1">
                       {product.discountPrice ? (
                         <>
-                          <span className="text-sm line-through text-[#A1A1A1]">{product.price}€</span>
-                          <span className="text-sm font-semibold">{product.discountPrice}€</span>
+                          <span className="text-sm line-through text-[#A1A1A1]">{formatPrice(product.price, i18n.language)}</span>
+                          <span className="text-sm font-semibold">{formatPrice(product.discountPrice, i18n.language)}</span>
                         </>
                       ) : (
-                        <span className="text-sm">{product.price}€</span>
+                        <span className="text-sm">{formatPrice(product.price, i18n.language)}</span>
                       )}
                     </div>
                   </div>

@@ -22,7 +22,7 @@
     "artDescription": "Explora a nossa coleção curada de peças de arte minimalista que trazem elegância a qualquer espaço.",
     "3dworksDescription": "Descobre as nossas peças de arte 3D únicas e instalações que adicionam profundidade e dimensão ao teu espaço.",
     "hatsDescription": "Os nossos chapéus minimalistas combinam estilo e funcionalidade para todas as ocasiões.",
-    "kidsDescription": "Roupas e acessórios minimalistas para crianças que combinam estilo e conforto.",
+    "kidsDescription": "Roupa e acessórios minimalistas para crianças, que juntam estilo e conforto.",
     "accessoriesDescription": "Acessórios elegantes e funcionais que complementam o teu estilo minimalista.",
     "womanDescription": "Moda minimalista para mulheres que combina estilo, conforto e elegância.",
     "manDescription": "Moda minimalista para homens que combina estilo, conforto e sofisticação.",
@@ -32,25 +32,31 @@
     "customize": "Personalizar",
     "customizeDescription": "Cria a tua própria peça — diz-nos a tua ideia.",
     "groupWear": "Para Vestir",
-    "groupCreations": "Criações"
+    "groupCreations": "Criações",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "cart": "Carrinho",
+    "cartItems_one": "Carrinho, 1 artigo",
+    "cartItems_other": "Carrinho, {{count}} artigos"
   },
   "search": {
-    "placeholder": "Procurar Produtos...",
-    "results": "Resultados da Pesquisa",
+    "placeholder": "Procurar...",
+    "results": "Resultados da pesquisa",
     "noResults": "Nenhum resultado encontrado para \"{{query}}\"",
-    "backToHome": "Voltar à Página Inicial"
+    "backToHome": "Voltar à página inicial"
   },
   "footer": {
     "assistance": "Ajuda",
     "about": "Sobre",
     "customize": "Personalizar",
-    "sizeGuide": "Guia de Tamanhos",
+    "sizeGuide": "Guia de tamanhos",
     "delivery": "Entrega",
-    "trademark": "Marca Registada"
+    "trademark": "Marca registada"
   },
   "about": {
     "title": "Essência",
-    "content": "ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ foi fundada em janeiro de 2023 como uma empresa baseada no gosto pela arte e moda.\n\nO nosso foco está em criar vestuário bordado único e exclusivo, bem como peças 3D originais e realizar pinturas e restauros em peças únicas, tudo feito com o nosso estilo artístico próprio.\n\nNa nossa loja encontrarás peças que não encontrarás em mais lado nenhum, peças que nós da ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ usamos e exibimos com orgulho diariamente. No entanto, se não encontrares a peça perfeita que se encaixa no teu estilo pessoal, sente-te à vontade para nos contactares com a tua própria ideia — teremos todo o gosto em trazê-la à vida."
+    "content": "ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ foi fundada em janeiro de 2023 como uma empresa baseada no gosto pela arte e moda.\n\nO nosso foco está em criar vestuário bordado único e exclusivo, bem como peças 3D originais e realizar pinturas e restauros em peças únicas, tudo feito com o nosso estilo artístico próprio.\n\nNa nossa loja encontrarás peças que não encontrarás em mais lado nenhum, peças que nós da ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ usamos e exibimos com orgulho diariamente. No entanto, se não encontrares a peça perfeita que se encaixa no teu estilo pessoal, sente-te à vontade para nos contactares com a tua própria ideia — teremos todo o gosto em trazê-la à vida.",
+    "viewShop": "Ver loja"
   },
   "products": {
     "customizeButton": "Envia-nos a tua ideia",
@@ -68,81 +74,93 @@
     "viewAll": "VER TODOS",
     "total": {
       "label": "Total:",
-      "tax": "+ IVA INCLUÍDO"
+      "includes": "Inclui {{shipping}} de portes e IVA",
+      "vatOnly": "IVA incluído"
     },
     "promo": {
-      "label": "Tem um código promocional?",
-      "placeholder": "Insira o código promocional"
+      "label": "Tens um código promocional?",
+      "placeholder": "Insere o código promocional",
+      "ariaLabel": "Código promocional"
     },
-    "checkout": "Continuar",
+    "checkout": "Finalizar compra",
     "checkoutError": "Não foi possível iniciar o pagamento. Tenta novamente.",
     "remove": "Remover artigo",
     "increase": "Aumentar quantidade",
-    "decrease": "Diminuir quantidade"
+    "decrease": "Diminuir quantidade",
+    "freakCard": {
+      "earningAs": "A ganhar pontos como ",
+      "notMe": "Não sou eu",
+      "question": "És membro FREAK CARD?",
+      "placeholder": "Email da tua conta",
+      "ariaLabel": "Email FREAK CARD",
+      "signIn": "Entra no FREAK CARD para ganhares pontos automaticamente"
+    }
   },
   "productDetails": {
     "composition": "COMPOSIÇÃO",
     "care": "CUIDADOS",
     "youMightAlsoLike": "TAMBÉM PODERÁS GOSTAR DE...",
-    "color": "Cor"
+    "color": "Cor",
+    "shippingNote": "Envio para Portugal: {{price}} · 3-7 dias úteis"
   },
   "sizeGuidePage": {
-    "title": "Guia de Tamanhos",
+    "title": "Guia de tamanhos",
     "description": "Encontrar o tamanho ideal é essencial para o conforto e estilo. Usa o nosso guia de tamanhos para garantir que escolhas o tamanho certo para a nossa roupa minimalista.",
     "howToMeasure": {
-      "title": "Como Medir",
+      "title": "Como medir",
       "steps": [
         "Mede o peito na parte mais larga",
         "Mede a cintura na linha natural da cintura",
         "Mede a entreperna desde a virilha até ao tornozelo"
       ]
     },
-    "sizeCharts": {
-      "title": "Tabela de Tamanhos",
-      "tshirts": {
-        "title": "T-shirts",
-        "chest": "Peito (cm)",
-        "length": "Comprimento (cm)"
-      },
-      "pants": {
-        "title": "Calças",
-        "waist": "Cintura (cm)",
-        "inseam": "Entreperna (cm)"
-      }
-    }
+    "categories": {
+      "man": "Homem",
+      "woman": "Mulher",
+      "kid": "Crianças"
+    },
+    "garments": {
+      "hood": "Hoodie",
+      "longsleeve": "Manga comprida",
+      "polo": "Polo",
+      "sweat": "Sweatshirt",
+      "tshirt": "T-shirt",
+      "zipp": "Casaco com fecho",
+      "baseball": "T-shirt baseball",
+      "cavas": "Cavas"
+    },
+    "chartAlt": "Tabela de medidas: {{garment}} ({{category}})"
   },
   "deliveryPage": {
-    "title": "Informações de Entrega",
-    "description": "Oferecemos envios rápidos e fiáveis para todo o mundo. Aqui está tudo o que precisas de saber sobre o nosso processo de entrega.",
+    "title": "Informações de entrega",
+    "description": "Enviamos para todo o Portugal: continente, Madeira e Açores. Aqui tens os prazos e os custos.",
     "shippingOptions": {
-      "title": "Opções de Envio",
-      "standard": {
-        "title": "Envio Normal",
-        "duration": "3-7 dias úteis",
-        "price": "Grátis para encomendas acima de €100"
-      },
-      "personalize": {
-        "title": "Personalização",
-        "duration": "1-2 semanas"
-      },
+      "title": "Prazos e custos",
       "processing": {
-        "title": "Processamento",
+        "title": "Preparação da encomenda",
         "duration": "1-2 dias úteis"
       },
-      "islands": {
-        "title": "Envio para Ilhas",
-        "duration": "- dias úteis",
-        "price": "Grátis para encomendas acima de €100"
+      "personalize": {
+        "title": "Peças personalizadas",
+        "duration": "1-2 semanas de produção"
       },
-      "intercontinental": {
-        "title": "Intercontinental",
-        "duration": "- dias úteis",
-        "price": "Grátis para encomendas acima de €150"
+      "mainland": {
+        "title": "Portugal continental",
+        "duration": "3-7 dias úteis",
+        "price": "Portes: {{price}}",
+        "free": "Grátis para encomendas acima de 100 €"
+      },
+      "islands": {
+        "title": "Madeira e Açores",
+        "duration": "Pode demorar mais alguns dias do que no continente",
+        "price": "Portes: {{price}}",
+        "free": "Grátis para encomendas acima de 100 €"
       }
     },
+    "onlyPortugal": "De momento só enviamos para moradas em Portugal.",
     "tracking": {
-      "title": "Acompanhamento da Encomenda",
-      "description": "Assim que a tua encomenda for enviada, receberás um número de rastreio por email. Podes acompanhar o teu pacote com esse número no site da transportadora."
+      "title": "Acompanhamento da encomenda",
+      "description": "Assim que a tua encomenda for enviada, recebes um número de seguimento por email. Com esse número podes acompanhar a encomenda no site da transportadora."
     }
   },
   "successPage": {
@@ -167,7 +185,7 @@
     "retry": "Tentar novamente"
   },
   "customize": {
-    "title": "Personalização",
+    "title": "Personalizar",
     "categoriesTitle": "Categorias",
     "color": "Cor",
     "noColors": "Sem cores disponíveis",
@@ -226,5 +244,20 @@
       "Frente": "Frente",
       "Trás": "Costas"
     }
+  },
+  "colors": {
+    "Black": "Preto",
+    "Dark Grey": "Cinzento-escuro",
+    "Green": "Verde",
+    "Grey": "Cinzento",
+    "Magenta": "Magenta",
+    "Orange": "Laranja",
+    "Pink": "Rosa",
+    "Purple": "Roxo",
+    "Teal": "Azul-petróleo",
+    "White": "Branco"
+  },
+  "sizes": {
+    "Tamanho Único": "Tamanho único"
   }
 }

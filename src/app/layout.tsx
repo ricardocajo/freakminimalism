@@ -9,6 +9,7 @@ import { Navbar } from "@/components/common/Navbar";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "sonner";
+import { SITE_URL } from "@/lib/site";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -18,13 +19,22 @@ const quicksand = Quicksand({
 
 export const metadata: Metadata = {
   // Resolves relative canonical URLs (product pages) to absolute ones.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://freak-minimalism.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Freak Minimalism",
     template: "%s | Freak Minimalism",
   },
   description:
-    "Freak Minimalism — minimalist apparel and custom designs. Descobre a nossa coleção e envia-nos a tua ideia para criarmos algo só teu.",
+    "Roupa e acessórios minimalistas, bordados e personalizados em Portugal. Descobre a nossa coleção e envia-nos a tua ideia para criarmos algo só teu.",
+  // Link previews (WhatsApp, Instagram, Facebook). Pages with their own image
+  // (products) override `images`.
+  openGraph: {
+    type: "website",
+    siteName: "Freak Minimalism",
+    locale: "pt_PT",
+    images: [{ url: "/montra.jpg", width: 1824, height: 1026, alt: "Montra da Freak Minimalism" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

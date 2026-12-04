@@ -20,6 +20,10 @@ i18n
     supportedLngs: SUPPORTED as unknown as string[],
     nonExplicitSupportedLngs: true, // map en-US → en, pt-PT → pt etc.
     load: 'languageOnly',
+    // Translations are bundled, so initialise synchronously: i18next 24+
+    // defaults to async init, which leaves `t` not ready during some server
+    // renders and made them differ from the browser's first render.
+    initAsync: false,
     debug: process.env.NODE_ENV === 'development',
     ns: ['common'],
     defaultNS: 'common',

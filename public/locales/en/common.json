@@ -29,28 +29,34 @@
     "partnershipsDescription": "Explore our collaborations with talented artists and creators.",
     "handcraft": "Handcraft",
     "handcraftDescription": "Hand-made pieces, one at a time, with time and attention to detail.",
-    "customize": "Customize",
+    "customize": "Customise",
     "customizeDescription": "Make it your own — tell us your idea.",
     "groupWear": "To Wear",
-    "groupCreations": "Creations"
+    "groupCreations": "Creations",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "cart": "Shopping cart",
+    "cartItems_one": "Shopping cart, 1 item",
+    "cartItems_other": "Shopping cart, {{count}} items"
   },
   "search": {
-    "placeholder": "Search Products...",
-    "results": "Search Results",
+    "placeholder": "Search...",
+    "results": "Search results",
     "noResults": "No results found for \"{{query}}\"",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to home"
   },
   "footer": {
     "assistance": "Assistance",
     "about": "About",
-    "customize": "Customize",
+    "customize": "Customise",
     "sizeGuide": "Size guide",
     "delivery": "Delivery",
-    "trademark": "Registered Trademark"
+    "trademark": "Registered trademark"
   },
   "about": {
     "title": "Essence",
-    "content": "ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ was founded in January 2023 as a company with a passion for art and fashion.\n\nOur focus is on creating unique and exclusive embroidered clothing, as well as original 3D pieces and restoring unique items, all crafted with our unique artistic style.\n\nIn our store you'll find items you won't find anywhere else, pieces that we at ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ are proud to wear and showcase daily. However, if you don't find that perfect item that matches your personal style, feel free to contact us with your own idea and we'll be thrilled to bring it to life."
+    "content": "ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ was founded in January 2023 as a company with a passion for art and fashion.\n\nOur focus is on creating unique and exclusive embroidered clothing, as well as original 3D pieces and restoring unique items, all crafted with our unique artistic style.\n\nIn our shop you'll find items you won't find anywhere else, pieces that we at ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ are proud to wear and showcase daily. However, if you don't find that perfect item that matches your personal style, feel free to contact us with your own idea and we'll be thrilled to bring it to life.",
+    "viewShop": "View shop"
   },
   "products": {
     "customizeButton": "Send us your idea",
@@ -68,81 +74,93 @@
     "viewAll": "VIEW ALL",
     "total": {
       "label": "Total:",
-      "tax": "+ TAX INCL."
+      "includes": "Incl. {{shipping}} shipping and VAT",
+      "vatOnly": "VAT included"
     },
     "promo": {
       "label": "Have a promo code?",
-      "placeholder": "Enter promo code"
+      "placeholder": "Enter promo code",
+      "ariaLabel": "Promo code"
     },
-    "checkout": "Continue",
+    "checkout": "Checkout",
     "checkoutError": "Could not start the payment. Please try again.",
     "remove": "Remove item",
     "increase": "Increase quantity",
-    "decrease": "Decrease quantity"
+    "decrease": "Decrease quantity",
+    "freakCard": {
+      "earningAs": "Earning points as ",
+      "notMe": "Not me",
+      "question": "FREAK CARD member?",
+      "placeholder": "Your account email",
+      "ariaLabel": "FREAK CARD email",
+      "signIn": "Sign in to FREAK CARD to earn points automatically"
+    }
   },
   "productDetails": {
     "composition": "COMPOSITION",
     "care": "CARE",
     "youMightAlsoLike": "YOU MIGHT ALSO LIKE...",
-    "color": "Color"
+    "color": "Colour",
+    "shippingNote": "Shipping in Portugal: {{price}} · 3-7 working days"
   },
   "sizeGuidePage": {
-    "title": "Size Guide",
+    "title": "Size guide",
     "description": "Finding the perfect fit is essential for comfort and style. Use our size guide to ensure you get the right size for our minimalist clothing.",
     "howToMeasure": {
-      "title": "How to Measure",
+      "title": "How to measure",
       "steps": [
         "Measure your chest at the widest point",
         "Measure your waist at the natural waistline",
         "Measure your inseam from crotch to ankle"
       ]
     },
-    "sizeCharts": {
-      "title": "Size Charts",
-      "tshirts": {
-        "title": "T-Shirts",
-        "chest": "Chest (cm)",
-        "length": "Length (cm)"
-      },
-      "pants": {
-        "title": "Pants",
-        "waist": "Waist (cm)",
-        "inseam": "Inseam (cm)"
-      }
-    }
+    "categories": {
+      "man": "Man",
+      "woman": "Woman",
+      "kid": "Kids"
+    },
+    "garments": {
+      "hood": "Hoodie",
+      "longsleeve": "Long sleeve",
+      "polo": "Polo",
+      "sweat": "Sweatshirt",
+      "tshirt": "T-shirt",
+      "zipp": "Zip hoodie",
+      "baseball": "Baseball T-shirt",
+      "cavas": "Tank top"
+    },
+    "chartAlt": "Size chart: {{garment}} ({{category}})"
   },
   "deliveryPage": {
-    "title": "Delivery Information",
-    "description": "We offer fast and reliable shipping worldwide. Here's everything you need to know about our delivery process.",
+    "title": "Delivery information",
+    "description": "We ship across Portugal: the mainland, Madeira and the Azores. Here are the times and costs.",
     "shippingOptions": {
-      "title": "Shipping Options",
-      "standard": {
-        "title": "Standard Shipping",
-        "duration": "3-7 business days",
-        "price": "Free for orders over €100"
+      "title": "Times and costs",
+      "processing": {
+        "title": "Order preparation",
+        "duration": "1-2 working days"
       },
       "personalize": {
-        "title": "Personalização",
-        "duration": "1-2 weeks"
+        "title": "Customised pieces",
+        "duration": "1-2 weeks to make"
       },
-      "processing": {
-        "title": "Processing",
-        "duration": "1-2 business days"
+      "mainland": {
+        "title": "Mainland Portugal",
+        "duration": "3-7 working days",
+        "price": "Shipping: {{price}}",
+        "free": "Free for orders over €100"
       },
       "islands": {
-        "title": "Islands",
-        "duration": "- business days",
-        "price": "Free for orders over €100"
-      },
-      "intercontinental": {
-        "title": "Intercontinental",
-        "duration": "- business days",
-        "price": "Free for orders over €150"
+        "title": "Madeira and the Azores",
+        "duration": "May take a few days longer than the mainland",
+        "price": "Shipping: {{price}}",
+        "free": "Free for orders over €100"
       }
     },
+    "onlyPortugal": "For now we only ship to addresses in Portugal.",
     "tracking": {
-      "title": "Tracking Your Order",
-      "description": "Once your order is shipped, you'll receive a tracking number via email. You can track your package using this number on the carrier's website."
+      "title": "Tracking your order",
+      "description": "Once your order has shipped, you'll receive a tracking number by email. Use it to follow your order on the carrier's website."
     }
   },
   "successPage": {
@@ -167,7 +185,7 @@
     "retry": "Try again"
   },
   "customize": {
-    "title": "Customisation",
+    "title": "Customise",
     "categoriesTitle": "Categories",
     "color": "Colour",
     "noColors": "No colours available",
@@ -256,5 +274,20 @@
       "Panamá Curto": "Short-brim panama",
       "Tradicional": "Traditional"
     }
+  },
+  "colors": {
+    "Black": "Black",
+    "Dark Grey": "Dark grey",
+    "Green": "Green",
+    "Grey": "Grey",
+    "Magenta": "Magenta",
+    "Orange": "Orange",
+    "Pink": "Pink",
+    "Purple": "Purple",
+    "Teal": "Teal",
+    "White": "White"
+  },
+  "sizes": {
+    "Tamanho Único": "One size"
   }
 }

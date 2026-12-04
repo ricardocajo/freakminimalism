@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { LinksDesktop } from "./LinksDesktop";
 import SearchInput from "./SearchInput";
 import { useCart } from "@/contexts/CartContext";
@@ -10,13 +10,19 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import FMLogo from "./FMLogo";
 
+const noopSubscribe = () => () => {};
+
 export const Navbar = () => {
-  const { t, ready } = useTranslation("common");
-  const { totalItems } = useCart();
+  const { t } = useTranslation("common");
+  const { totalItems: cartCount } = useCart();
+  // The navbar sits in its own Suspense boundary and can hydrate after the
+  // cart has already been read from localStorage. Rendering that count while
+  // hydrating would differ from the server HTML (always 0), so show it only
+  // once this component itself is hydrated.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const totalItems = hydrated ? cartCount : 0;
   const [isHeaderOpen, setIsHeaderOpen] = useState(false);
 
-  // Fallback labels keep the navbar usable while translations load.
-  const label = (key: string, fallback: string) => (ready ? t(key) : fallback);
 
   const openHeader = () => {
     document.body.style.overflow = "hidden";
@@ -29,23 +35,23 @@ export const Navbar = () => {
   };
 
   const linksData = [
-    { path: "/about", name: label("navbar.about", "About") },
-    { path: "/woman", name: label("navbar.woman", "Woman") },
-    { path: "/man", name: label("navbar.man", "Man") },
-    { path: "/kids", name: label("navbar.kids", "Kids") },
-    { path: "/hats", name: label("navbar.hats", "Hats") },
-    { path: "/accessories", name: label("navbar.accessories", "Accessories") },
-    { path: "/art", name: label("navbar.art", "Art") },
-    { path: "/handcraft", name: label("navbar.handcraft", "Handcraft") },
-    { path: "/3dworks", name: label("navbar.3dworks", "3D Works") },
-    { path: "/partnerships", name: label("navbar.partnerships", "Partnerships") },
+    { path: "/about", name: t("navbar.about") },
+    { path: "/woman", name: t("navbar.woman") },
+    { path: "/man", name: t("navbar.man") },
+    { path: "/kids", name: t("navbar.kids") },
+    { path: "/hats", name: t("navbar.hats") },
+    { path: "/accessories", name: t("navbar.accessories") },
+    { path: "/art", name: t("navbar.art") },
+    { path: "/handcraft", name: t("navbar.handcraft") },
+    { path: "/3dworks", name: t("navbar.3dworks") },
+    { path: "/partnerships", name: t("navbar.partnerships") },
   ];
 
   return (
     <header className="pointer-events-auto w-full px-3.5 gap-4 xs:px-6 sm:px-12 py-6 flex items-center justify-between bg-background-secondary border-b border-solid border-border-primary">
       <button
         onClick={openHeader}
-        aria-label="Open menu"
+        aria-label={t("navbar.openMenu")}
         className="flex px-4 py-2 lg:hidden"
       >
         <svg width="24" height="24" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -68,7 +74,7 @@ export const Navbar = () => {
       >
         <ul className="flex justify-between text-sm gap-9">
           <li>
-            <button onClick={closeHeader} aria-label="Close menu" className="px-4 py-2">
+            <button onClick={closeHeader} aria-label={t("navbar.closeMenu")} className="px-4 py-2">
               <svg width="24" height="24" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
@@ -89,7 +95,7 @@ export const Navbar = () => {
           <ul className="flex flex-col justify-between text-sm gap-9">
             <li className="flex items-center justify-center">
               <Link href="https://cliente.freak-minimalism.com/" target="_blank" onClick={closeHeader}>
-                FreakCard
+                FREAK CARD
               </Link>
             </li>
             <li className="flex items-center justify-center">
@@ -99,12 +105,12 @@ export const Navbar = () => {
             </li>
             <li className="flex items-center justify-center">
               <Link href="/" onClick={closeHeader}>
-                {label("cartPage.viewAll", "VIEW ALL")}
+                {t("cartPage.viewAll")}
               </Link>
             </li>
             <li className="flex items-center justify-center">
               <Link href="/customize" onClick={closeHeader}>
-                {label("navbar.customize", "Customize")}
+                {t("navbar.customize")}
               </Link>
             </li>
             {linksData.slice(1).map((link) => (
@@ -142,7 +148,7 @@ export const Navbar = () => {
         <li className="flex items-center justify-center">
           <Link
             href="/cart"
-            aria-label={`Shopping cart${totalItems > 0 ? `, ${totalItems} items` : ""}`}
+            aria-label={t(totalItems > 0 ? "navbar.cartItems" : "navbar.cart", { count: totalItems })}
             className="relative flex items-center justify-center w-10 h-10 rounded-full transition-colors hover:bg-[#1F1F1F] ring-0 hover:ring-1 hover:ring-[#2E2E2E]"
           >
             <div className="relative w-9 h-9 flex items-center justify-center">

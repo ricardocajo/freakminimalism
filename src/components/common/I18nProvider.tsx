@@ -31,6 +31,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     else window.addEventListener("load", schedule, { once: true });
 
     const remember = (lng: string) => {
+      // Screen readers, browser translation and spell-check read this.
+      document.documentElement.lang = lng.startsWith("en") ? "en" : "pt";
       try {
         localStorage.setItem(STORAGE_KEY, lng);
       } catch {

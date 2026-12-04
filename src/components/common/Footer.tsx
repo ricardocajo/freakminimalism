@@ -108,7 +108,7 @@ export const Footer = () => {
                 target="_blank"
                 className={linkStyles}
               >
-                AlphaRed
+                Alpha Red Airsoft
               </Link>
             </li>
             <li className={liStyles}>

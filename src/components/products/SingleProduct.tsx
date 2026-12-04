@@ -14,6 +14,7 @@ import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { colorMapping } from "@/helpers/colorMapping";
 import { resolveLang } from "@/libs/utils";
+import { formatPrice } from "@/lib/shop";
 
 interface SingleProductProps {
   product: Product;
@@ -43,41 +44,43 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
               <h1 className="text-3xl font-bold">
                 {product.translations[language].name}
               </h1>
-              <p className="text-[#A1A1A1] text-sm">
-                {product.translations[language].description}
-              </p>
+              {product.translations[language].description ? (
+                <p className="text-[#A1A1A1] text-sm">
+                  {product.translations[language].description}
+                </p>
+              ) : null}
               <div className="flex items-center gap-3 mt-1">
                 {product.discountPrice ? (
                   <>
                     <span className="text-base line-through text-[#7F7F7F]">
-                      {product.price}€
+                      {formatPrice(product.price, i18n.language)}
                     </span>
                     <span className="text-lg font-semibold">
-                      {product.discountPrice}€
+                      {formatPrice(product.discountPrice, i18n.language)}
                     </span>
                     <span className="ml-auto flex items-center justify-center px-2 py-1 text-xs font-semibold text-white bg-[#E53E3E] rounded-full">
                       -{Math.round(((product.price - product.discountPrice) / product.price) * 100)}%
                     </span>
                   </>
                 ) : (
-                  <span className="text-lg font-semibold">{product.price}€</span>
+                  <span className="text-lg font-semibold">{formatPrice(product.price, i18n.language)}</span>
                 )}
               </div>
             </div>
             <div className="p-5">
-              <div className="grid grid-cols-4 gap-2.5 justify-center">
+              <div className="flex flex-wrap gap-2.5">
                 {product.sizes.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
                     aria-pressed={selectedSize === size}
-                    className={`flex items-center justify-center border border-solid px-1 py-1.5 rounded transition duration-150 ease text-13 ${
+                    className={`flex items-center justify-center min-w-[3.5rem] border border-solid px-3 py-1.5 rounded transition duration-150 ease text-13 ${
                       selectedSize === size
                         ? "bg-white text-black border-white"
                         : "bg-black border-border-primary hover:border-border-secondary"
                     }`}
                   >
-                    <span>{size}</span>
+                    <span>{t(`sizes.${size}`, { defaultValue: size })}</span>
                   </button>
                 ))}
               </div>
@@ -88,9 +91,9 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                     <button
                       key={color}
                       onClick={() => setSelectedColor(color)}
-                      aria-label={color}
+                      aria-label={t(`colors.${color}`, { defaultValue: color })}
                       aria-pressed={isSelected}
-                      title={color}
+                      title={t(`colors.${color}`, { defaultValue: color })}
                       className={`w-9 h-9 rounded-full transition-all duration-150 ease outline-none ring-offset-2 ring-offset-background-secondary ${
                         isSelected
                           ? "ring-2 ring-white scale-105"
