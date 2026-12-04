@@ -35,7 +35,9 @@ export async function POST(request: Request) {
     const { cartItems, promoCode, freakCardEmail, freakCardUserId, locale } = await request.json();
     // Stripe's page, its shipping label and the receipt follow the language
     // the customer was browsing in.
-    const english = typeof locale === 'string' && locale.toLowerCase().startsWith('en');
+    const lang = typeof locale === 'string' ? locale.toLowerCase().slice(0, 2) : 'pt';
+    const stripeLocale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es' : 'pt';
+    const shippingLabel = lang === 'en' ? 'Shipping (Portugal)' : lang === 'es' ? 'Envío a Portugal' : 'Envio para Portugal';
 
     if (!Array.isArray(cartItems) || cartItems.length === 0) {
       return NextResponse.json({ error: 'empty_cart' }, { status: 400 });
@@ -120,7 +122,7 @@ export async function POST(request: Request) {
                   amount: SHIPPING_CENTS,
                   currency: 'eur',
                 },
-                display_name: english ? 'Shipping (Portugal)' : 'Envio para Portugal',
+                display_name: shippingLabel,
               },
             },
           ],
@@ -131,7 +133,7 @@ export async function POST(request: Request) {
         payment_method_types: ['card'],
         line_items: lineItems,
         mode: 'payment',
-        locale: english ? 'en-GB' : 'pt',
+        locale: stripeLocale,
         ...promotion,
         ...(email ? { customer_email: email } : {}),
         billing_address_collection: 'required',

@@ -32,7 +32,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
     const remember = (lng: string) => {
       // Screen readers, browser translation and spell-check read this.
-      document.documentElement.lang = lng.startsWith("en") ? "en" : "pt";
+      document.documentElement.lang = lng.startsWith("en") ? "en" : lng.startsWith("es") ? "es" : "pt";
       try {
         localStorage.setItem(STORAGE_KEY, lng);
       } catch {

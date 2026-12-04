@@ -19,9 +19,9 @@ export const isTestOnlyCart = (priceIds: Iterable<string>) => {
   );
 };
 
-/** "16,00 €" in Portuguese, "€16.00" in English. */
+/** "16,00 €" in Portuguese and Spanish, "€16.00" in English. */
 export const formatPrice = (eur: number, lang: string) =>
-  new Intl.NumberFormat(lang.startsWith("en") ? "en-GB" : "pt-PT", {
+  new Intl.NumberFormat(lang.startsWith("en") ? "en-GB" : lang.startsWith("es") ? "es-ES" : "pt-PT", {
     style: "currency",
     currency: "EUR",
   }).format(eur);

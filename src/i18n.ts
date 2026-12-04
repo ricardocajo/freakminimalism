@@ -3,8 +3,9 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 import enTranslations from '../public/locales/en/common.json';
 import ptTranslations from '../public/locales/pt/common.json';
+import esTranslations from '../public/locales/es/common.json';
 
-const SUPPORTED = ['pt', 'en'] as const;
+const SUPPORTED = ['pt', 'en', 'es'] as const;
 
 i18n
   .use(LanguageDetector)
@@ -33,6 +34,7 @@ i18n
     resources: {
       en: { common: enTranslations },
       pt: { common: ptTranslations },
+      es: { common: esTranslations },
     },
     detection: {
       // Detection order — first hit wins. localStorage persists user choice

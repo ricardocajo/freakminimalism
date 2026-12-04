@@ -1,0 +1,293 @@
+{
+  "cart": {
+    "limit_reached": "Puedes añadir hasta 20 unidades de cada producto.",
+    "title": "Carrito",
+    "added_to_cart": "Añadido al carrito",
+    "add_to_cart": "Añadir al carrito",
+    "adding_to_cart": "Añadiendo al carrito..."
+  },
+  "navbar": {
+    "about": "Sobre nosotros",
+    "art": "Arte",
+    "3dworks": "Trabajos 3D",
+    "hats": "Gorras y sombreros",
+    "kids": "Niños",
+    "accessories": "Accesorios",
+    "woman": "Mujer",
+    "man": "Hombre",
+    "partnerships": "Colaboraciones",
+    "collections": "Colecciones",
+    "viewAll": "VER TODO",
+    "discoverWardrobe": "Descubre nuestra colección de productos minimalistas para cualquier ocasión.",
+    "artDescription": "Explora nuestra colección de piezas de arte minimalista que dan elegancia a cualquier espacio.",
+    "3dworksDescription": "Descubre nuestras piezas de arte 3D únicas, que añaden profundidad y dimensión a tu espacio.",
+    "hatsDescription": "Nuestras gorras y sombreros minimalistas combinan estilo y funcionalidad para cualquier ocasión.",
+    "kidsDescription": "Ropa y accesorios minimalistas para niños, que combinan estilo y comodidad.",
+    "accessoriesDescription": "Accesorios elegantes y funcionales que completan tu estilo minimalista.",
+    "womanDescription": "Moda minimalista para mujer que combina estilo, comodidad y elegancia.",
+    "manDescription": "Moda minimalista para hombre que combina estilo, comodidad y sofisticación.",
+    "partnershipsDescription": "Explora nuestras colaboraciones con artistas y creadores con talento.",
+    "handcraft": "Artesanía",
+    "handcraftDescription": "Piezas hechas a mano, una a una, con tiempo y atención al detalle.",
+    "customize": "Personalizar",
+    "customizeDescription": "Hazlo tuyo: cuéntanos tu idea.",
+    "groupWear": "Para vestir",
+    "groupCreations": "Creaciones",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "cart": "Carrito",
+    "cartItems_one": "Carrito, 1 artículo",
+    "cartItems_other": "Carrito, {{count}} artículos"
+  },
+  "search": {
+    "placeholder": "Buscar...",
+    "results": "Resultados de la búsqueda",
+    "noResults": "No hay resultados para \"{{query}}\"",
+    "backToHome": "Volver al inicio"
+  },
+  "footer": {
+    "assistance": "Ayuda",
+    "about": "Sobre nosotros",
+    "customize": "Personalizar",
+    "sizeGuide": "Guía de tallas",
+    "delivery": "Envíos",
+    "trademark": "Marca registrada"
+  },
+  "about": {
+    "title": "Esencia",
+    "content": "ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ se fundó en enero de 2023 como una empresa nacida del gusto por el arte y la moda.\n\nNos centramos en crear ropa bordada única y exclusiva, además de piezas 3D originales, y en pintar y restaurar piezas únicas, todo con nuestro propio estilo artístico.\n\nEn nuestra tienda encontrarás piezas que no encontrarás en ningún otro sitio, piezas que en ғʀᴇᴀᴋ ̶m̶i̶n̶i̶m̶a̶l̶i̶s̶m̶ llevamos y enseñamos con orgullo cada día. Y si no encuentras la pieza perfecta para tu estilo, escríbenos con tu propia idea: estaremos encantados de hacerla realidad.",
+    "viewShop": "Ver tienda"
+  },
+  "products": {
+    "customizeButton": "Envíanos tu idea",
+    "customizeMessage": "◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑",
+    "no_size_message": "Tienes que elegir una talla para guardar el producto"
+  },
+  "cartPage": {
+    "emailInvalid": "Este email no parece correcto. Revísalo o deja el campo vacío.",
+    "title": "TU CARRITO",
+    "empty": {
+      "title": "TU CARRITO ESTÁ VACÍO",
+      "description": "Cuando añadas algo a tu carrito, aparecerá aquí. ¿Empezamos?",
+      "button": "Empezar"
+    },
+    "viewAll": "VER TODO",
+    "total": {
+      "label": "Total:",
+      "includes": "Incluye {{shipping}} de envío e IVA",
+      "vatOnly": "IVA incluido"
+    },
+    "promo": {
+      "label": "¿Tienes un código promocional?",
+      "placeholder": "Introduce el código promocional",
+      "ariaLabel": "Código promocional"
+    },
+    "checkout": "Finalizar compra",
+    "checkoutError": "No se ha podido iniciar el pago. Inténtalo de nuevo.",
+    "remove": "Quitar artículo",
+    "increase": "Aumentar cantidad",
+    "decrease": "Reducir cantidad",
+    "freakCard": {
+      "earningAs": "Ganando puntos como ",
+      "notMe": "No soy yo",
+      "question": "¿Eres miembro FREAK CARD?",
+      "placeholder": "Email de tu cuenta",
+      "ariaLabel": "Email FREAK CARD",
+      "signIn": "Entra en FREAK CARD para ganar puntos automáticamente"
+    }
+  },
+  "productDetails": {
+    "composition": "COMPOSICIÓN",
+    "care": "CUIDADOS",
+    "youMightAlsoLike": "TAMBIÉN TE PUEDE GUSTAR...",
+    "color": "Color",
+    "shippingNote": "Envío a Portugal: {{price}} · 3-7 días laborables"
+  },
+  "sizeGuidePage": {
+    "title": "Guía de tallas",
+    "description": "Encontrar la talla ideal es clave para la comodidad y el estilo. Usa nuestra guía para elegir la talla correcta de nuestra ropa minimalista.",
+    "howToMeasure": {
+      "title": "Cómo medir",
+      "steps": [
+        "Mide el pecho por la parte más ancha",
+        "Mide la cintura en la línea natural de la cintura",
+        "Mide la entrepierna desde la ingle hasta el tobillo"
+      ]
+    },
+    "categories": {
+      "man": "Hombre",
+      "woman": "Mujer",
+      "kid": "Niños"
+    },
+    "garments": {
+      "hood": "Sudadera con capucha",
+      "longsleeve": "Manga larga",
+      "polo": "Polo",
+      "sweat": "Sudadera",
+      "tshirt": "Camiseta",
+      "zipp": "Sudadera con cremallera",
+      "baseball": "Camiseta béisbol",
+      "cavas": "Camiseta de tirantes"
+    },
+    "chartAlt": "Tabla de tallas: {{garment}} ({{category}})"
+  },
+  "deliveryPage": {
+    "title": "Información de envío",
+    "description": "Enviamos a todo Portugal: el continente, Madeira y las Azores. Aquí tienes los plazos y los costes.",
+    "shippingOptions": {
+      "title": "Plazos y costes",
+      "processing": {
+        "title": "Preparación del pedido",
+        "duration": "1-2 días laborables"
+      },
+      "personalize": {
+        "title": "Piezas personalizadas",
+        "duration": "1-2 semanas de producción"
+      },
+      "mainland": {
+        "title": "Portugal continental",
+        "duration": "3-7 días laborables",
+        "price": "Envío: {{price}}",
+        "free": "Gratis en pedidos de más de 100 €"
+      },
+      "islands": {
+        "title": "Madeira y Azores",
+        "duration": "Puede tardar unos días más que en el continente",
+        "price": "Envío: {{price}}",
+        "free": "Gratis en pedidos de más de 100 €"
+      }
+    },
+    "onlyPortugal": "Por ahora solo enviamos a direcciones en Portugal.",
+    "tracking": {
+      "title": "Seguimiento del pedido",
+      "description": "Cuando enviemos tu pedido, recibirás un número de seguimiento por email. Con él puedes seguir el pedido en la web de la empresa de transporte."
+    }
+  },
+  "successPage": {
+    "title": "¡Pago realizado!",
+    "description": "Gracias por tu compra. En breve volverás a la página de inicio.",
+    "toast": "¡Pago realizado! Hemos recibido tu pedido."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o se ha movido.",
+    "button": "Volver a la tienda"
+  },
+  "checkoutErrors": {
+    "invalid_promo": "Este código promocional no existe, ha caducado o no se aplica a este pedido.",
+    "too_many_units": "Puedes comprar hasta 20 unidades de cada producto por pedido.",
+    "invalid_item": "Un producto de tu carrito ya no está disponible. Quítalo e inténtalo de nuevo.",
+    "empty_cart": "Tu carrito está vacío."
+  },
+  "errorPage": {
+    "title": "Algo ha salido mal",
+    "description": "Ha habido un problema al cargar esta página. Puede ser temporal, inténtalo de nuevo.",
+    "retry": "Reintentar"
+  },
+  "customize": {
+    "title": "Personalizar",
+    "categoriesTitle": "Categorías",
+    "color": "Color",
+    "noColors": "No hay colores disponibles",
+    "noEmbroideryFront": "Sin bordado delante",
+    "noEmbroideryBack": "Sin bordado detrás",
+    "patches": {
+      "title": "Pedido de parches",
+      "width": "Ancho (mm)",
+      "height": "Alto (mm)",
+      "max": "Máx.: 500 mm",
+      "quantity": "Cantidad",
+      "notesLabel": "Detalles del diseño",
+      "notesHint": "Describe los colores, materiales y detalles de tu diseño",
+      "notesPlaceholder": "P. ej.: fondo negro con letras blancas, borde dorado, tela de algodón...",
+      "send": "Enviar pedido y adjuntar diseño"
+    },
+    "special": {
+      "title": "Pedido especial",
+      "label": "Describe tu pedido especial con todo detalle:",
+      "placeholder": "Describe lo que necesitas con el máximo detalle posible: colores, tallas, materiales, etc...",
+      "send": "Enviar pedido especial por WhatsApp"
+    },
+    "attention": "Atención:",
+    "afterSend": "Después de enviarlo se abre WhatsApp. Envía una foto o imagen de referencia de tu diseño en un mensaje aparte.",
+    "howToTitle": "Cómo enviar tu diseño",
+    "howTo1": "Pulsa el botón de abajo para abrir WhatsApp",
+    "howTo2": "La app se abre con un mensaje ya escrito",
+    "howTo3": "Responde a ese mensaje con una foto de tu diseño",
+    "howTo4": "Comprueba que la imagen se ve nítida y muestra todos los detalles",
+    "redirectNote": "Te llevaremos a WhatsApp para completar el pedido",
+    "productImage": "Imagen del producto",
+    "approxBackBadge": "Espalda · vista aproximada",
+    "prevView": "Vista anterior",
+    "nextView": "Vista siguiente",
+    "view": "Vista:",
+    "approxBack": "Espalda (aproximada — sin foto de la espalda)",
+    "noEmbroidery": "Ningún bordado seleccionado",
+    "embroidery": "Bordado:",
+    "options": "Opciones de personalización",
+    "density": "Gramaje",
+    "size": "Talla",
+    "oneSize": "Talla única",
+    "embroideryFront": "Bordado delante",
+    "embroideryBack": "Bordado detrás",
+    "detailsLabel": "Detalles de la personalización",
+    "detailsPlaceholder": "Describe cómo quieres personalizar tu prenda...",
+    "send": "Enviar pedido por WhatsApp",
+    "noneSelectedTitle": "Ninguna categoría seleccionada",
+    "noneSelectedText": "Elige una categoría en el menú para ver los modelos disponibles.",
+    "views": {
+      "Front": "Delante",
+      "Side": "Lado",
+      "Back": "Espalda"
+    },
+    "sides": {
+      "Frente": "Delante",
+      "Trás": "Espalda"
+    },
+    "sizes": {
+      "Pequeno (S)": "Pequeña (S)",
+      "Médio (M)": "Mediana (M)",
+      "Grande (L)": "Grande (L)",
+      "Extra Grande (XL)": "Extra grande (XL)"
+    },
+    "areas": {
+      "peito": "Pecho",
+      "frente-media": "Delante, mediano",
+      "frente-grande": "Delante, grande",
+      "nuca": "Nuca",
+      "costas-media": "Espalda, mediano",
+      "costas-grande": "Espalda, grande",
+      "perna": "Pierna",
+      "chapeu-frente": "Panel frontal"
+    },
+    "names": {
+      "Pedido Especial": "Pedido especial",
+      "Chapéus": "Gorras y sombreros",
+      "Manga Comprida": "Manga larga",
+      "Calças": "Pantalones",
+      "Basebol": "Béisbol",
+      "Boina": "Boina",
+      "Clássico": "Clásico",
+      "Gola": "Braga de cuello",
+      "Gorro": "Gorro",
+      "Panamá": "Panamá",
+      "Panamá Curto": "Panamá de ala corta",
+      "Tradicional": "Tradicional"
+    }
+  },
+  "colors": {
+    "Black": "Negro",
+    "Dark Grey": "Gris oscuro",
+    "Green": "Verde",
+    "Grey": "Gris",
+    "Magenta": "Magenta",
+    "Orange": "Naranja",
+    "Pink": "Rosa",
+    "Purple": "Morado",
+    "Teal": "Verde azulado",
+    "White": "Blanco"
+  },
+  "sizes": {
+    "Tamanho Único": "Talla única"
+  }
+}

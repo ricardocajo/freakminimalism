@@ -12,7 +12,7 @@ At the start of every conversation, always activate the Serena project by callin
 
 **Freak Minimalism** is a Portuguese minimalist clothing/accessories brand. The site is a Next.js e-commerce storefront hosted on Vercel's free tier. It uses Stripe Checkout for payments — there is no database, no user auth, and no CMS. All product data lives in a static TypeScript file.
 
-The only market is Portugal (checkout ships to Portuguese addresses only). The site is bilingual (PT/EN) with i18n via react-i18next.
+The only market is Portugal (checkout ships to Portuguese addresses only). The site is in Portuguese, English and Spanish (PT/EN/ES) with i18n via react-i18next.
 
 ## Tech Stack
 
@@ -95,7 +95,7 @@ interface Product {
 
 - **File**: [src/app/api/stripe/checkout_sessions/route.ts](src/app/api/stripe/checkout_sessions/route.ts)
 - Shipping: Portugal only (`allowed_countries: ['PT']`, which includes Madeira and the Azores), flat rate from `SHIPPING_CENTS` in [src/lib/shop.ts](src/lib/shop.ts). The cart total, the product-page shipping note, the delivery page and the product JSON-LD all read the same constant — change shipping there, never as a literal.
-- Stripe's page language follows the site: the cart sends `locale`, the route sets `locale: 'pt' | 'en-GB'` and a matching shipping label.
+- Stripe's page language follows the site: the cart sends `locale`, the route sets `locale: 'pt' | 'en-GB' | 'es'` and a matching shipping label.
 - Promo codes: resolved server-side via `stripe.promotionCodes.list()` before session creation
 - Success URL includes `?session_id={CHECKOUT_SESSION_ID}` — the success page validates this param before clearing the cart. Direct `/success` visits redirect home.
 - Required env vars: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`
@@ -148,13 +148,13 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 ## i18n
 
 - Config: [src/i18n.ts](src/i18n.ts) — translations are bundled (not fetched at runtime)
-- Locale files: `public/locales/en/common.json` and `public/locales/pt/common.json`
+- Locale files: `public/locales/{pt,en,es}/common.json` — every key must exist in all three (Spanish has no fallback file). Products only have `pt`/`en` text: `resolveLang` shows the English product names to Spanish visitors.
 - `initAsync: false` in `i18n.ts`: translations are bundled, and i18next's default async init left `t` not ready in some server renders (hydration mismatch).
 - Catalogue values are stored as-is in `products.ts` (colours in English, `Tamanho Único` in Portuguese) and translated only for display via the `colors` and `sizes` groups: `t(`colors.${c}`, { defaultValue: c })`. A new colour needs an entry in both files.
 - Prices are shown with `formatPrice()` from `src/lib/shop.ts` (`16,00 €` / `€16.00`), never `${price}€`.
 - First render is always Portuguese (server and client) so hydration matches; `I18nProvider` switches to the saved/browser language once the page has loaded and is idle, and saves later changes to `localStorage` (`i18nextLng`). Switching earlier makes the streamed Suspense boundaries (Navbar, product grid) fail hydration.
 - `useTranslation()` can only be used in client components. Server components must use English fallbacks or extract translated parts into small `"use client"` child components (see `YouMightAlsoLike.tsx` pattern).
-- Wording: Portuguese is European Portuguese with informal *tu* ("Insere", "Tens", never "você"/"Insira"); English is British ("Customise", "Colour", "Trousers", "shop"). Headings use sentence case in both. A page has one name everywhere — menu, footer, page heading and tab title (`Personalizar`/`Customise`, `Entrega`/`Delivery`) — and the brand is written `FREAK CARD`. All visible text, including `aria-label`s, goes through the locale files.
+- Wording: Portuguese is European Portuguese with informal *tu* ("Insere", "Tens", never "você"/"Insira"); English is British ("Customise", "Colour", "Trousers", "shop"); Spanish is Spain Spanish with informal *tú*, like the Portuguese. Headings use sentence case in both. A page has one name everywhere — menu, footer, page heading and tab title (`Personalizar`/`Customise`, `Entrega`/`Delivery`) — and the brand is written `FREAK CARD`. All visible text, including `aria-label`s, goes through the locale files.
 - Page titles use the `glow-title` class (the animated glow from the About page's "Essência"); add it to any new page's main heading, plus `mx-auto` if the heading is centred.
 - The `Navbar` is wrapped in `<Suspense>` in layout.tsx because it uses `useSearchParams()` (required since Next 14.2).
 
