@@ -66,7 +66,7 @@ const main = async () => {
       id: p._id,
       img: `images/jogo/${file}`,
       href: `${SHOP_URL}/${p.categories[0] || 'shop'}/${p._id}`,
-      name: { pt: p.translations.pt.name, en: p.translations.en.name },
+      name: { pt: p.translations.pt.name, en: p.translations.en.name, es: p.translations.es.name },
     });
   }
 

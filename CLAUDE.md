@@ -79,6 +79,7 @@ interface Product {
   translations: {
     en: { name, description, composition, care };
     pt: { name, description, composition, care };
+    es: { name, description, composition, care };
   };
   price: number;         // Display price in EUR
   discountPrice?: number; // Already the discounted amount (NOT a reduction from price)
@@ -148,7 +149,7 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 ## i18n
 
 - Config: [src/i18n.ts](src/i18n.ts) — translations are bundled (not fetched at runtime)
-- Locale files: `public/locales/{pt,en,es}/common.json` — every key must exist in all three (Spanish has no fallback file). Products only have `pt`/`en` text: `resolveLang` shows the English product names to Spanish visitors.
+- Locale files: `public/locales/{pt,en,es}/common.json` — every key must exist in all three (Spanish has no fallback file). Products carry `pt`, `en` and `es` text; `resolveLang` picks the side to show.
 - `initAsync: false` in `i18n.ts`: translations are bundled, and i18next's default async init left `t` not ready in some server renders (hydration mismatch).
 - Catalogue values are stored as-is in `products.ts` (colours in English, `Tamanho Único` in Portuguese) and translated only for display via the `colors` and `sizes` groups: `t(`colors.${c}`, { defaultValue: c })`. A new colour needs an entry in both files.
 - Prices are shown with `formatPrice()` from `src/lib/shop.ts` (`16,00 €` / `€16.00`), never `${price}€`.
@@ -222,7 +223,7 @@ After editing `package.json` (e.g. bumping `stripe` version), run `npm install` 
    Price and writes the real ID back. (Or paste an existing Price ID straight
    from the Stripe dashboard.)
 2. Add product images to `public/images/products/<slug>/`, numbered `1.webp`, `2.webp`, ... — one folder per product. Source photos are converted with sharp: `.rotate()` (bakes in EXIF orientation), resized to 2400px on the long side, WebP quality 90. That lands ~150-500KB per image and matches the `aspect-[2/3]` product grid at 1600x2400.
-3. Fill in `description`, `composition` and `care` in both languages (they are the page's text for shoppers and Google). A colour not used before needs an entry in the `colors` group of both locale files and in `helpers/colorMapping.ts`.
+3. Fill in `name`, `description`, `composition` and `care` in all three languages (`pt`, `en`, `es`) (they are the page's text for shoppers and Google). A colour not used before needs an entry in the `colors` group of both locale files and in `helpers/colorMapping.ts`.
 4. If it belongs to a new category, add nav links in the Navbar, a `categorySlugAlias` entry in `actions.ts` if the URL slug differs from the category tag, the slug in `CATEGORY_PATHS` (`src/app/sitemap.ts`) and, for an aliased slug, `menuKeyFor` in `src/app/[category]/page.tsx` (tab title).
 
 5. Run `npm run game:export` to refresh the "Keep It Minimal" game on the FREAK CARD site (writes product thumbnails + `js/jogo-produtos.js` into `../FREAK-CLIENTE`), then commit there and bump `CACHE` in its `sw.js`.

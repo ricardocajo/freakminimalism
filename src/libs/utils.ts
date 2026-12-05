@@ -13,10 +13,8 @@ export function cn(...inputs: ClassValue[]) {
  * language detection settled, and for every visitor whose browser locale was
  * not pt — even though the surrounding UI strings were already Portuguese.
  */
-export function resolveLang(lang: string | undefined): "en" | "pt" {
+export function resolveLang(lang: string | undefined): "en" | "pt" | "es" {
   if (lang === "en" || lang?.startsWith("en-")) return "en";
-  // Products have no Spanish text: English names ("Wings Cap") read better to
-  // Spanish speakers than the Portuguese ones ("Boné Asas").
-  if (lang === "es" || lang?.startsWith("es-")) return "en";
+  if (lang === "es" || lang?.startsWith("es-")) return "es";
   return "pt";
 }

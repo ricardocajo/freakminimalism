@@ -9,6 +9,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "3D Leaf Ashtray", description: "", composition: "", care: "" },
       pt: { name: "Cinzeiro Folha 3D", description: "", composition: "", care: "" },
+      es: { name: "Cenicero Hoja 3D", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["3dworks"],
@@ -24,6 +25,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "3D Pentagram Ashtray", description: "", composition: "", care: "" },
       pt: { name: "Cinzeiro Pentagrama 3D", description: "", composition: "", care: "" },
+      es: { name: "Cenicero Pentagrama 3D", description: "", composition: "", care: "" },
     },
     price: 13,
     categories: ["3dworks"],
@@ -39,6 +41,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "3D Hex Case", description: "", composition: "", care: "" },
       pt: { name: "Caixa Hexagonal 3D", description: "", composition: "", care: "" },
+      es: { name: "Caja Hexagonal 3D", description: "", composition: "", care: "" },
     },
     price: 15,
     categories: ["3dworks"],
@@ -54,6 +57,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "3D Amp Pick Holder", description: "", composition: "", care: "" },
       pt: { name: "Suporte de Palhetas 3D", description: "", composition: "", care: "" },
+      es: { name: "Soporte de Púas 3D", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["3dworks"],
@@ -69,6 +73,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "3D Frog Reco-Reco", description: "", composition: "", care: "" },
       pt: { name: "Reco-Reco Sapo 3D", description: "", composition: "", care: "" },
+      es: { name: "Güiro Rana 3D", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["3dworks"],
@@ -84,6 +89,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Montijo Apron", description: "", composition: "", care: "" },
       pt: { name: "Avental Montijo", description: "", composition: "", care: "" },
+      es: { name: "Delantal Montijo", description: "", composition: "", care: "" },
     },
     price: 13,
     categories: ["accessories"],
@@ -99,6 +105,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Butterfly Cap", description: "", composition: "", care: "" },
       pt: { name: "Boné Borboleta", description: "", composition: "", care: "" },
+      es: { name: "Gorra Mariposa", description: "", composition: "", care: "" },
     },
     price: 20,
     categories: ["hats"],
@@ -114,6 +121,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "FM Cap", description: "", composition: "", care: "" },
       pt: { name: "Boné FM", description: "", composition: "", care: "" },
+      es: { name: "Gorra FM", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["hats"],
@@ -129,6 +137,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "MandalaKaos Baseline Panama Hat", description: "", composition: "", care: "" },
       pt: { name: "Panamá MandalaKaos Baseline", description: "", composition: "", care: "" },
+      es: { name: "Panamá MandalaKaos Baseline", description: "", composition: "", care: "" },
     },
     price: 18,
     categories: ["hats", "parcerias"],
@@ -144,6 +153,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "MandalaKaos Panama Hat", description: "", composition: "", care: "" },
       pt: { name: "Panamá MandalaKaos", description: "", composition: "", care: "" },
+      es: { name: "Panamá MandalaKaos", description: "", composition: "", care: "" },
     },
     price: 18,
     categories: ["hats", "parcerias"],
@@ -159,6 +169,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Pokemon Panama Hat", description: "", composition: "", care: "" },
       pt: { name: "Panamá Pokemon", description: "", composition: "", care: "" },
+      es: { name: "Panamá Pokemon", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["hats"],
@@ -174,6 +185,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Unicorn Cap", description: "", composition: "", care: "" },
       pt: { name: "Boné Unicórnio", description: "", composition: "", care: "" },
+      es: { name: "Gorra Unicornio", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["hats", "kids"],
@@ -189,6 +201,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Wings Cap", description: "", composition: "", care: "" },
       pt: { name: "Boné Asas", description: "", composition: "", care: "" },
+      es: { name: "Gorra Alas", description: "", composition: "", care: "" },
     },
     price: 16,
     categories: ["hats"],
@@ -206,6 +219,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "FREAK Beanie", description: "", composition: "", care: "" },
       pt: { name: "Gorro FREAK", description: "", composition: "", care: "" },
+      es: { name: "Gorro FREAK", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["hats"],
@@ -221,6 +235,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "FREAK Goggles Beanie", description: "", composition: "", care: "" },
       pt: { name: "Gorro FREAK Goggles", description: "", composition: "", care: "" },
+      es: { name: "Gorro FREAK Goggles", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["hats"],
@@ -236,6 +251,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Velhote Hoodie", description: "", composition: "", care: "" },
       pt: { name: "Hoodie Velhote", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Velhote", description: "", composition: "", care: "" },
     },
     price: 36,
     categories: ["man"],
@@ -251,6 +267,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Fading Smile Hoodie", description: "", composition: "", care: "" },
       pt: { name: "Hoodie Fading Smile", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Fading Smile", description: "", composition: "", care: "" },
     },
     price: 36,
     categories: ["man"],
@@ -266,6 +283,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Nami Hoodie", description: "", composition: "", care: "" },
       pt: { name: "Hoodie Nami", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Nami", description: "", composition: "", care: "" },
     },
     price: 36,
     categories: ["woman"],
@@ -281,6 +299,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Sun & Moon Hoodie", description: "", composition: "", care: "" },
       pt: { name: "Hoodie Sol e Lua", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Sol y Luna", description: "", composition: "", care: "" },
     },
     price: 36,
     categories: ["woman"],
@@ -296,6 +315,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "MandalaKaos Keychain", description: "", composition: "", care: "" },
       pt: { name: "Porta-Chaves MandalaKaos", description: "", composition: "", care: "" },
+      es: { name: "Llavero MandalaKaos", description: "", composition: "", care: "" },
     },
     price: 7.5,
     categories: ["accessories", "parcerias"],
@@ -311,6 +331,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Courage Dog Tracksuit Set 1", description: "", composition: "", care: "" },
       pt: { name: "Conjunto Courage Dog 1", description: "", composition: "", care: "" },
+      es: { name: "Conjunto Courage Dog 1", description: "", composition: "", care: "" },
     },
     price: 45,
     categories: ["man"],
@@ -326,6 +347,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Courage Dog Tracksuit Set 2", description: "", composition: "", care: "" },
       pt: { name: "Conjunto Courage Dog 2", description: "", composition: "", care: "" },
+      es: { name: "Conjunto Courage Dog 2", description: "", composition: "", care: "" },
     },
     price: 45,
     categories: ["man"],
@@ -341,6 +363,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Wonder Woman Hoodie", description: "", composition: "", care: "" },
       pt: { name: "Hoodie Wonder Woman", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Wonder Woman", description: "", composition: "", care: "" },
     },
     price: 36,
     categories: ["woman"],
@@ -356,6 +379,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "MandalaKaos Towel", description: "", composition: "", care: "" },
       pt: { name: "Toalha MandalaKaos", description: "", composition: "", care: "" },
+      es: { name: "Toalla MandalaKaos", description: "", composition: "", care: "" },
     },
     price: 37,
     categories: ["accessories", "parcerias"],
@@ -373,6 +397,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Freedom T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Freedom", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Freedom", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["woman"],
@@ -388,6 +413,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "F.T.C. T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt F.T.C.", description: "", composition: "", care: "" },
+      es: { name: "Camiseta F.T.C.", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["man"],
@@ -403,6 +429,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Japan Mask T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Máscara Japonesa", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Máscara Japonesa", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["woman"],
@@ -418,6 +445,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Minnie T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Minnie", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Minnie", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["kids"],
@@ -433,6 +461,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Montijo T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Montijo", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Montijo", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["man"],
@@ -450,6 +479,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Nezuko T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Nezuko", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Nezuko", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["woman"],
@@ -465,6 +495,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Solo Leveling T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Solo Leveling", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Solo Leveling", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["man"],
@@ -480,6 +511,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Substance Abuser T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Substance Abuser", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Substance Abuser", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["man"],
@@ -495,6 +527,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Sunflower T-Shirt", description: "", composition: "", care: "" },
       pt: { name: "T-Shirt Girassol", description: "", composition: "", care: "" },
+      es: { name: "Camiseta Girasol", description: "", composition: "", care: "" },
     },
     price: 17,
     categories: ["woman"],
@@ -510,6 +543,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Montijo Tote Bag", description: "", composition: "", care: "" },
       pt: { name: "Tote Bag Montijo", description: "", composition: "", care: "" },
+      es: { name: "Tote bag Montijo", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["accessories"],
@@ -525,6 +559,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Feather Earring", description: "", composition: "", care: "" },
       pt: { name: "Brinco Pena", description: "", composition: "", care: "" },
+      es: { name: "Pendiente Pluma", description: "", composition: "", care: "" },
     },
     price: 5,
     categories: ["artesanato"],
@@ -540,6 +575,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Medium Dreamcatcher", description: "", composition: "", care: "" },
       pt: { name: "Espanta-Espíritos Médio", description: "", composition: "", care: "" },
+      es: { name: "Atrapasueños Mediano", description: "", composition: "", care: "" },
     },
     price: 10,
     categories: ["artesanato"],
@@ -555,6 +591,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Beaded Bracelet", description: "", composition: "", care: "" },
       pt: { name: "Pulseira de Contas", description: "", composition: "", care: "" },
+      es: { name: "Pulsera de Cuentas", description: "", composition: "", care: "" },
     },
     price: 2.5,
     categories: ["artesanato"],
@@ -570,6 +607,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Painting “04.44”", description: "", composition: "", care: "" },
       pt: { name: "Pintura «04.44»", description: "", composition: "", care: "" },
+      es: { name: "Pintura «04.44»", description: "", composition: "", care: "" },
     },
     price: 77,
     categories: ["art"],
@@ -585,6 +623,7 @@ export const products: Product[] = [
     translations: {
       en: { name: "Painting “-”", description: "", composition: "", care: "" },
       pt: { name: "Pintura «-»", description: "", composition: "", care: "" },
+      es: { name: "Pintura «-»", description: "", composition: "", care: "" },
     },
     price: 90,
     categories: ["art"],

@@ -28,12 +28,10 @@ const SearchContent = () => {
     return allProducts.filter((product) => {
       const en = normalizeText(product.translations.en.name);
       const pt = normalizeText(product.translations.pt.name);
+      const es = normalizeText(product.translations.es.name);
 
       return (
-        en.includes(normalizedSearch) ||
-        pt.includes(normalizedSearch) ||
-        normalizedSearch.includes(en) ||
-        normalizedSearch.includes(pt)
+        [en, pt, es].some((n) => n.includes(normalizedSearch) || normalizedSearch.includes(n))
       );
     });
   }, [query]);

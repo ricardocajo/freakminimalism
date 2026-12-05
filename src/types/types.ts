@@ -11,6 +11,12 @@ export interface ProductTranslations {
     composition: string;
     care: string;
   };
+  es: {
+    name: string;
+    description: string;
+    composition: string;
+    care: string;
+  };
 }
 
 export interface Product {
