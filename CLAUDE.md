@@ -84,22 +84,42 @@ interface Product {
   price: number;         // Display price in EUR
   discountPrice?: number; // Already the discounted amount (NOT a reduction from price)
   images: string[];      // Public paths under /public/images/
-  colors: string[];
+  colors: string[];      // used when there is no `blank` (and always for unique pieces)
   sizes: string[];
   categories: string[];  // Lowercase tags e.g. ["hats"], ["tshirts"], ["parcerias"]
+  edition?: "unique" | "made-to-order"; // default made-to-order
+  blank?: string;        // BLANKS id in data/options.ts: sizes/colours come from the blank
+  threadColors?: "all" | string[]; // THREAD_COLORS ids the customer may pick
 }
 ```
+
+**Options.** Every page, the cart and the checkout route read a product's
+sizes/colours/thread colours through `productOptions()` in
+[src/data/options.ts](src/data/options.ts) (never `product.colors` directly).
+`BLANKS`, `THREAD_COLORS` and `MADE_TO_ORDER_DAYS` live there and are filled
+from `docs/catalogue-data.xlsx`. With several options nothing is pre-selected.
+
+**One-off pieces** (`edition: "unique"`) sell once (max 1 per order). Stripe is
+the record: the storefront webhook `src/app/api/stripe/webhook/route.ts`
+(`STRIPE_WEBHOOK_SECRET`, event `checkout.session.completed`) archives the
+Stripe Product and writes `sold_session` on the price; `src/lib/stock.ts`
+treats an archived product/price as sold. `/api/stock` (cached 60 s) feeds
+`useSoldOut()`: grids and search hide sold pieces, the product page shows
+"Vendida". Checkout refuses them (`sold_out`) and gives sessions with one a
+30-min expiry. A second payment for the same piece gets `oversold` in its
+metadata: refund it. `scripts/stripe-restock.mjs <priceId>` puts one back.
 
 **Important**: `discountPrice` is the actual final price shown to the customer. It is NOT a discount amount to subtract from `price`. Stripe prices are set to the correct final amounts.
 
 ## Stripe Integration
 
 - **File**: [src/app/api/stripe/checkout_sessions/route.ts](src/app/api/stripe/checkout_sessions/route.ts)
-- Shipping: Portugal only (`allowed_countries: ['PT']`, which includes Madeira and the Azores), flat rate from `SHIPPING_CENTS` in [src/lib/shop.ts](src/lib/shop.ts). The cart total, the product-page shipping note, the delivery page and the product JSON-LD all read the same constant — change shipping there, never as a literal.
+- Shipping: Portugal only (`allowed_countries: ['PT']`, which includes Madeira and the Azores), flat rate from `SHIPPING_CENTS` in [src/lib/shop.ts](src/lib/shop.ts), free from `FREE_SHIPPING_THRESHOLD_CENTS` (100 €, counted on the subtotal **before** promo codes) via `shippingCentsFor()`. The cart total and free-shipping hint, the product-page shipping note, the delivery page and the product JSON-LD all read these constants — change shipping there, never as a literal.
+- Every cart line's colour/size/thread is checked against `productOptions()`. Catalogue lines go to Stripe grouped by price ID; the variants are in session metadata `items` (`priceId:size:color:thread:qty;…`, split into `items_2`… past 500 chars) and in the payment description. Customised pieces (Personalizar) go as `price_data` lines priced on the server, with `custom_N` / `custom_N_notes` metadata.
 - Stripe's page language follows the site: the cart sends `locale`, the route sets `locale: 'pt' | 'en-GB' | 'es'` and a matching shipping label.
 - Promo codes: resolved server-side via `stripe.promotionCodes.list()` before session creation
 - Success URL includes `?session_id={CHECKOUT_SESSION_ID}` — the success page validates this param before clearing the cart. Direct `/success` visits redirect home.
-- Required env vars: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`
+- Required env vars: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`; `STRIPE_WEBHOOK_SECRET` once one-off pieces are used.
 
 ### Local Stripe access (for scripted catalogue changes)
 
@@ -137,7 +157,8 @@ When a product sells out and leaves the catalogue, archive it in Stripe
 - `localStorage` is the store: the context reads it with `useSyncExternalStore` (server and hydration render see an empty cart, then the saved one), and every change writes it straight back. It also listens to `storage`, so several open tabs stay in sync. `hydrated` (false on the server/first render) lets pages avoid flashing "empty cart".
 - Anything rendering a cart-derived value inside a Suspense boundary that can hydrate late (the Navbar) must gate it on its own `useSyncExternalStore` hydration flag, or a saved cart makes it differ from the server HTML (see the cart badge in `Navbar.tsx`).
 - The cart's checkout panel is `sticky`, not `fixed`, so the footer is never hidden behind it on phones. Its total includes shipping (same rule as checkout); the promo and FREAK CARD fields fold into tap-to-open rows to keep it short.
-- Variant identity: `_id + color + size` (the `sameVariant` helper). A product can appear multiple times if it has different color/size selections.
+- Variant identity: `_id + color + size + threadColor` (the `sameVariant` helper). A product can appear multiple times if it has different selections. Saved lines whose options no longer exist are dropped on load.
+- Customised pieces from Personalizar are cart items with `_id: "custom:<uuid>"` and a `custom: CustomSpec`; `reconcileCustom` re-validates the spec (`customize/validate.ts`) and re-prices it (`customize/pricing.ts`) on load and on every change (patch prices depend on the quantity). `addToCart(item, quantity)` takes a starting quantity.
 - `decrementQuantity` takes a full `CartItem` object, not just an ID.
 
 ## Routing & Categories
@@ -161,11 +182,14 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 
 ## Customize Page
 
-- [src/app/customize/page.tsx](src/app/customize/page.tsx) — client component, handles customization orders via WhatsApp
-- [src/app/customize/data.ts](src/app/customize/data.ts) — all static data extracted here: `CATEGORIES`, `COLOR_CODE_MAP`, helper functions, WhatsApp phone number
-- Translated (PT/EN) via the `customize` group in the locale files. Category/model names, sides (`Frente`/`Trás`), sizes and area labels stay Portuguese in `data.ts` because the WhatsApp message to the shop is always Portuguese; the page translates them only for display (`customize.names`, `customize.sides`, `customize.sizes`, `customize.areas`, each falling back to the Portuguese value). A new model name only needs an English entry in `customize.names` if it isn't already understood in English.
-- Images are served by [src/app/api/personalizar/images/route.ts](src/app/api/personalizar/images/route.ts). Path traversal is prevented with `SAFE_SEGMENT = /^[a-zA-Z0-9 ._-]+$/` (spaces allowed — real folder names like `MANGA CUMPRIDA` contain spaces) plus a `path.resolve` prefix check.
-- `AbortController` is used for fetch calls so that rapid category/density changes don't cause stale responses to overwrite newer ones.
+- [src/app/customize/page.tsx](src/app/customize/page.tsx) — guided order in four steps (piece → colour & size → embroidery → summary; patches: piece → size → design → summary) with a stepper and a sticky price bar. Pedido Especial is a WhatsApp link on the first step.
+- [data.ts](src/app/customize/data.ts) — `CATEGORIES` (each model has a card `image`: a real front photo, white so it reads on the dark page), print profiles and areas, `densityOptions`, `sizesFor`, WhatsApp number.
+- [pricing.ts](src/app/customize/pricing.ts) — base price per blank (`blankIdFor`: `king-t-shirt-150`, `chapeus-basebol`…, the ids of the "Blanks" tab), price per embroidery tier (`AREA_TIER`), patch prices by size and quantity. **A model without a price can't be bought online**: its summary ends in a WhatsApp order instead. Fill prices from `docs/catalogue-data.xlsx`.
+- [validate.ts](src/app/customize/validate.ts) (shared by cart and checkout), [describe.ts](src/app/customize/describe.ts) (Portuguese text for Stripe/WhatsApp; `customDescriptionFor` translates for the cart), [useGarmentPhotos.ts](src/app/customize/useGarmentPhotos.ts) (photo folder, colours, views), `components/Preview.tsx`, `components/DesignDrop.tsx`.
+- Design files upload from the browser to Supabase Storage (see "Design uploads" below); online checkout needs a design for every chosen position.
+- Category/model names, sides, sizes and area labels stay Portuguese in `data.ts` (the shop reads them on Stripe and WhatsApp); the page translates them only for display (`customize.names`, `customize.sides`, `customize.sizes`, `customize.areas`, falling back to the Portuguese value).
+- Images are listed by [src/app/api/personalizar/images/route.ts](src/app/api/personalizar/images/route.ts). Path traversal is prevented with `SAFE_SEGMENT = /^[a-zA-Z0-9 ._-]+$/` (spaces allowed — real folder names like `MANGA CUMPRIDA` contain spaces) plus a `path.resolve` prefix check.
+- `AbortController` is used for fetch calls so that rapid model/density changes don't cause stale responses to overwrite newer ones. Arrow keys switch views only while the photo has focus.
 
 ## Design Constraints
 
@@ -199,6 +223,19 @@ The storefront connects to the **FREAK CARD** loyalty app (repo: `~/Documents/FR
 - **Project ID**: `ckqhzjicmtbowuikrerw` (region: eu-north-1)
 - **Edge Function**: `stripe-webhook` — receives all Stripe events for this Stripe account (`acct_1RclOgCTQhRcTCnZ`)
 - The webhook handles events from both the storefront and the FREAK CARD subscription flows on the same endpoint.
+
+### Local Supabase access
+
+`SUPABASE_ACCESS_TOKEN` (Management API: SQL, logs, functions) and/or
+`SUPABASE_SECRET_KEY` (data API, bypasses RLS) go in `.env.local` — local/admin
+use only, never on Vercel. `npm run supabase:whoami` checks them. SQL runs via
+`POST https://api.supabase.com/v1/projects/<ref>/database/query` with `{ "query": "…" }`.
+
+### Design uploads (Storage)
+
+- Private bucket `customize-designs` (migration in FREAK-CLIENTE `supabase/migrations/20261205_customize_designs_bucket.sql`): 15 MB, png/jpg/webp/svg/pdf.
+- The browser uploads with the **public anon key** ([src/lib/designUploads.ts](src/lib/designUploads.ts)); the only rule lets anon *insert* under `pending/<uuid>/` — no read, list, overwrite or delete. No Supabase secret is on Vercel.
+- The shop opens files in the Supabase dashboard; the path is in the Stripe payment metadata (`custom_N`). `scripts/cleanup-designs.mjs` (local, secret key) deletes old files.
 
 ### Stripe
 
@@ -236,7 +273,7 @@ Products tagged with the `test` category are excluded from `storefrontProducts` 
 
 ## Security headers
 
-`next.config.js` sends a Content-Security-Policy plus `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` and `Permissions-Policy` on every route. The CSP allows only this domain (`'self'`), with inline scripts allowed because Next inlines page data (nonces would turn off static pre-rendering). **Adding anything loaded from another domain** (an embed, a font CDN, a chat widget, an external image host) **needs that domain added to the matching CSP directive**, or the browser blocks it. Stripe Checkout is a full-page redirect and links (WhatsApp, Instagram) are navigation, so neither needs an entry.
+`next.config.js` sends a Content-Security-Policy plus `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` and `Permissions-Policy` on every route. The CSP allows only this domain (`'self'`) — plus the FREAK CARD Supabase project in `connect-src`, for design uploads — with inline scripts allowed because Next inlines page data (nonces would turn off static pre-rendering). **Adding anything loaded from another domain** (an embed, a font CDN, a chat widget, an external image host) **needs that domain added to the matching CSP directive**, or the browser blocks it. Stripe Checkout is a full-page redirect and links (WhatsApp, Instagram) are navigation, so neither needs an entry.
 
 ## Common Gotchas
 
