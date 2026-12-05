@@ -68,9 +68,10 @@ To change them: edit the spreadsheet, then ask Claude (or run
 2. Once a month, after the orders are made, clear old files:
    `node --env-file-if-exists=.env.local scripts/cleanup-designs.mjs`
    (dry run; add `--execute` to delete; `--days 30` to change the age).
-3. Colours shown only as a supplier code (Tejobrinde hats, Queen hoods,
-   kids' hoodies…) are left out until they have a name: add the name to
-   `COLOR_CODE_MAP` in `src/app/customize/data.ts` and to the sheet.
+3. Supplier colours that only have a code (Tejobrinde hats, Queen hoods,
+   kids' hoodies…) are named after the colour of their photo in
+   `COLOR_CODE_MAP` (`src/app/customize/data.ts`). A new code needs an entry
+   there and in `src/data/colour-names.json`, then `npm run catalogue:import`.
 
 Live tests:
 

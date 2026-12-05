@@ -120,7 +120,7 @@ lead times), then run `npm run catalogue:import`: it rewrites
 `src/data/catalogue.generated.ts` (never edit that by hand) and lists any
 problem. Blank colours are the supplier photo names (as the Personalizar page
 shows them), narrowed to the sheet's "Colours you can sell"; their PT/EN/ES
-names are in `src/data/colour-names.json`, and the import lists any colour
+names are in `src/data/colour-names.json` (supplier photos named only by a code, e.g. `39.png`, get their name from `COLOR_CODE_MAP` in `customize/data.ts`, chosen from the photo's colour), and the import lists any colour
 missing there or two colours that would read the same. The sheet's "Products"
 tab is not imported: a product's `edition`, `blank` and `threadColors` are set
 in `products.ts`.

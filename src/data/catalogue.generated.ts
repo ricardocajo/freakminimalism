@@ -1349,8 +1349,68 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Amarelo",
+        "hex": "#f8db5e"
+      },
+      {
+        "id": "Azul Acinzentado",
+        "hex": "#5a7483"
+      },
+      {
+        "id": "Azul Gelo",
+        "hex": "#c8d5db"
+      },
+      {
+        "id": "Azul Marinho",
+        "hex": "#1d2330"
+      },
+      {
+        "id": "Azul Real",
+        "hex": "#023676"
+      },
+      {
+        "id": "Bordo",
+        "hex": "#551531"
+      },
+      {
         "id": "Branco",
         "hex": "#ededed"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#544e42"
+      },
+      {
+        "id": "Cinzento",
+        "hex": "#6a6f71"
+      },
+      {
+        "id": "Cinzento Escuro",
+        "hex": "#3c4044"
+      },
+      {
+        "id": "Cinzento Mesclado",
+        "hex": "#9e9ea0"
+      },
+      {
+        "id": "Cinzento Pedra",
+        "hex": "#c5c1b5"
+      },
+      {
+        "id": "Laranja",
+        "hex": "#e9631e"
+      },
+      {
+        "id": "Preto",
+        "hex": "#242223"
+      },
+      {
+        "id": "Rosa Claro",
+        "hex": "#e7c3b5"
+      },
+      {
+        "id": "Rosa Shock",
+        "hex": "#e22569"
       },
       {
         "id": "Roxo Radiante",
@@ -1359,6 +1419,10 @@ export const BLANK_DATA: Record<
       {
         "id": "Verde Escuro",
         "hex": "#2a4630"
+      },
+      {
+        "id": "Verde Menta",
+        "hex": "#b3c9bd"
       },
       {
         "id": "Vermelho",
@@ -1381,6 +1445,22 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Amarelo",
+        "hex": "#f5d663"
+      },
+      {
+        "id": "Azul Acinzentado",
+        "hex": "#8cacb7"
+      },
+      {
+        "id": "Azul Marinho",
+        "hex": "#1a1e29"
+      },
+      {
+        "id": "Azul Real",
+        "hex": "#003277"
+      },
+      {
         "id": "Bordeaux",
         "hex": "#64212f"
       },
@@ -1389,8 +1469,56 @@ export const BLANK_DATA: Record<
         "hex": "#e7e7e7"
       },
       {
+        "id": "Castanho",
+        "hex": "#6f483b"
+      },
+      {
+        "id": "Cinzento Escuro",
+        "hex": "#393e43"
+      },
+      {
+        "id": "Cinzento Mesclado",
+        "hex": "#a0a0a2"
+      },
+      {
+        "id": "Creme",
+        "hex": "#e6ded1"
+      },
+      {
+        "id": "Laranja",
+        "hex": "#ff6410"
+      },
+      {
+        "id": "Preto",
+        "hex": "#1c1a1d"
+      },
+      {
+        "id": "Rosa Claro",
+        "hex": "#ecc6b9"
+      },
+      {
+        "id": "Rosa Shock",
+        "hex": "#fe1e6b"
+      },
+      {
         "id": "Roxo Radiante",
         "hex": "#56417c"
+      },
+      {
+        "id": "Verde",
+        "hex": "#00b452"
+      },
+      {
+        "id": "Verde Água",
+        "hex": "#8fb8aa"
+      },
+      {
+        "id": "Verde Garrafa",
+        "hex": "#213d2e"
+      },
+      {
+        "id": "Verde Lima / Lime",
+        "hex": "#c9e171"
       },
       {
         "id": "Vermelho",
@@ -1537,8 +1665,40 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#1d212c"
+      },
+      {
+        "id": "Azul Real",
+        "hex": "#043a7c"
+      },
+      {
+        "id": "Bordo",
+        "hex": "#4e1830"
+      },
+      {
         "id": "Branco",
         "hex": "#e9e9e9"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#544e42"
+      },
+      {
+        "id": "Cinzento",
+        "hex": "#6a6f72"
+      },
+      {
+        "id": "Cinzento Escuro",
+        "hex": "#3b3e43"
+      },
+      {
+        "id": "Cinzento Mesclado",
+        "hex": "#9d9d9f"
+      },
+      {
+        "id": "Preto",
+        "hex": "#272526"
       },
       {
         "id": "Vermelho",
@@ -1801,6 +1961,22 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Céu",
+        "hex": "#5fc1e2"
+      },
+      {
+        "id": "Azul Claro / Light Blue",
+        "hex": "#89c4e4"
+      },
+      {
+        "id": "Azul Índigo",
+        "hex": "#302c66"
+      },
+      {
+        "id": "Azul Marinho",
+        "hex": "#12253a"
+      },
+      {
         "id": "Branco",
         "hex": "#edecea"
       },
@@ -1809,8 +1985,20 @@ export const BLANK_DATA: Record<
         "hex": "#01559a"
       },
       {
+        "id": "Laranja",
+        "hex": "#d26526"
+      },
+      {
         "id": "Preto Escuro",
         "hex": "#1b1a17"
+      },
+      {
+        "id": "Rosa Shock",
+        "hex": "#f61656"
+      },
+      {
+        "id": "Verde",
+        "hex": "#2fa53b"
       },
       {
         "id": "Vermelho",
@@ -1833,12 +2021,20 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#0e2537"
+      },
+      {
         "id": "Branco",
         "hex": "#e9e9e9"
       },
       {
         "id": "Cinza Claro / Light Gray",
         "hex": "#425f99"
+      },
+      {
+        "id": "Cinzento Mesclado",
+        "hex": "#afb3b7"
       },
       {
         "id": "Preto Escuro",
@@ -1858,6 +2054,10 @@ export const BLANK_DATA: Record<
       "Tamanho Único"
     ],
     "colors": [
+      {
+        "id": "Azul Marinho",
+        "hex": "#0c1b28"
+      },
       {
         "id": "Cinza Claro / Light Gray",
         "hex": "#134479"
@@ -1891,6 +2091,10 @@ export const BLANK_DATA: Record<
         "hex": "#416298"
       },
       {
+        "id": "Cinzento Mesclado",
+        "hex": "#a9a8a7"
+      },
+      {
         "id": "Preto Escuro",
         "hex": "#1f201b"
       },
@@ -1913,8 +2117,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#232d41"
+      },
+      {
         "id": "Azul Milenio",
         "hex": "#7ba8c1"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#9e9781"
       },
       {
         "id": "Cinza Claro / Light Gray",
@@ -1942,6 +2154,10 @@ export const BLANK_DATA: Record<
       "Tamanho Único"
     ],
     "colors": [
+      {
+        "id": "Azul Marinho",
+        "hex": "#111721"
+      },
       {
         "id": "Azul Milenio",
         "hex": "#6fafc7"
@@ -2085,8 +2301,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#2e3440"
+      },
+      {
         "id": "Branco",
         "hex": "#d5d5d5"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#aa987c"
       },
       {
         "id": "Cinza Claro / Light Gray",
@@ -2099,6 +2323,10 @@ export const BLANK_DATA: Record<
       {
         "id": "Preto Escuro",
         "hex": "#262626"
+      },
+      {
+        "id": "Verde Oliva",
+        "hex": "#525640"
       }
     ],
     "baseCents": 1300,
@@ -2111,8 +2339,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Caqui",
+        "hex": "#9c8671"
+      },
+      {
         "id": "Preto Escuro",
         "hex": "#282c2f"
+      },
+      {
+        "id": "Verde Oliva",
+        "hex": "#575d4f"
       }
     ],
     "baseCents": 1300,
@@ -2125,8 +2361,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#2f3848"
+      },
+      {
         "id": "Branco",
         "hex": "#d7d7d7"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#a69878"
       },
       {
         "id": "Cinza Claro / Light Gray",
@@ -2145,6 +2389,10 @@ export const BLANK_DATA: Record<
         "hex": "#324f38"
       },
       {
+        "id": "Verde Oliva",
+        "hex": "#5d6249"
+      },
+      {
         "id": "Vermelho",
         "hex": "#98292b"
       }
@@ -2158,6 +2406,10 @@ export const BLANK_DATA: Record<
       "Tamanho Único"
     ],
     "colors": [
+      {
+        "id": "Azul Marinho",
+        "hex": "#1f1f1f"
+      },
       {
         "id": "Cinza Claro / Light Gray",
         "hex": "#11489a"
@@ -2181,6 +2433,10 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#1b2c40"
+      },
+      {
         "id": "Cinza Claro / Light Gray",
         "hex": "#2d629b"
       },
@@ -2203,8 +2459,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#2d2f3b"
+      },
+      {
         "id": "Branco",
         "hex": "#dadada"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#a98e70"
       },
       {
         "id": "Preto Claro",
@@ -2213,6 +2477,10 @@ export const BLANK_DATA: Record<
       {
         "id": "Preto Escuro",
         "hex": "#222222"
+      },
+      {
+        "id": "Verde Oliva",
+        "hex": "#6c674a"
       }
     ],
     "baseCents": 1300,
@@ -2225,8 +2493,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#272e40"
+      },
+      {
         "id": "Branco",
         "hex": "#ececec"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#ceb99a"
       },
       {
         "id": "Preto Claro",
@@ -2235,6 +2511,10 @@ export const BLANK_DATA: Record<
       {
         "id": "Preto Escuro",
         "hex": "#222222"
+      },
+      {
+        "id": "Verde Oliva",
+        "hex": "#5d624e"
       }
     ],
     "baseCents": 1300,
@@ -2246,6 +2526,10 @@ export const BLANK_DATA: Record<
       "Tamanho Único"
     ],
     "colors": [
+      {
+        "id": "Azul Marinho",
+        "hex": "#1f2129"
+      },
       {
         "id": "Branco",
         "hex": "#e7e6e0"
@@ -2263,6 +2547,10 @@ export const BLANK_DATA: Record<
         "hex": "#242424"
       },
       {
+        "id": "Verde Oliva",
+        "hex": "#686752"
+      },
+      {
         "id": "Vermelho",
         "hex": "#ad1133"
       }
@@ -2277,6 +2565,10 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#0f1520"
+      },
+      {
         "id": "Bordeaux",
         "hex": "#59141a"
       },
@@ -2285,16 +2577,32 @@ export const BLANK_DATA: Record<
         "hex": "#d3d4d1"
       },
       {
+        "id": "Castanho Escuro",
+        "hex": "#3b3425"
+      },
+      {
         "id": "Cinza Claro / Light Gray",
         "hex": "#222f67"
+      },
+      {
+        "id": "Cinzento Mesclado",
+        "hex": "#6a6759"
       },
       {
         "id": "Preto Escuro",
         "hex": "#121212"
       },
       {
+        "id": "Verde Oliva",
+        "hex": "#393e24"
+      },
+      {
         "id": "Vermelho",
         "hex": "#b11f25"
+      },
+      {
+        "id": "Vermelho Cereja",
+        "hex": "#b42027"
       }
     ],
     "baseCents": 1300,
@@ -2306,6 +2614,10 @@ export const BLANK_DATA: Record<
       "Tamanho Único"
     ],
     "colors": [
+      {
+        "id": "Azul Marinho",
+        "hex": "#222d3f"
+      },
       {
         "id": "Branco",
         "hex": "#dfdfdf"
@@ -2321,6 +2633,10 @@ export const BLANK_DATA: Record<
       {
         "id": "Preto Escuro",
         "hex": "#232323"
+      },
+      {
+        "id": "Verde Oliva",
+        "hex": "#51553d"
       }
     ],
     "baseCents": 1300,
@@ -2345,6 +2661,10 @@ export const BLANK_DATA: Record<
         "hex": "#7f7f7f"
       },
       {
+        "id": "Malva",
+        "hex": "#80687b"
+      },
+      {
         "id": "Preto Claro",
         "hex": "#4d4c47"
       },
@@ -2363,8 +2683,16 @@ export const BLANK_DATA: Record<
     ],
     "colors": [
       {
+        "id": "Azul Marinho",
+        "hex": "#323a48"
+      },
+      {
         "id": "Branco",
         "hex": "#d7d7d7"
+      },
+      {
+        "id": "Caqui",
+        "hex": "#af9e83"
       },
       {
         "id": "Cinza Claro / Light Gray",
@@ -2377,6 +2705,10 @@ export const BLANK_DATA: Record<
       {
         "id": "Preto Escuro",
         "hex": "#212121"
+      },
+      {
+        "id": "Verde Oliva",
+        "hex": "#616149"
       }
     ],
     "baseCents": 1300,

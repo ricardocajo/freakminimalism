@@ -64,6 +64,16 @@
   "es": "Azul claro",
   "pt": "Azul-claro"
  },
+ "Azul Claro / Light Blue": {
+  "en": "Light blue",
+  "es": "Azul claro",
+  "pt": "Azul-claro"
+ },
+ "Azul Céu": {
+  "en": "Sky blue",
+  "es": "Azul cielo",
+  "pt": "Azul-céu"
+ },
  "Azul Eclipse": {
   "en": "Eclipse blue",
   "es": "Azul eclipse",
@@ -73,6 +83,11 @@
   "en": "Dark blue",
   "es": "Azul oscuro",
   "pt": "Azul-escuro"
+ },
+ "Azul Gelo": {
+  "en": "Ice blue",
+  "es": "Azul hielo",
+  "pt": "Azul-gelo"
  },
  "Azul Marinho": {
   "en": "Navy blue",
@@ -88,6 +103,16 @@
   "en": "Millennium blue",
   "es": "Azul milenio",
   "pt": "Azul milénio"
+ },
+ "Azul Real": {
+  "en": "Royal blue",
+  "es": "Azul real",
+  "pt": "Azul real"
+ },
+ "Azul Índigo": {
+  "en": "Indigo",
+  "es": "Índigo",
+  "pt": "Índigo"
  },
  "Bege": {
   "en": "Beige",
@@ -124,10 +149,20 @@
   "es": "Burdeos",
   "pt": "Bordô"
  },
+ "Caqui": {
+  "en": "Khaki",
+  "es": "Caqui",
+  "pt": "Caqui"
+ },
  "Castanho": {
   "en": "Brown",
   "es": "Marrón",
   "pt": "Castanho"
+ },
+ "Castanho Escuro": {
+  "en": "Dark brown",
+  "es": "Marrón oscuro",
+  "pt": "Castanho-escuro"
  },
  "Cinza": {
   "en": "Pearl grey",
@@ -154,6 +189,11 @@
   "es": "Gris medio",
   "pt": "Cinzento médio"
  },
+ "Cinzento": {
+  "en": "Grey",
+  "es": "Gris",
+  "pt": "Cinzento"
+ },
  "Cinzento Claro": {
   "en": "Mid grey",
   "es": "Gris medio",
@@ -173,6 +213,16 @@
   "en": "Midnight grey",
   "es": "Gris medianoche",
   "pt": "Cinzento meia-noite"
+ },
+ "Cinzento Mesclado": {
+  "en": "Heather grey",
+  "es": "Gris jaspeado",
+  "pt": "Cinzento mesclado"
+ },
+ "Cinzento Pedra": {
+  "en": "Stone grey",
+  "es": "Gris piedra",
+  "pt": "Cinzento-pedra"
  },
  "Cold Grey": {
   "en": "Cool grey",
@@ -263,6 +313,11 @@
   "en": "Magenta",
   "es": "Magenta",
   "pt": "Magenta"
+ },
+ "Malva": {
+  "en": "Mauve",
+  "es": "Malva",
+  "pt": "Malva"
  },
  "Mocha Mousse": {
   "en": "Mocha",
@@ -419,6 +474,11 @@
   "es": "Verde bosque",
   "pt": "Verde-floresta"
  },
+ "Verde Garrafa": {
+  "en": "Bottle green",
+  "es": "Verde botella",
+  "pt": "Verde-garrafa"
+ },
  "Verde Jade": {
   "en": "Jade green",
   "es": "Verde jade",
@@ -428,6 +488,16 @@
   "en": "Lime",
   "es": "Verde lima",
   "pt": "Verde-lima"
+ },
+ "Verde Menta": {
+  "en": "Mint green",
+  "es": "Verde menta",
+  "pt": "Verde-menta"
+ },
+ "Verde Oliva": {
+  "en": "Olive",
+  "es": "Verde oliva",
+  "pt": "Verde-oliva"
  },
  "Verde Pastel": {
   "en": "Pastel green",
@@ -439,10 +509,20 @@
   "es": "Verde tortuga",
   "pt": "Verde tartaruga ninja"
  },
+ "Verde Água": {
+  "en": "Sea green",
+  "es": "Verde agua",
+  "pt": "Verde-água"
+ },
  "Vermelho": {
   "en": "Red",
   "es": "Rojo",
   "pt": "Vermelho"
+ },
+ "Vermelho Cereja": {
+  "en": "Cherry red",
+  "es": "Rojo cereza",
+  "pt": "Vermelho-cereja"
  },
  "Vermelho Puro": {
   "en": "Pure red",
