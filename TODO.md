@@ -2,10 +2,6 @@
 
 ## Waiting on you
 
-- **`docs/catalogue-data.xlsx`**: fill in the yellow cells and give it back to
-  Claude. It's the only thing blocking online prices for Personalizar, full
-  sizes/colours/thread colours on products, and tagging one-off pieces. Until
-  then Personalizar orders end on WhatsApp and products sell as before.
 - **FREAK CARD points**: no shop purchase reaches the card yet (no Stripe
   webhook points at its `stripe-webhook` function). Plan and decisions:
   `../FREAK-CLIENTE/docs/FREAK-CARD-PLAN.md`. The "FREAK CARD email" test
@@ -59,38 +55,38 @@ Need the live Stripe key, so check them on the live site:
 - [ ] A cart of 100 € or more shows "Portes grátis" and Stripe's shipping
   line is 0 €.
 
-## Turn on online orders for Personalizar
+## Online orders for Personalizar (live since 5 Dec 2026)
 
-The new Personalizar page is live. Every order still ends on WhatsApp,
-because nothing has a price yet. To switch on Stripe checkout:
+Prices, sizes, colours and thread colours come from `docs/catalogue-data.xlsx`.
+To change them: edit the spreadsheet, then ask Claude (or run
+`npm run catalogue:import`), check the site and deploy.
 
-1. Fill in `docs/catalogue-data.xlsx` (see "Waiting on you"). It fills
-   `src/app/customize/pricing.ts` (base price per blank, price per
-   embroidery size, patch prices) and `src/data/options.ts`
-   (sizes, colours, thread colours). Each model goes on sale online as soon
-   as it has a price; the rest stay on WhatsApp.
-2. Where to find a customer's design: open the payment in Stripe → metadata
+1. Where to find a customer's design: open the payment in Stripe → metadata
    `custom_1`, `custom_2`… Each one lists what to make and the design file
    path (`pending/<id>/<file>`). Open it in Supabase → FREAK CARD project →
    Storage → `customize-designs` → `pending` → that folder.
-3. Once a month, after the orders are made, clear old files:
+2. Once a month, after the orders are made, clear old files:
    `node --env-file-if-exists=.env.local scripts/cleanup-designs.mjs`
    (dry run; add `--execute` to delete; `--days 30` to change the age).
+3. Colours shown only as a supplier code (Tejobrinde hats, Queen hoods,
+   kids' hoodies…) are left out until they have a name: add the name to
+   `COLOR_CODE_MAP` in `src/app/customize/data.ts` and to the sheet.
 
-Live tests once prices are in:
+Live tests:
 
 - [ ] Customise a T-shirt with a front and a back design → cart → Stripe
   shows "King T-Shirt 150 g/m² personalizada" with its description, the
-  right price, and `custom_1` in the metadata. Both files are in the bucket.
-- [ ] Order 10 patches → the per-patch price drops to the 10+ price.
-- [ ] A model without a price ends in the WhatsApp button, and the message
-  lists the uploaded design paths.
+  right price (base + each embroidery), and `custom_1` in the metadata.
+  Both files are in the bucket.
+- [ ] Order 10 patches of 80 mm → 10 € each; 51 patches or a side over
+  200 mm ends in the WhatsApp quote.
+- [ ] A product made on a blank (e.g. Hoodie Velhote) offers XS–3XL, the
+  hoodie colours and the thread colours; the Stripe description shows them.
 
 ## Turn on one-off pieces (you, in Stripe and Vercel)
 
-The code is live but dormant: nothing is a one-off until a product has
-`edition: "unique"` (comes from the "Products" tab of
-`docs/catalogue-data.xlsx`).
+One-off pieces since 5 Dec 2026: Brinco Pena, Espanta-Espíritos Médio,
+Pulseira de Contas and Pintura «-» (`edition: "unique"` in `products.ts`).
 
 Already set up (5 Dec 2026): Stripe webhook `we_1UjJ2rCTQhRcTCnZJxieAZUj`
 → `https://www.freak-minimalism.com/api/stripe/webhook`

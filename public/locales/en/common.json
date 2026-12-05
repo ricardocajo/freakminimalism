@@ -229,13 +229,6 @@
       "Frente": "Front",
       "Trás": "Back"
     },
-    "sizes": {
-      "Pequeno (S)": "Small (S)",
-      "Médio (M)": "Medium (M)",
-      "Grande (L)": "Large (L)",
-      "Extra Grande (XL)": "Extra large (XL)",
-      "Tamanho Único": "One size"
-    },
     "areas": {
       "peito": "Chest",
       "frente-media": "Front, medium",
@@ -318,7 +311,9 @@
       "too_big": "The file is larger than 15 MB.",
       "bad_type": "Use a PNG, JPG, WEBP, SVG or PDF file.",
       "failed": "Couldn't upload the file. Please try again."
-    }
+    },
+    "leadTime": "Made for you: ships in about {{days}} working days (including preparing the embroidery).",
+    "complexNote": "Base prices. If your design is very complex to embroider, we’ll talk to you before going ahead."
   },
   "colors": {
     "Black": "Black",
@@ -330,10 +325,18 @@
     "Pink": "Pink",
     "Purple": "Purple",
     "Teal": "Teal",
-    "White": "White"
+    "White": "White",
+    "Black/White": "Black with white mesh"
   },
   "sizes": {
-    "Tamanho Único": "One size"
+    "Tamanho Único": "One size",
+    "2 anos": "2 years",
+    "4 anos": "4 years",
+    "6 anos": "6 years",
+    "8 anos": "8 years",
+    "10 anos": "10 years",
+    "12 anos": "12 years",
+    "14 anos": "14 years"
   },
   "customizeBanner": {
     "eyebrow": "Customise",

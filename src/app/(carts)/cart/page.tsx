@@ -1,7 +1,7 @@
 "use client";
 
 import { useCart, maxUnitsOf, unitsOfProduct } from "@/contexts/CartContext";
-import { colorName, productOptions } from "@/data/options";
+import { CUSTOM_DAYS, colorName, productOptions } from "@/data/options";
 import { customDescriptionFor } from "@/app/customize/describe";
 import { isValidEmail } from "@/lib/email";
 import { CartItem } from "@/contexts/CartContext";
@@ -73,7 +73,10 @@ export default function CartPage() {
   // Size | colour, or for a customised piece its description (colour, size, positions).
   const variantRow = (item: CartItem) =>
     item.custom ? (
-      <div className="text-xs text-[#A1A1A1] leading-snug">{customDescriptionFor(item.custom, t, resolveLang(i18n.language))}</div>
+      <div className="text-xs text-[#A1A1A1] leading-snug">
+        {customDescriptionFor(item.custom, t, resolveLang(i18n.language))}
+        {CUSTOM_DAYS ? <span className="block text-[#7F7F7F]">{t("customize.leadTime", { days: CUSTOM_DAYS })}</span> : null}
+      </div>
     ) : (
       <>
         <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>

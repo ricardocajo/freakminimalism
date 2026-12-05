@@ -86,6 +86,7 @@ export const CATEGORIES: Category[] = [
     subcategories: [
       { name: "T-Shirt", path: "/personalizar/KID/T-SHIRT", image: "/images/personalizar/KID/T-SHIRT/Ankara Kids_White_Front.jpg" },
       { name: "Calças", path: "/personalizar/KID/CALCAS", image: "/images/personalizar/KID/CALCAS/branco_f.jpg" },
+      { name: "Manga Comprida", path: "/personalizar/KID/MANGA CUMPRIDA", image: "/images/personalizar/KID/MANGA CUMPRIDA/branco_f.jpg" },
       { name: "Polos", path: "/personalizar/KID/POLOS", image: "/images/personalizar/KID/POLOS/Adam kids_White_Front.jpg" },
       { name: "Hooded Kids", path: "/personalizar/KID/HOODEDKIDS", image: "/images/personalizar/KID/HOODEDKIDS/bc560103_00.jpg" },
       { name: "Sweat", path: "/personalizar/KID/SWEAT", image: "/images/personalizar/KID/SWEAT/00.png" },
@@ -193,24 +194,33 @@ export type PrintArea = {
   top: number;
 };
 
-export type GarmentSize = "Pequeno (S)" | "Médio (M)" | "Grande (L)" | "Extra Grande (XL)";
-export const GARMENT_SIZES: GarmentSize[] = ["Pequeno (S)", "Médio (M)", "Grande (L)", "Extra Grande (XL)"];
-export const DEFAULT_SIZE: GarmentSize = "Médio (M)";
-
-// Bigger garments take a bigger print, so each size scales the area. The photo
-// is always the same garment, so the green box visibly grows from S to XL.
+// Bigger garments take a bigger print, so each size scales the area (sizes come
+// from the blank, see pricing.ts sizesForModel). The photo is always the same
+// garment, so the green box visibly grows with the size. Above XL it stops
+// growing: the embroidery frame has a maximum size. Kids' ages scale the kids'
+// areas, which are drawn for about 8 years.
 const SIZE_FACTOR: Record<string, number> = {
-  "Pequeno (S)": 0.85,
-  "Médio (M)": 1,
-  "Grande (L)": 1.15,
-  "Extra Grande (XL)": 1.3,
+  XS: 0.75,
+  S: 0.85,
+  M: 1,
+  L: 1.15,
+  XL: 1.3,
+  XXL: 1.3,
+  "3XL": 1.3,
+  "2 anos": 0.75,
+  "4 anos": 0.82,
+  "6 anos": 0.9,
+  "8 anos": 1,
+  "10 anos": 1.08,
+  "12 anos": 1.16,
+  "14 anos": 1.25,
 };
 
 /**
  * How a product family is embroidered and photographed.
  * `mmToPercent`: % of image width per mm, measured on the size-M photos
  * (adult tee: ~500mm chest spans ~36% of the image).
- * `sized`: false for one-size products (hats), which skip the S–XL scaling.
+ * `sized`: false for one-size products (hats), which skip the size scaling.
  */
 export type PrintProfile = {
   areas: PrintArea[];
@@ -306,6 +316,6 @@ export const densityOptions = (cat?: string, model?: string): DensityOption[] =>
   return [];
 };
 
-/** Sizes offered for a print profile: S–XL for garments, one size for hats. */
+/** Sizes when a model has no blank data: adult S–XL, or one size for hats. */
 export const ONE_SIZE = "Tamanho Único";
-export const sizesFor = (profile: PrintProfile): string[] => (profile.sized ? GARMENT_SIZES : [ONE_SIZE]);
+export const fallbackSizes = (profile: PrintProfile): string[] => (profile.sized ? ["S", "M", "L", "XL"] : [ONE_SIZE]);

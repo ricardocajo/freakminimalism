@@ -1,0 +1,462 @@
+{
+ "Abbey Stone": {
+  "en": "Stone",
+  "es": "Piedra",
+  "pt": "Pedra"
+ },
+ "Alperce": {
+  "en": "Apricot",
+  "es": "Albaricoque",
+  "pt": "Alperce"
+ },
+ "Amarelo": {
+  "en": "Yellow",
+  "es": "Amarillo",
+  "pt": "Amarelo"
+ },
+ "Amarelo Pastel": {
+  "en": "Pastel yellow",
+  "es": "Amarillo pastel",
+  "pt": "Amarelo pastel"
+ },
+ "Apple Green": {
+  "en": "Apple green",
+  "es": "Verde manzana",
+  "pt": "Verde-maçã"
+ },
+ "Apricot": {
+  "en": "Apricot",
+  "es": "Albaricoque",
+  "pt": "Alperce"
+ },
+ "Aqua": {
+  "en": "Aqua",
+  "es": "Aguamarina",
+  "pt": "Água-marinha"
+ },
+ "Areia": {
+  "en": "Sand",
+  "es": "Arena",
+  "pt": "Areia"
+ },
+ "Army": {
+  "en": "Army green",
+  "es": "Verde militar",
+  "pt": "Verde-tropa"
+ },
+ "Ash": {
+  "en": "Ash grey",
+  "es": "Gris ceniza",
+  "pt": "Cinza-claro"
+ },
+ "Atoll Blue": {
+  "en": "Atoll blue",
+  "es": "Azul atolón",
+  "pt": "Azul atol"
+ },
+ "Azul Acinzentado": {
+  "en": "Greyish blue",
+  "es": "Azul grisáceo",
+  "pt": "Azul acinzentado"
+ },
+ "Azul Claro": {
+  "en": "Light blue",
+  "es": "Azul claro",
+  "pt": "Azul-claro"
+ },
+ "Azul Eclipse": {
+  "en": "Eclipse blue",
+  "es": "Azul eclipse",
+  "pt": "Azul eclipse"
+ },
+ "Azul Escuro": {
+  "en": "Dark blue",
+  "es": "Azul oscuro",
+  "pt": "Azul-escuro"
+ },
+ "Azul Marinho": {
+  "en": "Navy blue",
+  "es": "Azul marino",
+  "pt": "Azul-marinho"
+ },
+ "Azul Mecanico": {
+  "en": "Workwear blue",
+  "es": "Azul mecánico",
+  "pt": "Azul mecânico"
+ },
+ "Azul Milenio": {
+  "en": "Millennium blue",
+  "es": "Azul milenio",
+  "pt": "Azul milénio"
+ },
+ "Bege": {
+  "en": "Beige",
+  "es": "Beige",
+  "pt": "Bege"
+ },
+ "Black": {
+  "en": "Black",
+  "es": "Negro",
+  "pt": "Preto"
+ },
+ "Bordeaux": {
+  "en": "Burgundy",
+  "es": "Burdeos",
+  "pt": "Bordô"
+ },
+ "Bordo": {
+  "en": "Burgundy",
+  "es": "Burdeos",
+  "pt": "Bordô"
+ },
+ "Branco": {
+  "en": "White",
+  "es": "Blanco",
+  "pt": "Branco"
+ },
+ "Brown": {
+  "en": "Brown",
+  "es": "Marrón",
+  "pt": "Castanho"
+ },
+ "Burgundy": {
+  "en": "Burgundy",
+  "es": "Burdeos",
+  "pt": "Bordô"
+ },
+ "Castanho": {
+  "en": "Brown",
+  "es": "Marrón",
+  "pt": "Castanho"
+ },
+ "Cinza": {
+  "en": "Pearl grey",
+  "es": "Gris perla",
+  "pt": "Cinzento-pérola"
+ },
+ "Cinza Claro / Light Gray": {
+  "en": "Light grey",
+  "es": "Gris claro",
+  "pt": "Cinzento-claro"
+ },
+ "Cinza Escuro": {
+  "en": "Anthracite",
+  "es": "Antracita",
+  "pt": "Antracite"
+ },
+ "Cinza Matizado": {
+  "en": "Grey marl",
+  "es": "Gris jaspeado",
+  "pt": "Cinzento mesclado"
+ },
+ "Cinza Médio": {
+  "en": "Mid grey",
+  "es": "Gris medio",
+  "pt": "Cinzento médio"
+ },
+ "Cinzento Claro": {
+  "en": "Mid grey",
+  "es": "Gris medio",
+  "pt": "Cinzento médio"
+ },
+ "Cinzento Esbranquicado": {
+  "en": "Off-white grey",
+  "es": "Gris blanquecino",
+  "pt": "Cinzento esbranquiçado"
+ },
+ "Cinzento Escuro": {
+  "en": "Dark grey",
+  "es": "Gris oscuro",
+  "pt": "Cinzento-escuro"
+ },
+ "Cinzento Meia Noite": {
+  "en": "Midnight grey",
+  "es": "Gris medianoche",
+  "pt": "Cinzento meia-noite"
+ },
+ "Cold Grey": {
+  "en": "Cool grey",
+  "es": "Gris frío",
+  "pt": "Cinzento frio"
+ },
+ "Creme": {
+  "en": "Cream",
+  "es": "Crema",
+  "pt": "Creme"
+ },
+ "Créme Brûlée": {
+  "en": "Crème brûlée",
+  "es": "Crème brûlée",
+  "pt": "Crème brûlée"
+ },
+ "Digital Yellow": {
+  "en": "Bright yellow",
+  "es": "Amarillo vivo",
+  "pt": "Amarelo vivo"
+ },
+ "Dusty Rose": {
+  "en": "Dusty pink",
+  "es": "Rosa palo",
+  "pt": "Rosa-velho"
+ },
+ "Eclipse Blue": {
+  "en": "Eclipse blue",
+  "es": "Azul eclipse",
+  "pt": "Azul eclipse"
+ },
+ "Everglade": {
+  "en": "Deep green",
+  "es": "Verde oscuro",
+  "pt": "Verde-escuro"
+ },
+ "Forest Green": {
+  "en": "Forest green",
+  "es": "Verde bosque",
+  "pt": "Verde-floresta"
+ },
+ "Fuchsia": {
+  "en": "Fuchsia",
+  "es": "Fucsia",
+  "pt": "Fúcsia"
+ },
+ "Grey": {
+  "en": "Grey",
+  "es": "Gris",
+  "pt": "Cinzento"
+ },
+ "Grey Melange": {
+  "en": "Grey marl",
+  "es": "Gris jaspeado",
+  "pt": "Cinzento mesclado"
+ },
+ "Jade Green": {
+  "en": "Jade green",
+  "es": "Verde jade",
+  "pt": "Verde-jade"
+ },
+ "Kelly Green": {
+  "en": "Kelly green",
+  "es": "Verde hierba",
+  "pt": "Verde-relva"
+ },
+ "Laranja": {
+  "en": "Orange",
+  "es": "Naranja",
+  "pt": "Laranja"
+ },
+ "Lavanda": {
+  "en": "Lavender",
+  "es": "Lavanda",
+  "pt": "Lavanda"
+ },
+ "Lavender": {
+  "en": "Lavender",
+  "es": "Lavanda",
+  "pt": "Lavanda"
+ },
+ "Lemon": {
+  "en": "Lemon",
+  "es": "Amarillo limón",
+  "pt": "Amarelo-limão"
+ },
+ "Magenta / Magenta": {
+  "en": "Magenta",
+  "es": "Magenta",
+  "pt": "Magenta"
+ },
+ "Mocha Mousse": {
+  "en": "Mocha",
+  "es": "Moca",
+  "pt": "Moca"
+ },
+ "Mustard": {
+  "en": "Mustard",
+  "es": "Mostaza",
+  "pt": "Mostarda"
+ },
+ "Navy Blue": {
+  "en": "Navy blue",
+  "es": "Azul marino",
+  "pt": "Azul-marinho"
+ },
+ "Navy Blue Melange": {
+  "en": "Navy marl",
+  "es": "Azul marino jaspeado",
+  "pt": "Azul-marinho mesclado"
+ },
+ "Orange": {
+  "en": "Orange",
+  "es": "Naranja",
+  "pt": "Laranja"
+ },
+ "Orchid Pink": {
+  "en": "Orchid pink",
+  "es": "Rosa orquídea",
+  "pt": "Rosa-orquídea"
+ },
+ "Pastel Blue": {
+  "en": "Pastel blue",
+  "es": "Azul pastel",
+  "pt": "Azul pastel"
+ },
+ "Pastel Green": {
+  "en": "Pastel green",
+  "es": "Verde pastel",
+  "pt": "Verde pastel"
+ },
+ "Pastel Salmon": {
+  "en": "Pastel salmon",
+  "es": "Salmón pastel",
+  "pt": "Salmão pastel"
+ },
+ "Pastel Yellow": {
+  "en": "Pastel yellow",
+  "es": "Amarillo pastel",
+  "pt": "Amarelo pastel"
+ },
+ "Preto": {
+  "en": "Black",
+  "es": "Negro",
+  "pt": "Preto"
+ },
+ "Preto Claro": {
+  "en": "Soft black",
+  "es": "Negro suave",
+  "pt": "Preto suave"
+ },
+ "Preto Escuro": {
+  "en": "Black",
+  "es": "Negro",
+  "pt": "Preto"
+ },
+ "Purple": {
+  "en": "Purple",
+  "es": "Morado",
+  "pt": "Roxo"
+ },
+ "Real": {
+  "en": "Royal blue",
+  "es": "Azul real",
+  "pt": "Azul real"
+ },
+ "Red": {
+  "en": "Red",
+  "es": "Rojo",
+  "pt": "Vermelho"
+ },
+ "Red Melange": {
+  "en": "Red marl",
+  "es": "Rojo jaspeado",
+  "pt": "Vermelho mesclado"
+ },
+ "Rosa Claro": {
+  "en": "Light pink",
+  "es": "Rosa claro",
+  "pt": "Rosa-claro"
+ },
+ "Rosa Shock": {
+  "en": "Hot pink",
+  "es": "Rosa fucsia",
+  "pt": "Rosa-choque"
+ },
+ "Roxo": {
+  "en": "Purple",
+  "es": "Morado",
+  "pt": "Roxo"
+ },
+ "Roxo Radiante": {
+  "en": "Radiant purple",
+  "es": "Morado radiante",
+  "pt": "Roxo radiante"
+ },
+ "Royal Blue": {
+  "en": "Royal blue",
+  "es": "Azul real",
+  "pt": "Azul real"
+ },
+ "Salmao": {
+  "en": "Salmon",
+  "es": "Salmón",
+  "pt": "Salmão"
+ },
+ "Salmao Pastel": {
+  "en": "Pastel salmon",
+  "es": "Salmón pastel",
+  "pt": "Salmão pastel"
+ },
+ "Sand": {
+  "en": "Sand",
+  "es": "Arena",
+  "pt": "Areia"
+ },
+ "Terracota": {
+  "en": "Terracotta",
+  "es": "Terracota",
+  "pt": "Terracota"
+ },
+ "Terracotta": {
+  "en": "Terracotta",
+  "es": "Terracota",
+  "pt": "Terracota"
+ },
+ "Verde": {
+  "en": "Green",
+  "es": "Verde",
+  "pt": "Verde"
+ },
+ "Verde Caribe": {
+  "en": "Caribbean green",
+  "es": "Verde caribe",
+  "pt": "Verde caribe"
+ },
+ "Verde Escuro": {
+  "en": "Dark green",
+  "es": "Verde oscuro",
+  "pt": "Verde-escuro"
+ },
+ "Verde Floresta": {
+  "en": "Forest green",
+  "es": "Verde bosque",
+  "pt": "Verde-floresta"
+ },
+ "Verde Jade": {
+  "en": "Jade green",
+  "es": "Verde jade",
+  "pt": "Verde-jade"
+ },
+ "Verde Lima / Lime": {
+  "en": "Lime",
+  "es": "Verde lima",
+  "pt": "Verde-lima"
+ },
+ "Verde Pastel": {
+  "en": "Pastel green",
+  "es": "Verde pastel",
+  "pt": "Verde pastel"
+ },
+ "Verde Tartagura Ninja": {
+  "en": "Turtle green",
+  "es": "Verde tortuga",
+  "pt": "Verde tartaruga ninja"
+ },
+ "Vermelho": {
+  "en": "Red",
+  "es": "Rojo",
+  "pt": "Vermelho"
+ },
+ "Vermelho Puro": {
+  "en": "Pure red",
+  "es": "Rojo puro",
+  "pt": "Vermelho vivo"
+ },
+ "White": {
+  "en": "White",
+  "es": "Blanco",
+  "pt": "Branco"
+ },
+ "Yellow": {
+  "en": "Yellow",
+  "es": "Amarillo",
+  "pt": "Amarelo"
+ }
+}

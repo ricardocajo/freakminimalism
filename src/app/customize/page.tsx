@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Minus, Plus, ShoppingBag } from "lucide-react";
 import type { CustomSpec, CartItem } from "@/types/types";
 import { useCart } from "@/contexts/CartContext";
-import { THREAD_COLORS } from "@/data/options";
+import { CUSTOM_DAYS, THREAD_COLORS, garmentColorName } from "@/data/options";
 import { formatPrice } from "@/lib/shop";
 import { resolveLang } from "@/libs/utils";
 import {
@@ -22,9 +22,8 @@ import {
   densityOptions,
   printAreaMm,
   printProfileFor,
-  sizesFor,
 } from "./data";
-import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom, startingPriceCents } from "./pricing";
+import { MAX_CUSTOM_GARMENTS, MAX_PATCHES_QUOTE, priceCustom, sellableColors, sizesForModel, startingPriceCents } from "./pricing";
 import { customDescription, customName } from "./describe";
 import { useGarmentPhotos } from "./useGarmentPhotos";
 import { Preview } from "./components/Preview";
@@ -71,7 +70,7 @@ export default function CustomizePage() {
   const { addToCart } = useCart();
   const price = (cents: number) => formatPrice(cents / 100, i18n.language);
   const nameLabel = (name: string) => t(`customize.names.${name}`, { defaultValue: name });
-  const sizeLabel = (size: string) => t(`customize.sizes.${size}`, { defaultValue: size });
+  const sizeLabel = (size: string) => t(`sizes.${size}`, { defaultValue: size });
   const areaName = (area: PrintArea) => t(`customize.areas.${area.id}`, { defaultValue: area.label });
   const sideLabel = (side: PrintSide) => t(`customize.sides.${side}`, { defaultValue: side });
 
@@ -90,15 +89,19 @@ export default function CustomizePage() {
 
   const { cat, model } = dirsOf(sub);
   const profile = printProfileFor(cat, model);
-  const sizes = sizesFor(profile);
+  const sizes = sizesForModel(category?.name ?? "", sub?.name ?? "", density ?? undefined, profile);
   const densities = densityOptions(cat, model);
   const photos = useGarmentPhotos(flow === "garment" ? sub : null, density);
+  // Only the colours the shop can get for this blank (e.g. supplier codes without a name are left out).
+  const sellable = category && sub ? sellableColors(category.name, sub.name, density ?? undefined) : null;
+  const colorOptions = sellable ? photos.colorOptions.filter((o) => sellable.has(o.label)) : photos.colorOptions;
   const chosenAreas = (["Frente", "Trás"] as PrintSide[])
     .map((side) => areas[side])
     .filter((a): a is AreaChoice => !!a)
     .map((choice) => ({ choice, area: profile.areas.find((a) => a.id === choice.areaId)! }))
     .filter((x) => x.area);
-  const effectiveSize = size ?? (sizes.length === 1 ? sizes[0] : null);
+  const effectiveSize = size && sizes.includes(size) ? size : sizes.length === 1 ? sizes[0] : null;
+  const previewSize = effectiveSize ?? sizes.find((s) => s === "M" || s === "8 anos") ?? sizes[Math.floor((sizes.length - 1) / 2)];
 
   // What would be ordered, and its price (null when not priced yet).
   const buildSpec = (): CustomSpec | null => {
@@ -197,7 +200,7 @@ export default function CustomizePage() {
     setAreas((prev) => (prev[side] ? { ...prev, [side]: { ...prev[side]!, ...patchArea } } : prev));
 
   // Ordering ------------------------------------------------------------------
-  const maxQty = flow === "patch" ? MAX_PATCHES : MAX_CUSTOM_GARMENTS;
+  const maxQty = flow === "patch" ? MAX_PATCHES_QUOTE : MAX_CUSTOM_GARMENTS;
   const addItem = (goToCart: boolean) => {
     if (!spec || !canBuyOnline) return;
     const item: CartItem = {
@@ -263,7 +266,7 @@ export default function CustomizePage() {
       alt={photoAlt}
       loading={photos.loading}
       profile={profile}
-      size={effectiveSize ?? sizes[Math.min(1, sizes.length - 1)]}
+      size={previewSize}
       areas={chosenAreas.map((x) => x.area).filter((a) => a.side === photos.photoSide)}
       approxBack={photos.approxBack}
       canChangeView={!!photos.src && (photos.hasViews || profile.areas.some((a) => a.side === "Trás"))}
@@ -451,13 +454,13 @@ export default function CustomizePage() {
                 <div>
                   <h2 className={`${sectionTitle} mb-2.5`}>
                     {t("customize.color")}
-                    {photos.colorLabel ? <span className="ml-2 normal-case tracking-normal font-normal text-white">{photos.colorLabel}</span> : null}
+                    {photos.colorLabel ? <span className="ml-2 normal-case tracking-normal font-normal text-white">{garmentColorName(photos.colorLabel, lang)}</span> : null}
                   </h2>
-                  {photos.colorOptions.length === 0 && !photos.loading ? (
+                  {colorOptions.length === 0 && !photos.loading ? (
                     <p className="text-sm text-[#7F7F7F]">{t("customize.noColors")}</p>
                   ) : (
                     <div role="radiogroup" aria-label={t("customize.color")} className="grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-2.5">
-                      {photos.colorOptions.map((o) => {
+                      {colorOptions.map((o) => {
                         const active = o.value === photos.colorValue;
                         return (
                           <button
@@ -465,8 +468,8 @@ export default function CustomizePage() {
                             type="button"
                             role="radio"
                             aria-checked={active}
-                            aria-label={o.label}
-                            title={o.label}
+                            aria-label={garmentColorName(o.label, lang)}
+                            title={garmentColorName(o.label, lang)}
                             onClick={() => photos.setColor(o.value)}
                             className={`h-10 w-10 rounded-full border border-white/25 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
                               active ? "scale-105 ring-2 ring-cyan-300 ring-offset-2 ring-offset-black" : "hover:scale-110"
@@ -576,7 +579,7 @@ export default function CustomizePage() {
             {step === 3 && (
               <SummaryList
                 rows={[
-                  [t("customize.color"), photos.colorLabel ?? ""],
+                  [t("customize.color"), photos.colorLabel ? garmentColorName(photos.colorLabel, lang) : ""],
                   [t("customize.size"), effectiveSize ? sizeLabel(effectiveSize) : ""],
                   ...(density && densities.length ? [[t("customize.density"), densities.find((d) => d.value === density)?.label ?? ""] as [string, string]] : []),
                   ...chosenAreas.map(
@@ -841,6 +844,8 @@ function OrderPanel({
             </button>
           </div>
           <p className="text-center text-xs text-[#7F7F7F]">{t("customize.paymentNote")}</p>
+          {CUSTOM_DAYS ? <p className="text-center text-xs text-[#A1A1A1]">{t("customize.leadTime", { days: CUSTOM_DAYS })}</p> : null}
+          <p className="text-center text-xs text-[#7F7F7F]">{t("customize.complexNote")}</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3 rounded-xl border border-border-primary bg-background-secondary p-4">

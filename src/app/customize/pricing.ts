@@ -1,8 +1,11 @@
 import type { CustomSpec } from "@/types/types";
+import { fallbackSizes, type PrintProfile } from "./data";
+import { AREA_TIER_DATA, BLANK_DATA, EMBROIDERY_TIER_DATA, PATCH_PRICE_DATA } from "@/data/catalogue.generated";
 
 // Prices of customised pieces, shared by the Personalizar page (to show them)
 // and the checkout route (which recomputes them and never trusts the client).
-// Filled in from docs/catalogue-data.xlsx ("Blanks", "Embroidery", "Patches").
+// Filled in from docs/catalogue-data.xlsx ("Blanks", "Embroidery", "Patches")
+// by `npm run catalogue:import`.
 //
 // A model, tier or patch size without a price can't be bought online: the
 // page then ends in a WhatsApp order instead, so nothing sells half-priced.
@@ -10,32 +13,29 @@ import type { CustomSpec } from "@/types/types";
 export type EmbroideryTier = "small" | "medium" | "large";
 
 /** Which price tier each embroidery position belongs to. */
-export const AREA_TIER: Record<string, EmbroideryTier> = {
-  peito: "small",
-  nuca: "small",
-  "chapeu-frente": "small",
-  perna: "small",
-  "frente-media": "medium",
-  "costas-media": "medium",
-  "frente-grande": "large",
-  "costas-grande": "large",
-};
+export const AREA_TIER = AREA_TIER_DATA as Record<string, EmbroideryTier>;
 
 /** Price added per embroidered position, in cents. */
-export const EMBROIDERY_TIER_CENTS: Partial<Record<EmbroideryTier, number>> = {};
+export const EMBROIDERY_TIER_CENTS = EMBROIDERY_TIER_DATA as Partial<Record<EmbroideryTier, number>>;
+
+const onlineBlanks = Object.entries(BLANK_DATA).filter(([, b]) => b.online && b.baseCents !== null);
 
 /** Base price of a customised piece (before embroidery), in cents, by blank id. */
-export const CUSTOM_BASE_CENTS: Record<string, number> = {};
+export const CUSTOM_BASE_CENTS: Record<string, number> = Object.fromEntries(onlineBlanks.map(([id, b]) => [id, b.baseCents!]));
 
-/** Extra cents for some sizes, by blank id: { "king-hood": { "Extra Grande (XL)": 200 } }. */
-export const SIZE_SURCHARGE_CENTS: Record<string, Record<string, number>> = {};
+/** Extra cents for some sizes, by blank id: { "king-hood": { "XXL": 200 } }. */
+export const SIZE_SURCHARGE_CENTS: Record<string, Record<string, number>> = Object.fromEntries(
+  onlineBlanks.map(([id, b]) => [id, b.surchargeCents]),
+);
 
 /** Price of one patch by its largest side and the quantity ordered. Sorted by maxSideMm. */
-export const PATCH_PRICES: { maxSideMm: number; byQuantity: { minQty: number; cents: number }[] }[] = [];
+export const PATCH_PRICES = PATCH_PRICE_DATA;
 
-/** Most units of one customised line per order. */
+/** Most units of one customised line per order. More patches than this: quote on WhatsApp. */
 export const MAX_CUSTOM_GARMENTS = 20;
-export const MAX_PATCHES = 500;
+export const MAX_PATCHES = 50;
+/** Highest patch quantity the page lets you type (above MAX_PATCHES it ends in a quote). */
+export const MAX_PATCHES_QUOTE = 1000;
 
 const slug = (s: string) =>
   s
@@ -52,6 +52,22 @@ const slug = (s: string) =>
 export const blankIdFor = (category: string, model: string, density?: string) =>
   slug(`${category}-${model}`) + (model === "T-Shirt" && density ? `-${density}` : "");
 
+// King/Queen T-shirts come in two weights; before one is picked, use the 150.
+const defaultDensity = (category: string, model: string) =>
+  model === "T-Shirt" && (category === "King" || category === "Queen") ? "150" : undefined;
+
+/** Sizes a model is made in (from its blank). T-shirts: those of the chosen weight, else the first. */
+export const sizesForModel = (category: string, model: string, density: string | undefined, profile: PrintProfile) => {
+  const blank = BLANK_DATA[blankIdFor(category, model, density ?? defaultDensity(category, model))];
+  return blank?.sizes.length ? blank.sizes : fallbackSizes(profile);
+};
+
+/** Colours that can be sold for a model (photo labels), or null when every photo colour can. */
+export const sellableColors = (category: string, model: string, density: string | undefined): Set<string> | null => {
+  const blank = BLANK_DATA[blankIdFor(category, model, density ?? defaultDensity(category, model))];
+  return blank ? new Set(blank.colors.map((c) => c.id)) : null;
+};
+
 export interface PriceLine {
   /** "base" or an area id. */
   key: string;
@@ -65,6 +81,7 @@ export interface CustomPrice {
 
 export function priceCustom(spec: CustomSpec, quantity = 1): CustomPrice | null {
   if (spec.kind === "patch") {
+    if (quantity > MAX_PATCHES) return null;
     const side = Math.max(spec.widthMm, spec.heightMm);
     const bracket = PATCH_PRICES.find((b) => side <= b.maxSideMm);
     const tier = bracket?.byQuantity

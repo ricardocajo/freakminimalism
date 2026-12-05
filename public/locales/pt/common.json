@@ -287,7 +287,9 @@
       "too_big": "O ficheiro tem mais de 15 MB.",
       "bad_type": "Usa um ficheiro PNG, JPG, WEBP, SVG ou PDF.",
       "failed": "Não foi possível carregar o ficheiro. Tenta novamente."
-    }
+    },
+    "leadTime": "Feito para ti: envio em cerca de {{days}} dias úteis (inclui preparar o bordado).",
+    "complexNote": "Preços base. Se o teu desenho for muito complexo de bordar, falamos contigo antes de avançar."
   },
   "colors": {
     "Black": "Preto",
@@ -299,10 +301,18 @@
     "Pink": "Rosa",
     "Purple": "Roxo",
     "Teal": "Azul-petróleo",
-    "White": "Branco"
+    "White": "Branco",
+    "Black/White": "Preto com rede branca"
   },
   "sizes": {
-    "Tamanho Único": "Tamanho único"
+    "Tamanho Único": "Tamanho único",
+    "2 anos": "2 anos",
+    "4 anos": "4 anos",
+    "6 anos": "6 anos",
+    "8 anos": "8 anos",
+    "10 anos": "10 anos",
+    "12 anos": "12 anos",
+    "14 anos": "14 anos"
   },
   "customizeBanner": {
     "eyebrow": "Personalizar",

@@ -1,13 +1,16 @@
 import type { Product } from "@/types/types";
 import { colorMapping } from "@/helpers/colorMapping";
+import { BLANK_DATA, CUSTOM_DAYS_DATA, MADE_TO_ORDER_DAYS_DATA, THREAD_COLOR_DATA } from "./catalogue.generated";
+import COLOUR_NAMES from "./colour-names.json";
 
 // What each product can be bought in. Garments and hats are made to order on a
 // "blank" (the supplier garment we embroider), so their sizes and colours come
 // from that blank; everything else lists its own. The checkout route checks
 // every cart line against productOptions(), so the page and Stripe agree.
 //
-// THREAD_COLORS and BLANKS are filled in from docs/catalogue-data.xlsx. Until a
-// product has a blank, it keeps the colours/sizes written in products.ts.
+// THREAD_COLORS and BLANKS come from docs/catalogue-data.xlsx via
+// `npm run catalogue:import` (catalogue.generated.ts). Blank colour ids are the
+// supplier photo names; their PT/EN/ES names are in colour-names.json.
 
 export type Lang = "pt" | "en" | "es";
 
@@ -26,9 +29,20 @@ export interface Blank {
   colors: ColorOption[];
 }
 
-export const THREAD_COLORS: ColorOption[] = [];
+export const THREAD_COLORS: ColorOption[] = THREAD_COLOR_DATA;
 
-export const BLANKS: Record<string, Blank> = {};
+const NAMES = COLOUR_NAMES as Record<string, Record<Lang, string>>;
+
+export const BLANKS: Record<string, Blank> = Object.fromEntries(
+  Object.entries(BLANK_DATA).map(([id, b]) => [
+    id,
+    {
+      id,
+      sizes: b.sizes,
+      colors: b.colors.map((c) => ({ id: c.id, ...(NAMES[c.id] ?? { pt: c.id, en: c.id, es: c.id }), hex: c.hex })),
+    },
+  ]),
+);
 
 /** A colour as shown on the page: either a blank/thread colour or a catalogue colour name. */
 export interface ColorChoice {
@@ -96,4 +110,10 @@ export function colorName(
 }
 
 /** Working days until a made-to-order piece ships (from catalogue-data.xlsx); null hides the note. */
-export const MADE_TO_ORDER_DAYS: number | null = null;
+export const MADE_TO_ORDER_DAYS: number | null = MADE_TO_ORDER_DAYS_DATA;
+
+/** Working days until a customised (Personalizar) piece ships; null hides the note. */
+export const CUSTOM_DAYS: number | null = CUSTOM_DAYS_DATA;
+
+/** Name of a garment colour (a supplier photo name such as "Azul Marinho") in the visitor's language. */
+export const garmentColorName = (id: string, lang: Lang) => NAMES[id]?.[lang] ?? id;

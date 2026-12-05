@@ -35,7 +35,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
   const [selectedSize, setSelectedSize] = useState<string | null>(only(options.sizes));
   const [selectedThread, setSelectedThread] = useState<string | null>(only(options.threadColors)?.id ?? null);
 
-  const swatches = (list: ColorChoice[], selected: string | null, onSelect: (id: string) => void) =>
+  const swatches = (list: ColorChoice[], selected: string | null, onSelect: (id: string) => void, small = false) =>
     list.map((color) => {
       const isSelected = selected === color.id;
       const label = colorName(color, color.id, language, t);
@@ -46,13 +46,15 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
           aria-label={label}
           aria-pressed={isSelected}
           title={label}
-          className={`w-9 h-9 rounded-full transition-all duration-150 ease outline-none ring-offset-2 ring-offset-background-secondary ${
+          className={`${small ? "w-7 h-7" : "w-9 h-9"} rounded-full transition-all duration-150 ease outline-none ring-offset-2 ring-offset-background-secondary ${
             isSelected ? "ring-2 ring-white scale-105" : "ring-1 ring-border-primary hover:ring-border-secondary"
           }`}
-          style={{ backgroundColor: color.css }}
+          style={{ background: color.css }}
         />
       );
     });
+
+  const nameOf = (list: ColorChoice[], id: string) => colorName(list.find((c) => c.id === id), id, language, t);
 
   const { composition, care } = product.translations[language];
 
@@ -116,14 +118,25 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.color")}>
-                {swatches(options.colors, selectedColor, setSelectedColor)}
+              <div className="flex flex-col gap-2.5">
+                {options.colors.length > 1 ? (
+                  <span className="text-sm text-[#A1A1A1]">
+                    {t("productDetails.color")}
+                    {selectedColor ? <span className="ml-2 text-white">{nameOf(options.colors, selectedColor)}</span> : null}
+                  </span>
+                ) : null}
+                <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.color")}>
+                  {swatches(options.colors, selectedColor, setSelectedColor)}
+                </div>
               </div>
               {options.threadColors.length > 0 ? (
                 <div className="flex flex-col gap-2.5">
-                  <span className="text-sm text-[#A1A1A1]">{t("productDetails.threadColor")}</span>
-                  <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.threadColor")}>
-                    {swatches(options.threadColors, selectedThread, setSelectedThread)}
+                  <span className="text-sm text-[#A1A1A1]">
+                    {t("productDetails.threadColor")}
+                    {selectedThread ? <span className="ml-2 text-white">{nameOf(options.threadColors, selectedThread)}</span> : null}
+                  </span>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label={t("productDetails.threadColor")}>
+                    {swatches(options.threadColors, selectedThread, setSelectedThread, true)}
                   </div>
                 </div>
               ) : null}

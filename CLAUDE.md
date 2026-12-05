@@ -111,8 +111,19 @@ interface Product {
 **Options.** Every page, the cart and the checkout route read a product's
 sizes/colours/thread colours through `productOptions()` in
 [src/data/options.ts](src/data/options.ts) (never `product.colors` directly).
-`BLANKS`, `THREAD_COLORS` and `MADE_TO_ORDER_DAYS` live there and are filled
-from `docs/catalogue-data.xlsx`. With several options nothing is pre-selected.
+`BLANKS`, `THREAD_COLORS`, `MADE_TO_ORDER_DAYS` and `CUSTOM_DAYS` live there.
+With several options nothing is pre-selected.
+
+**Catalogue data comes from `docs/catalogue-data.xlsx`.** Edit the spreadsheet
+(prices, sizes, colours you can sell, thread colours, embroidery/patch prices,
+lead times), then run `npm run catalogue:import`: it rewrites
+`src/data/catalogue.generated.ts` (never edit that by hand) and lists any
+problem. Blank colours are the supplier photo names (as the Personalizar page
+shows them), narrowed to the sheet's "Colours you can sell"; their PT/EN/ES
+names are in `src/data/colour-names.json`, and the import lists any colour
+missing there or two colours that would read the same. The sheet's "Products"
+tab is not imported: a product's `edition`, `blank` and `threadColors` are set
+in `products.ts`.
 
 **One-off pieces** (`edition: "unique"`) sell once (max 1 per order). Stripe is
 the record: the storefront webhook `src/app/api/stripe/webhook/route.ts`
@@ -198,8 +209,8 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 ## Customize Page
 
 - [src/app/customize/page.tsx](src/app/customize/page.tsx) — guided order in four steps (piece → colour & size → embroidery → summary; patches: piece → size → design → summary) with a stepper and a sticky price bar. Pedido Especial is a WhatsApp link on the first step.
-- [data.ts](src/app/customize/data.ts) — `CATEGORIES` (each model has a card `image`: a real front photo, white so it reads on the dark page), print profiles and areas, `densityOptions`, `sizesFor`, WhatsApp number.
-- [pricing.ts](src/app/customize/pricing.ts) — base price per blank (`blankIdFor`: `king-t-shirt-150`, `chapeus-basebol`…, the ids of the "Blanks" tab), price per embroidery tier (`AREA_TIER`), patch prices by size and quantity. **A model without a price can't be bought online**: its summary ends in a WhatsApp order instead. Fill prices from `docs/catalogue-data.xlsx`.
+- [data.ts](src/app/customize/data.ts) — `CATEGORIES` (each model has a card `image`: a real front photo, white so it reads on the dark page), print profiles and areas, size scaling (`SIZE_FACTOR`: XS–3XL, kids 2–14 anos; it stops growing above XL), `densityOptions`, WhatsApp number.
+- [pricing.ts](src/app/customize/pricing.ts) — base price per blank (`blankIdFor`: `king-t-shirt-150`, `chapeus-basebol`…, the ids of the "Blanks" tab), price per embroidery tier (`AREA_TIER`), patch prices by size and quantity, all from `catalogue.generated.ts`. `sizesForModel` / `sellableColors` give a model's sizes and colours from its blank (page and `validate.ts`). **A model without a price can't be bought online**: its summary ends in a WhatsApp order instead. Patches sell online up to 50 units and 200 mm (the largest bracket); beyond that, a WhatsApp quote.
 - [validate.ts](src/app/customize/validate.ts) (shared by cart and checkout), [describe.ts](src/app/customize/describe.ts) (Portuguese text for Stripe/WhatsApp; `customDescriptionFor` translates for the cart), [useGarmentPhotos.ts](src/app/customize/useGarmentPhotos.ts) (photo folder, colours, views), `components/Preview.tsx`, `components/DesignDrop.tsx`.
 - Design files upload from the browser to Supabase Storage (see "Design uploads" below); online checkout needs a design for every chosen position.
 - Category/model names, sides, sizes and area labels stay Portuguese in `data.ts` (the shop reads them on Stripe and WhatsApp); the page translates them only for display (`customize.names`, `customize.sides`, `customize.sizes`, `customize.areas`, falling back to the Portuguese value).
@@ -210,7 +221,7 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 
 - Background: `fundo.jpeg` with a darkening gradient overlay (defined in `globals.css`). Do not remove this.
 - The home page (`/`) has no hero: the tagline bar sits directly above the product grid so products show first on desktop and mobile. (The storefront photo/address block was removed on purpose; `public/images/storefront.webp` is kept if it's ever wanted back.)
-- Customize page: the green print-area box over the product photo comes from `printProfileFor(cat, model)` in `customize/data.ts`. Each profile (adult, Queen, Kid, trousers, hat) has its own areas (mm at size M, position as % of the square supplier photo) and an mm→% scale; sized profiles grow with S–XL. Kid Snapback/Fraser/Panama use the hat profile. Single-photo products (Hood, Sweat, Zipp, Hooded Kids, Zipp Kids) have no back photo: the arrows flip to an approximate back (front photo blurred, badge "vista aproximada") so back areas can still be shown.
+- Customize page: the green print-area box over the product photo comes from `printProfileFor(cat, model)` in `customize/data.ts`. Each profile (adult, Queen, Kid, trousers, hat) has its own areas (mm at size M, position as % of the square supplier photo) and an mm→% scale; sized profiles grow with the size (up to XL). Kid Snapback/Fraser/Panama use the hat profile. Single-photo products (Hood, Sweat, Zipp, Hooded Kids, Zipp Kids) have no back photo: the arrows flip to an approximate back (front photo blurred, badge "vista aproximada") so back areas can still be shown.
 - Customize colour picker shows swatches whose colours come from `customize/swatches.json`, sampled from the photos by `scripts/build-color-swatches.mjs`. **After adding or replacing photos in `public/images/personalizar/`, first run `node scripts/darken-personalizar-photos.mjs` (black background, removes the supplier logo, shrinks to 1600px; preview with `--out DIR`, check any photos it lists as suspicious), then `npm run swatches`** (a colour without an entry shows a striped placeholder). Photos in front/side/back folders must be named `<Model>_<Colour>_Front|Side|Back.jpg` (or `_F/_L/_C`); a misnamed front photo isn't found by the page.
 - Cart icon is a PNG shopping bag (`/carrinho.png`). Keep it; use `drop-shadow` for polish.
 - Color scheme: dark site, all new UI should follow dark theme conventions.

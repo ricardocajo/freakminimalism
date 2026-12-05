@@ -101,22 +101,6 @@ export const products: Product[] = [
     sizes: ["Tamanho Único"],
   },
   {
-    _id: "price_1RgOpkCTQhRcTCnZTlXbDTe8",
-    translations: {
-      en: { name: "Butterfly Cap", description: "", composition: "", care: "" },
-      pt: { name: "Boné Borboleta", description: "", composition: "", care: "" },
-      es: { name: "Gorra Mariposa", description: "", composition: "", care: "" },
-    },
-    price: 20,
-    categories: ["hats"],
-    images: [
-      "/images/products/butterfly-hat/1.webp",
-      "/images/products/butterfly-hat/2.webp",
-    ],
-    colors: ["Black"],
-    sizes: ["Tamanho Único"],
-  },
-  {
     _id: "price_1RgOxCCTQhRcTCnZBUQuVBzN",
     translations: {
       en: { name: "FM Cap", description: "", composition: "", care: "" },
@@ -129,8 +113,9 @@ export const products: Product[] = [
       "/images/products/fm-hat/1.webp",
       "/images/products/fm-hat/2.webp",
     ],
-    colors: ["Black"],
+    colors: ["Black", "Black/White"],
     sizes: ["Tamanho Único"],
+    threadColors: "all",
   },
   {
     _id: "price_1T3fFPCTQhRcTCnZ3aaI3igs",
@@ -147,6 +132,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["Tamanho Único"],
+    blank: "chapeus-panama",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cOCTQhRcTCnZE80dbic3",
@@ -163,6 +150,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["Tamanho Único"],
+    blank: "chapeus-panama",
+    threadColors: "all",
   },
   {
     _id: "price_1T3f5kCTQhRcTCnZzgLMsVcW",
@@ -179,40 +168,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["Tamanho Único"],
-  },
-  {
-    _id: "price_1UA9cQCTQhRcTCnZoOFtm1SB",
-    translations: {
-      en: { name: "Unicorn Cap", description: "", composition: "", care: "" },
-      pt: { name: "Boné Unicórnio", description: "", composition: "", care: "" },
-      es: { name: "Gorra Unicornio", description: "", composition: "", care: "" },
-    },
-    price: 10,
-    categories: ["hats", "kids"],
-    images: [
-      "/images/products/unicorn-hat/1.webp",
-      "/images/products/unicorn-hat/2.webp",
-    ],
-    colors: ["Pink"],
-    sizes: ["Tamanho Único"],
-  },
-  {
-    _id: "price_1UA9cRCTQhRcTCnZqo7Rs5kc",
-    translations: {
-      en: { name: "Wings Cap", description: "", composition: "", care: "" },
-      pt: { name: "Boné Asas", description: "", composition: "", care: "" },
-      es: { name: "Gorra Alas", description: "", composition: "", care: "" },
-    },
-    price: 16,
-    categories: ["hats"],
-    images: [
-      "/images/products/wings-hat/1.webp",
-      "/images/products/wings-hat/2.webp",
-      "/images/products/wings-hat/3.webp",
-      "/images/products/wings-hat/4.webp",
-    ],
-    colors: ["Black"],
-    sizes: ["Tamanho Único"],
+    blank: "chapeus-panama",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cSCTQhRcTCnZVjwDl8cf",
@@ -229,6 +186,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["Tamanho Único"],
+    blank: "chapeus-gorro",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cSCTQhRcTCnZCtBPrhm5",
@@ -245,6 +204,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["Tamanho Único"],
+    blank: "chapeus-gorro",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cTCTQhRcTCnZIjUQ6TD7",
@@ -261,6 +222,8 @@ export const products: Product[] = [
     ],
     colors: ["Magenta"],
     sizes: ["M"],
+    blank: "king-hood",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cUCTQhRcTCnZEfqP16OD",
@@ -277,6 +240,8 @@ export const products: Product[] = [
     ],
     colors: ["Grey"],
     sizes: ["M"],
+    blank: "king-hood",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cVCTQhRcTCnZwUEPhkTk",
@@ -293,6 +258,8 @@ export const products: Product[] = [
     ],
     colors: ["Dark Grey"],
     sizes: ["M"],
+    blank: "queen-hood",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cWCTQhRcTCnZH9ldnB14",
@@ -309,6 +276,8 @@ export const products: Product[] = [
     ],
     colors: ["Dark Grey"],
     sizes: ["M"],
+    blank: "queen-hood",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cXCTQhRcTCnZmCgzM7C7",
@@ -329,9 +298,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cYCTQhRcTCnZR6BYtDcJ",
     translations: {
-      en: { name: "Courage Dog Tracksuit Set 1", description: "", composition: "", care: "" },
-      pt: { name: "Conjunto Courage Dog 1", description: "", composition: "", care: "" },
-      es: { name: "Conjunto Courage Dog 1", description: "", composition: "", care: "" },
+      en: { name: "Courage Dog Sweatshirt 1", description: "", composition: "", care: "" },
+      pt: { name: "Sweat Courage Dog 1", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Courage Dog 1", description: "", composition: "", care: "" },
     },
     price: 45,
     categories: ["man"],
@@ -341,13 +310,15 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "king-sweat",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cZCTQhRcTCnZETSOCvlK",
     translations: {
-      en: { name: "Courage Dog Tracksuit Set 2", description: "", composition: "", care: "" },
-      pt: { name: "Conjunto Courage Dog 2", description: "", composition: "", care: "" },
-      es: { name: "Conjunto Courage Dog 2", description: "", composition: "", care: "" },
+      en: { name: "Courage Dog Sweatshirt 2", description: "", composition: "", care: "" },
+      pt: { name: "Sweat Courage Dog 2", description: "", composition: "", care: "" },
+      es: { name: "Sudadera Courage Dog 2", description: "", composition: "", care: "" },
     },
     price: 45,
     categories: ["man"],
@@ -357,6 +328,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "king-sweat",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9caCTQhRcTCnZBAcIq67E",
@@ -373,6 +346,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "queen-hood",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cbCTQhRcTCnZMibfPIke",
@@ -407,6 +382,8 @@ export const products: Product[] = [
     ],
     colors: ["White"],
     sizes: ["M"],
+    blank: "queen-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cdCTQhRcTCnZ28vj3v8U",
@@ -423,6 +400,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "king-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9ceCTQhRcTCnZ9T6KYVZx",
@@ -439,6 +418,8 @@ export const products: Product[] = [
     ],
     colors: ["White"],
     sizes: ["M"],
+    blank: "queen-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cfCTQhRcTCnZx8GPMNeV",
@@ -455,6 +436,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "kid-t-shirt",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cgCTQhRcTCnZLmmTunvo",
@@ -473,6 +456,8 @@ export const products: Product[] = [
     ],
     colors: ["White"],
     sizes: ["M"],
+    blank: "king-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9chCTQhRcTCnZx5boo6ol",
@@ -489,6 +474,8 @@ export const products: Product[] = [
     ],
     colors: ["White"],
     sizes: ["M"],
+    blank: "queen-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9chCTQhRcTCnZy8A3QWyX",
@@ -505,6 +492,8 @@ export const products: Product[] = [
     ],
     colors: ["White"],
     sizes: ["M"],
+    blank: "king-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9ciCTQhRcTCnZ4MyQ9c92",
@@ -521,6 +510,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "king-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UA9cjCTQhRcTCnZXAlqZZLt",
@@ -537,6 +528,8 @@ export const products: Product[] = [
     ],
     colors: ["Black"],
     sizes: ["M"],
+    blank: "queen-t-shirt-150",
+    threadColors: "all",
   },
   {
     _id: "price_1UEpN8CTQhRcTCnZRFdNcLLf",
@@ -561,6 +554,7 @@ export const products: Product[] = [
       pt: { name: "Brinco Pena", description: "", composition: "", care: "" },
       es: { name: "Pendiente Pluma", description: "", composition: "", care: "" },
     },
+    edition: "unique",
     price: 5,
     categories: ["artesanato"],
     images: [
@@ -577,6 +571,7 @@ export const products: Product[] = [
       pt: { name: "Espanta-Espíritos Médio", description: "", composition: "", care: "" },
       es: { name: "Atrapasueños Mediano", description: "", composition: "", care: "" },
     },
+    edition: "unique",
     price: 10,
     categories: ["artesanato"],
     images: [
@@ -593,6 +588,7 @@ export const products: Product[] = [
       pt: { name: "Pulseira de Contas", description: "", composition: "", care: "" },
       es: { name: "Pulsera de Cuentas", description: "", composition: "", care: "" },
     },
+    edition: "unique",
     price: 2.5,
     categories: ["artesanato"],
     images: [
@@ -603,28 +599,13 @@ export const products: Product[] = [
     sizes: ["Tamanho Único"],
   },
   {
-    _id: "price_1UEpNCCTQhRcTCnZ18VuBgyN",
-    translations: {
-      en: { name: "Painting “04.44”", description: "", composition: "", care: "" },
-      pt: { name: "Pintura «04.44»", description: "", composition: "", care: "" },
-      es: { name: "Pintura «04.44»", description: "", composition: "", care: "" },
-    },
-    price: 77,
-    categories: ["art"],
-    images: [
-      "/images/products/painting-0444/1.webp",
-      "/images/products/painting-0444/2.webp",
-    ],
-    colors: ["Teal"],
-    sizes: ["Tamanho Único"],
-  },
-  {
     _id: "price_1UEpNDCTQhRcTCnZVzw3sfYC",
     translations: {
       en: { name: "Painting “-”", description: "", composition: "", care: "" },
       pt: { name: "Pintura «-»", description: "", composition: "", care: "" },
       es: { name: "Pintura «-»", description: "", composition: "", care: "" },
     },
+    edition: "unique",
     price: 90,
     categories: ["art"],
     images: [

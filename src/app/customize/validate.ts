@@ -1,7 +1,8 @@
 import type { CustomArea, CustomSpec } from "@/types/types";
 import { THREAD_COLORS } from "@/data/options";
 import { DESIGN_PATH_RE } from "@/lib/designUploads";
-import { CATEGORIES, densityOptions, printProfileFor, sizesFor } from "./data";
+import { CATEGORIES, densityOptions, printProfileFor } from "./data";
+import { sellableColors, sizesForModel } from "./pricing";
 
 // Checks a CustomSpec from the browser (cart storage or the checkout request)
 // against the catalogue of models, sizes and embroidery positions. Returns a
@@ -41,12 +42,14 @@ export function validateCustomSpec(raw: unknown, { requireDesigns }: { requireDe
   if (!dirs) return null;
   const profile = printProfileFor(dirs.cat, dirs.model);
 
-  if (typeof r.size !== "string" || !sizesFor(profile).includes(r.size)) return null;
   const densities = densityOptions(dirs.cat, dirs.model).map((d) => d.value);
   const density = typeof r.density === "string" ? r.density : undefined;
   if (densities.length ? !density || !densities.includes(density) : density !== undefined) return null;
+  if (typeof r.size !== "string" || !sizesForModel(r.category, r.model, density, profile).includes(r.size)) return null;
   const color = cleanText(r.color, MAX_COLOR);
-  if (!color) return null;
+  // Only colours the shop sells for this blank (its photo names), when the blank is known.
+  const allowed = sellableColors(r.category, r.model, density);
+  if (!color || (allowed && !allowed.has(color))) return null;
 
   if (!Array.isArray(r.areas) || r.areas.length === 0 || r.areas.length > 2) return null;
   const areas: CustomArea[] = [];

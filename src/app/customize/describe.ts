@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { CustomSpec } from "@/types/types";
-import { THREAD_COLORS } from "@/data/options";
+import { THREAD_COLORS, garmentColorName } from "@/data/options";
 import { printProfileFor } from "./data";
 import { modelDirs } from "./validate";
 
@@ -53,5 +53,5 @@ export function customDescriptionFor(spec: CustomSpec, t: T, lang: "pt" | "en" |
       return `${label} (${thread})`;
     })
     .join(" + ");
-  return [spec.color, t(`customize.sizes.${spec.size}`, { defaultValue: spec.size }), areas].join(" · ");
+  return [garmentColorName(spec.color, lang), t(`sizes.${spec.size}`, { defaultValue: spec.size }), areas].join(" · ");
 }

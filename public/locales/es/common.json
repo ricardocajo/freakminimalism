@@ -229,13 +229,6 @@
       "Frente": "Delante",
       "Trás": "Espalda"
     },
-    "sizes": {
-      "Pequeno (S)": "Pequeña (S)",
-      "Médio (M)": "Mediana (M)",
-      "Grande (L)": "Grande (L)",
-      "Extra Grande (XL)": "Extra grande (XL)",
-      "Tamanho Único": "Talla única"
-    },
     "areas": {
       "peito": "Pecho",
       "frente-media": "Delante, mediano",
@@ -318,7 +311,9 @@
       "too_big": "El archivo supera los 15 MB.",
       "bad_type": "Usa un archivo PNG, JPG, WEBP, SVG o PDF.",
       "failed": "No se ha podido subir el archivo. Inténtalo de nuevo."
-    }
+    },
+    "leadTime": "Hecho para ti: envío en unos {{days}} días laborables (incluye preparar el bordado).",
+    "complexNote": "Precios base. Si tu diseño es muy complejo de bordar, hablamos contigo antes de seguir."
   },
   "colors": {
     "Black": "Negro",
@@ -330,10 +325,18 @@
     "Pink": "Rosa",
     "Purple": "Morado",
     "Teal": "Verde azulado",
-    "White": "Blanco"
+    "White": "Blanco",
+    "Black/White": "Negro con rejilla blanca"
   },
   "sizes": {
-    "Tamanho Único": "Talla única"
+    "Tamanho Único": "Talla única",
+    "2 anos": "2 años",
+    "4 anos": "4 años",
+    "6 anos": "6 años",
+    "8 anos": "8 años",
+    "10 anos": "10 años",
+    "12 anos": "12 años",
+    "14 anos": "14 años"
   },
   "customizeBanner": {
     "eyebrow": "Personalizar",
