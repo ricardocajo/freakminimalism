@@ -1,5 +1,16 @@
 # To do
 
+## Waiting on you
+
+- **`docs/catalogue-data.xlsx`**: fill in the yellow cells and give it back to
+  Claude. It's the only thing blocking online prices for Personalizar, full
+  sizes/colours/thread colours on products, and tagging one-off pieces. Until
+  then Personalizar orders end on WhatsApp and products sell as before.
+- **FREAK CARD points**: no shop purchase reaches the card yet (no Stripe
+  webhook points at its `stripe-webhook` function). Plan and decisions:
+  `../FREAK-CLIENTE/docs/FREAK-CARD-PLAN.md`. The "FREAK CARD email" test
+  below can only pass after its Phase 1.
+
 ## Tests to run after deploying the review fixes
 
 These need the real Stripe key, so they couldn't be run locally. Do them on
@@ -53,18 +64,16 @@ Need the live Stripe key, so check them on the live site:
 The new Personalizar page is live. Every order still ends on WhatsApp,
 because nothing has a price yet. To switch on Stripe checkout:
 
-1. Fill in `docs/catalogue-data.xlsx` (yellow cells) and give it back to
-   Claude. It fills `src/app/customize/pricing.ts` (base price per blank,
-   price per embroidery size, patch prices) and `src/data/options.ts`
+1. Fill in `docs/catalogue-data.xlsx` (see "Waiting on you"). It fills
+   `src/app/customize/pricing.ts` (base price per blank, price per
+   embroidery size, patch prices) and `src/data/options.ts`
    (sizes, colours, thread colours). Each model goes on sale online as soon
    as it has a price; the rest stay on WhatsApp.
-2. Stripe dashboard → Settings → Notifications → turn on **Successful
-   payments**, so you get an email for every order.
-3. Where to find a customer's design: open the payment in Stripe → metadata
+2. Where to find a customer's design: open the payment in Stripe → metadata
    `custom_1`, `custom_2`… Each one lists what to make and the design file
    path (`pending/<id>/<file>`). Open it in Supabase → FREAK CARD project →
    Storage → `customize-designs` → `pending` → that folder.
-4. Once a month, after the orders are made, clear old files:
+3. Once a month, after the orders are made, clear old files:
    `node --env-file-if-exists=.env.local scripts/cleanup-designs.mjs`
    (dry run; add `--execute` to delete; `--days 30` to change the age).
 

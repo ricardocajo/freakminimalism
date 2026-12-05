@@ -211,7 +211,7 @@ The storefront connects to the **FREAK CARD** loyalty app (repo: `~/Documents/FR
 2. On checkout, `freakCardEmail` is sent to `/api/stripe/checkout_sessions` as part of the request body.
 3. The checkout route sets `customer_email: freakCardEmail` and `metadata.source: 'freakminimalism'` on the Stripe Session.
 4. Stripe fires `checkout.session.completed` to the FREAK CARD Supabase Edge Function (`stripe-webhook` v2).
-5. The webhook inserts a `purchases` row, then calls `attribute_purchase(p_purchase_id)`. That RPC resolves the member from `metadata.freak_user_id` when the cart forwarded a signed-in member's uuid, and falls back to matching `customer_email` for guests. It awards **5 points per €**.
+5. The webhook inserts a `purchases` row, then calls `attribute_purchase(p_purchase_id)`. That RPC resolves the member from `metadata.freak_user_id` when the cart forwarded a signed-in member's uuid, and falls back to matching `customer_email` for guests. It awards **3 points per € times the plan multiplier** (×1 / ×1.5 Mega / ×2 Ultimate, `fm_mult_plano`). **As of 5 Dec 2026 no Stripe webhook points at this function yet**, so no purchase reaches the card: see `FREAK-CLIENTE/docs/FREAK-CARD-PLAN.md`, Phase 1.
 
 ### Key files in this repo
 
@@ -230,6 +230,13 @@ The storefront connects to the **FREAK CARD** loyalty app (repo: `~/Documents/FR
 `SUPABASE_SECRET_KEY` (data API, bypasses RLS) go in `.env.local` — local/admin
 use only, never on Vercel. `npm run supabase:whoami` checks them. SQL runs via
 `POST https://api.supabase.com/v1/projects/<ref>/database/query` with `{ "query": "…" }`.
+
+### Local Vercel access
+
+`VERCEL_TOKEN` (plus `VERCEL_TEAM_ID` if the project is under a team) in
+`.env.local` gives the REST API at `https://api.vercel.com` (Bearer token):
+deployments, build logs, env vars. Local/admin only. `npm run vercel:whoami`
+lists the projects it can see and their last production deploy.
 
 ### Design uploads (Storage)
 
