@@ -1,7 +1,7 @@
 "use client";
 import { useTranslation } from "react-i18next";
 import { Truck, Clock, Palette, MapPin, Info } from "lucide-react";
-import { SHIPPING_EUR, formatPrice } from "@/lib/shop";
+import { FREE_SHIPPING_THRESHOLD_EUR, SHIPPING_EUR, formatPrice } from "@/lib/shop";
 
 type Option = { title: string; duration: string; price?: string; free?: string };
 
@@ -22,7 +22,9 @@ interface DeliveryTranslations {
 export default function DeliveryPage() {
   const { t, i18n } = useTranslation();
   const price = formatPrice(SHIPPING_EUR, i18n.language);
-  const translations = t("deliveryPage", { returnObjects: true, price }) as DeliveryTranslations;
+  // Whole euros read better here: "100 €", not "100,00 €".
+  const threshold = formatPrice(FREE_SHIPPING_THRESHOLD_EUR, i18n.language).replace(/[.,]00/, "");
+  const translations = t("deliveryPage", { returnObjects: true, price, threshold }) as DeliveryTranslations;
   const o = translations.shippingOptions;
 
   const options = [

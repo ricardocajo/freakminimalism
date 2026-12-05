@@ -61,7 +61,9 @@
   "products": {
     "customizeButton": "Envia-nos a tua ideia",
     "customizeMessage": "◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑",
-    "no_size_message": "Tens de selecionar um tamanho para guardar o produto"
+    "no_size_message": "Tens de selecionar um tamanho para guardar o produto",
+    "no_color_message": "Escolhe uma cor",
+    "no_thread_message": "Escolhe a cor da linha"
   },
   "cartPage": {
     "emailInvalid": "Este email não parece correto. Verifica-o ou deixa o campo vazio.",
@@ -75,7 +77,9 @@
     "total": {
       "label": "Total:",
       "includes": "Inclui {{shipping}} de portes e IVA",
-      "vatOnly": "IVA incluído"
+      "vatOnly": "IVA incluído",
+      "freeShipping": "Portes grátis · IVA incluído",
+      "missingForFree": "Faltam {{amount}} para portes grátis"
     },
     "promo": {
       "label": "Tens um código promocional?",
@@ -101,7 +105,13 @@
     "care": "CUIDADOS",
     "youMightAlsoLike": "TAMBÉM PODERÁS GOSTAR DE...",
     "color": "Cor",
-    "shippingNote": "Envio para Portugal: {{price}} · 3-7 dias úteis"
+    "shippingNote": "Envio para Portugal: {{price}}, grátis a partir de {{threshold}} · 3-7 dias úteis",
+    "size": "Tamanho",
+    "chooseColor": "escolhe uma cor",
+    "thread": "linha",
+    "threadColor": "Cor da linha do bordado",
+    "uniquePiece": "Peça única",
+    "madeToOrder": "Feito por encomenda · envio em {{days}} dias úteis"
   },
   "sizeGuidePage": {
     "title": "Guia de tamanhos",
@@ -148,13 +158,13 @@
         "title": "Portugal continental",
         "duration": "3-7 dias úteis",
         "price": "Portes: {{price}}",
-        "free": "Grátis para encomendas acima de 100 €"
+        "free": "Grátis a partir de {{threshold}}"
       },
       "islands": {
         "title": "Madeira e Açores",
         "duration": "Pode demorar mais alguns dias do que no continente",
         "price": "Portes: {{price}}",
-        "free": "Grátis para encomendas acima de 100 €"
+        "free": "Grátis a partir de {{threshold}}"
       }
     },
     "onlyPortugal": "De momento só enviamos para moradas em Portugal.",

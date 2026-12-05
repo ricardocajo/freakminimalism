@@ -61,7 +61,9 @@
   "products": {
     "customizeButton": "Send us your idea",
     "customizeMessage": "◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑",
-    "no_size_message": "You have to select a size to save the product"
+    "no_size_message": "You have to select a size to save the product",
+    "no_color_message": "Choose a colour",
+    "no_thread_message": "Choose the thread colour"
   },
   "cartPage": {
     "emailInvalid": "This email doesn't look right. Check it, or leave it empty.",
@@ -75,7 +77,9 @@
     "total": {
       "label": "Total:",
       "includes": "Incl. {{shipping}} shipping and VAT",
-      "vatOnly": "VAT included"
+      "vatOnly": "VAT included",
+      "freeShipping": "Free shipping · VAT included",
+      "missingForFree": "{{amount}} away from free shipping"
     },
     "promo": {
       "label": "Have a promo code?",
@@ -101,7 +105,13 @@
     "care": "CARE",
     "youMightAlsoLike": "YOU MIGHT ALSO LIKE...",
     "color": "Colour",
-    "shippingNote": "Shipping in Portugal: {{price}} · 3-7 working days"
+    "shippingNote": "Shipping in Portugal: {{price}}, free from {{threshold}} · 3-7 working days",
+    "size": "Size",
+    "chooseColor": "choose a colour",
+    "thread": "thread",
+    "threadColor": "Embroidery thread colour",
+    "uniquePiece": "One of a kind",
+    "madeToOrder": "Made to order · ships in {{days}} working days"
   },
   "sizeGuidePage": {
     "title": "Size guide",
@@ -148,13 +158,13 @@
         "title": "Mainland Portugal",
         "duration": "3-7 working days",
         "price": "Shipping: {{price}}",
-        "free": "Free for orders over €100"
+        "free": "Free on orders from {{threshold}}"
       },
       "islands": {
         "title": "Madeira and the Azores",
         "duration": "May take a few days longer than the mainland",
         "price": "Shipping: {{price}}",
-        "free": "Free for orders over €100"
+        "free": "Free on orders from {{threshold}}"
       }
     },
     "onlyPortugal": "For now we only ship to addresses in Portugal.",

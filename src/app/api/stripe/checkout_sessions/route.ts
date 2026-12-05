@@ -2,7 +2,9 @@ import Stripe from 'stripe';
 import { NextResponse } from 'next/server';
 import { products } from '@/data/products';
 import { isValidEmail } from '@/lib/email';
-import { SHIPPING_CENTS, isTestOnlyCart } from '@/lib/shop';
+import { isTestOnlyCart, shippingCentsFor, toCents } from '@/lib/shop';
+import { isUnique, isValidChoice } from '@/data/options';
+import type { Product } from '@/types/types';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-08-27.basil',
@@ -15,7 +17,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
 
 // Server-side whitelist of valid Stripe price IDs sourced from the static catalog.
 // Prevents a manipulated client from swapping in arbitrary prices on this account.
-const VALID_PRICE_IDS = new Set(products.map(p => p._id));
+const PRODUCTS_BY_ID = new Map(products.map((p) => [p._id, p]));
 
 // FREAK CARD user ids are Postgres uuids — anything else is discarded rather than
 // forwarded to Stripe, so a tampered cookie can't inject arbitrary metadata.
@@ -28,7 +30,51 @@ const MAX_QUANTITY_PER_ITEM = 20;
 interface IncomingCartItem {
   _id: unknown;
   quantity: unknown;
+  color?: unknown;
+  size?: unknown;
+  threadColor?: unknown;
 }
+
+interface Variant {
+  product: Product;
+  color: string;
+  size: string;
+  threadColor?: string;
+  quantity: number;
+}
+
+// Stripe metadata values hold at most 500 characters, so the variant list is
+// split over items, items_2, items_3… Each entry: priceId:size:color:thread:qty.
+const METADATA_VALUE_MAX = 500;
+const clean = (v: string) => v.replace(/[:;]/g, ' ');
+
+function variantMetadata(variants: Variant[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  let key = 1;
+  let current = '';
+  for (const v of variants) {
+    const entry = [v.product._id, clean(v.size), clean(v.color), clean(v.threadColor ?? ''), v.quantity].join(':');
+    if (current && current.length + 1 + entry.length > METADATA_VALUE_MAX) {
+      out[key === 1 ? 'items' : `items_${key}`] = current;
+      key += 1;
+      current = '';
+    }
+    current = current ? `${current};${entry}` : entry;
+  }
+  if (current) out[key === 1 ? 'items' : `items_${key}`] = current;
+  return out;
+}
+
+// Readable order summary on the payment in the Stripe dashboard:
+// "2× Boné Preto (Tamanho Único, Black); 1× T-shirt X (M, White, linha Dourado)".
+const variantSummary = (variants: Variant[]) =>
+  variants
+    .map((v) => {
+      const parts = [v.size, v.color, ...(v.threadColor ? [`linha ${v.threadColor}`] : [])];
+      return `${v.quantity}× ${v.product.translations.pt.name} (${parts.join(', ')})`;
+    })
+    .join('; ')
+    .slice(0, 1000);
 
 export async function POST(request: Request) {
   try {
@@ -38,6 +84,7 @@ export async function POST(request: Request) {
     const lang = typeof locale === 'string' ? locale.toLowerCase().slice(0, 2) : 'pt';
     const stripeLocale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es' : 'pt';
     const shippingLabel = lang === 'en' ? 'Shipping (Portugal)' : lang === 'es' ? 'Envío a Portugal' : 'Envio para Portugal';
+    const freeShippingLabel = lang === 'en' ? 'Free shipping (Portugal)' : lang === 'es' ? 'Envío gratuito a Portugal' : 'Portes grátis para Portugal';
 
     if (!Array.isArray(cartItems) || cartItems.length === 0) {
       return NextResponse.json({ error: 'empty_cart' }, { status: 400 });
@@ -46,29 +93,48 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'too_many_items' }, { status: 400 });
     }
 
-    // Aggregate quantities for any duplicate price IDs the client sent
-    const aggregated = new Map<string, number>();
+    // One entry per variant (product + colour + size + thread), each checked
+    // against what the product can actually be bought in.
+    const variants = new Map<string, Variant>();
+    const unitsPerProduct = new Map<string, number>();
     for (const raw of cartItems as IncomingCartItem[]) {
-      if (typeof raw._id !== 'string' || !VALID_PRICE_IDS.has(raw._id)) {
+      const product = typeof raw._id === 'string' ? PRODUCTS_BY_ID.get(raw._id) : undefined;
+      if (!product || !isValidChoice(product, raw)) {
         return NextResponse.json({ error: 'invalid_item' }, { status: 400 });
       }
       const qty = Number(raw.quantity);
       if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QUANTITY_PER_ITEM) {
         return NextResponse.json({ error: 'invalid_quantity' }, { status: 400 });
       }
-      aggregated.set(raw._id, (aggregated.get(raw._id) || 0) + qty);
+      const color = raw.color as string;
+      const size = raw.size as string;
+      const threadColor = typeof raw.threadColor === 'string' ? raw.threadColor : undefined;
+      const key = [product._id, color, size, threadColor ?? ''].join('|');
+      const existing = variants.get(key);
+      if (existing) existing.quantity += qty;
+      else variants.set(key, { product, color, size, threadColor, quantity: qty });
+      unitsPerProduct.set(product._id, (unitsPerProduct.get(product._id) || 0) + qty);
     }
     // The cap counts every variant of a product together (the cart does the same).
-    for (const qty of aggregated.values()) {
-      if (qty > MAX_QUANTITY_PER_ITEM) {
+    // A one-off piece can only be bought once.
+    for (const [id, qty] of unitsPerProduct) {
+      const max = isUnique(PRODUCTS_BY_ID.get(id)!) ? 1 : MAX_QUANTITY_PER_ITEM;
+      if (qty > max) {
         return NextResponse.json({ error: 'too_many_units' }, { status: 400 });
       }
     }
 
-    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = Array.from(aggregated, ([priceId, quantity]) => ({
+    // Stripe gets one line per price; the colour/size/thread of each unit goes
+    // in the session metadata and the payment description, where the shop sees it.
+    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = Array.from(unitsPerProduct, ([priceId, quantity]) => ({
       price: priceId,
       quantity,
     }));
+    const variantList = Array.from(variants.values());
+    const subtotalCents = variantList.reduce(
+      (sum, v) => sum + toCents(v.product.discountPrice ?? v.product.price) * v.quantity,
+      0,
+    );
 
     // A code typed in the cart is resolved here. If it doesn't exist or has
     // expired, stop and say so: carrying on would charge full price without
@@ -101,6 +167,10 @@ export async function POST(request: Request) {
         ? freakCardUserId.toLowerCase()
         : undefined;
 
+    // Free from FREE_SHIPPING_THRESHOLD_CENTS, counted before any promo code
+    // (Stripe applies the code after the session is built).
+    const shippingCents = shippingCentsFor(subtotalCents);
+
     // Internal end-to-end test products ship nothing, so charging the €5.50 PT
     // shipping rate on them would make a €0.50 test cost €6.00. Only skip it
     // when the cart is *exclusively* test items — a mixed cart still ships.
@@ -108,7 +178,7 @@ export async function POST(request: Request) {
     const shipping: Pick<
       Stripe.Checkout.SessionCreateParams,
       'shipping_address_collection' | 'shipping_options'
-    > = isTestOnlyCart(aggregated.keys())
+    > = isTestOnlyCart(unitsPerProduct.keys())
       ? {}
       : {
           shipping_address_collection: {
@@ -119,10 +189,10 @@ export async function POST(request: Request) {
               shipping_rate_data: {
                 type: 'fixed_amount',
                 fixed_amount: {
-                  amount: SHIPPING_CENTS,
+                  amount: shippingCents,
                   currency: 'eur',
                 },
-                display_name: shippingLabel,
+                display_name: shippingCents === 0 ? freeShippingLabel : shippingLabel,
               },
             },
           ],
@@ -138,12 +208,14 @@ export async function POST(request: Request) {
         ...(email ? { customer_email: email } : {}),
         billing_address_collection: 'required',
         ...shipping,
+        payment_intent_data: { description: variantSummary(variantList) },
         // Metadata flows through to the webhook so the loyalty side knows this came
         // from the storefront (vs. a subscription invoice on the FREAK CARD site).
         metadata: {
           source: 'freakminimalism',
           ...(email ? { freak_card_email: email } : {}),
           ...(memberId ? { freak_user_id: memberId } : {}),
+          ...variantMetadata(variantList),
         },
         success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${siteUrl}/cart`,

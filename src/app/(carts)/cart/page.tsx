@@ -1,6 +1,7 @@
 "use client";
 
-import { useCart, MAX_PER_PRODUCT, unitsOfProduct } from "@/contexts/CartContext";
+import { useCart, maxUnitsOf, unitsOfProduct } from "@/contexts/CartContext";
+import { colorName, productOptions } from "@/data/options";
 import { isValidEmail } from "@/lib/email";
 import { CartItem } from "@/contexts/CartContext";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { getProduct, productHref } from "@/app/actions";
 import { resolveLang } from "@/libs/utils";
-import { SHIPPING_EUR, formatPrice, isTestOnlyCart } from "@/lib/shop";
+import { FREE_SHIPPING_THRESHOLD_CENTS, formatPrice, isTestOnlyCart, shippingCentsFor, toCents } from "@/lib/shop";
 import { readMemberCookie, clearMemberCookie, type FreakCardMember } from "@/lib/freakCard";
 
 const ButtonCheckout = dynamic(
@@ -58,8 +59,20 @@ export default function CartPage() {
   const member = forgotMember ? null : cookieMember;
 
   const price = (eur: number) => formatPrice(eur, i18n.language);
+  // "Preto" or "Preto · linha Dourado" when the thread colour was chosen.
+  const variantLabel = (item: CartItem) => {
+    const lang = resolveLang(i18n.language);
+    const product = getProduct(item._id);
+    const opts = product ? productOptions(product) : undefined;
+    const color = colorName(opts?.colors.find((c) => c.id === item.color), item.color, lang, t);
+    if (!item.threadColor) return color;
+    const thread = colorName(opts?.threadColors.find((c) => c.id === item.threadColor), item.threadColor, lang, t);
+    return `${color} · ${t("productDetails.thread")} ${thread}`;
+  };
   // Same rule as the checkout route, so this total is what Stripe charges.
-  const shipping = cart.length && !isTestOnlyCart(cart.map((i) => i._id)) ? SHIPPING_EUR : 0;
+  const ships = cart.length > 0 && !isTestOnlyCart(cart.map((i) => i._id));
+  const shipping = ships ? shippingCentsFor(toCents(total)) / 100 : 0;
+  const missingForFree = ships && shipping > 0 ? (FREE_SHIPPING_THRESHOLD_CENTS - toCents(total)) / 100 : 0;
 
   const forgetMember = () => {
     clearMemberCookie();
@@ -97,7 +110,7 @@ export default function CartPage() {
             const name = getProduct(item._id)?.translations[resolveLang(i18n.language)].name ?? item.name;
             return (
             <div
-              key={`${item._id}|${item.color}|${item.size}`}
+              key={`${item._id}|${item.color}|${item.size}|${item.threadColor ?? ""}`}
               className="flex justify-between border border-solid border-border-primary rounded-md overflow-hidden flex-row sm:flex-col"
             >
               <Link
@@ -156,7 +169,7 @@ export default function CartPage() {
                 )}
                 <div className="flex sm:hidden">
                   <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
-                  <div className="text-sm pl-2.5">{t(`colors.${item.color}`, { defaultValue: item.color })}</div>
+                  <div className="text-sm pl-2.5">{variantLabel(item)}</div>
                 </div>
                 <div className="flex items-center justify-between sm:hidden">
                   <div className="flex bg-black w-min">
@@ -173,8 +186,8 @@ export default function CartPage() {
                     <button
                       aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
-                      disabled={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT}
-                      title={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT ? t("cart.limit_reached") : undefined}
+                      disabled={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id)}
+                      title={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id) ? t("cart.limit_reached") : undefined}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary disabled:opacity-40 disabled:hover:text-[#A1A1A1]"
                     >
                       +
@@ -197,8 +210,8 @@ export default function CartPage() {
                     <button
                       aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
-                      disabled={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT}
-                      title={unitsOfProduct(cart, item._id) >= MAX_PER_PRODUCT ? t("cart.limit_reached") : undefined}
+                      disabled={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id)}
+                      title={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id) ? t("cart.limit_reached") : undefined}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary disabled:opacity-40 disabled:hover:text-[#A1A1A1]"
                     >
                       +
@@ -206,7 +219,7 @@ export default function CartPage() {
                   </div>
                   <div className="flex">
                     <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
-                    <div className="text-sm pl-2.5">{t(`colors.${item.color}`, { defaultValue: item.color })}</div>
+                    <div className="text-sm pl-2.5">{variantLabel(item)}</div>
                   </div>
                 </div>
               </div>
@@ -316,10 +329,17 @@ export default function CartPage() {
                 <span className="font-semibold">{price(total + shipping)}</span>
               </div>
               <span className="text-xs text-[#A1A1A1]">
-                {shipping
-                  ? t('cartPage.total.includes', { shipping: price(shipping) })
-                  : t('cartPage.total.vatOnly')}
+                {!ships
+                  ? t('cartPage.total.vatOnly')
+                  : shipping
+                    ? t('cartPage.total.includes', { shipping: price(shipping) })
+                    : t('cartPage.total.freeShipping')}
               </span>
+              {missingForFree > 0 ? (
+                <span className="text-xs text-emerald-400">
+                  {t('cartPage.total.missingForFree', { amount: price(missingForFree) })}
+                </span>
+              ) : null}
             </div>
             <div className="w-1/2 border-l border-solid bg-background-secondary border-border-primary">
               <ButtonCheckout

@@ -3,6 +3,7 @@
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import { type CartItem } from "@/types/types";
 import { products } from "@/data/products";
+import { isUnique, isValidChoice } from "@/data/options";
 import { toast } from "sonner";
 
 export type { CartItem };
@@ -30,10 +31,16 @@ export const MAX_PER_PRODUCT = 20;
 
 export const unitsOfProduct = (cart: CartItem[], productId: string) =>
   cart.reduce((n, item) => (item._id === productId ? n + item.quantity : n), 0);
+
+/** A one-off piece can be bought once; anything else up to MAX_PER_PRODUCT. */
+export const maxUnitsOf = (productId: string) => {
+  const product = productById.get(productId);
+  return product && isUnique(product) ? 1 : MAX_PER_PRODUCT;
+};
 const CART_SCHEMA_VERSION = 2;
 
 const sameVariant = (a: CartItem, b: CartItem) =>
-  a._id === b._id && a.color === b.color && a.size === b.size;
+  a._id === b._id && a.color === b.color && a.size === b.size && a.threadColor === b.threadColor;
 
 // Catalog lookup — re-derives display fields from the current products.ts so a
 // user who edited their localStorage to set price=0 sees the canonical price.
@@ -42,7 +49,10 @@ const productById = new Map(products.map((p) => [p._id, p]));
 function reconcile(item: CartItem): CartItem | null {
   const product = productById.get(item._id);
   if (!product) return null; // discarded: product no longer exists in catalog
-  const qty = Math.max(1, Math.min(MAX_PER_PRODUCT, Number.isInteger(item.quantity) ? item.quantity : 1));
+  // Discarded too when the colour/size/thread is no longer offered (the
+  // checkout route would refuse it).
+  if (!isValidChoice(product, item)) return null;
+  const qty = Math.max(1, Math.min(maxUnitsOf(product._id), Number.isInteger(item.quantity) ? item.quantity : 1));
   // Prices come from the catalog, but sanity-check them anyway (negative or astronomically
   // large values would indicate a corrupted catalog entry rather than tampered storage).
   if (product.price < 0 || product.price > 10_000) return null;
@@ -149,15 +159,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     // addToCart can't slip a fake price/name into the rendered cart.
     const reconciled = reconcile(item);
     if (!reconciled) return false;
-    if (unitsOfProduct(cart, reconciled._id) >= MAX_PER_PRODUCT) return false;
+    const max = maxUnitsOf(reconciled._id);
+    if (unitsOfProduct(cart, reconciled._id) >= max) return false;
     setCart((prev) => {
       // Re-checked against the latest state in case of rapid repeated clicks.
-      if (unitsOfProduct(prev, reconciled._id) >= MAX_PER_PRODUCT) return prev;
+      if (unitsOfProduct(prev, reconciled._id) >= max) return prev;
       const existing = prev.find((cartItem) => sameVariant(cartItem, reconciled));
       if (existing) {
         return prev.map((cartItem) =>
           sameVariant(cartItem, reconciled)
-            ? { ...cartItem, quantity: Math.min(MAX_PER_PRODUCT, cartItem.quantity + 1) }
+            ? { ...cartItem, quantity: Math.min(max, cartItem.quantity + 1) }
             : cartItem,
         );
       }

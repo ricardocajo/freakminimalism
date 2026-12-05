@@ -10,6 +10,17 @@ import { products } from "@/data/products";
 export const SHIPPING_CENTS = 550;
 export const SHIPPING_EUR = SHIPPING_CENTS / 100;
 
+/** Orders at or above this subtotal (before any promo code) ship free. */
+export const FREE_SHIPPING_THRESHOLD_CENTS = 10_000;
+export const FREE_SHIPPING_THRESHOLD_EUR = FREE_SHIPPING_THRESHOLD_CENTS / 100;
+
+/** What shipping costs for a cart subtotal, in cents. */
+export const shippingCentsFor = (subtotalCents: number) =>
+  subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_CENTS;
+
+/** Euros to cents without float drift (16.9 → 1690). */
+export const toCents = (eur: number) => Math.round(eur * 100);
+
 /** Internal end-to-end test products ship nothing. */
 export const isTestOnlyCart = (priceIds: Iterable<string>) => {
   const ids = Array.from(priceIds);

@@ -36,6 +36,18 @@ the Vercel preview of the `review-fixes` branch (or right after it goes live).
   browser console open: no "Content Security Policy" errors.
 
 
+## Tests after deploying "size and colour to Stripe" + free shipping
+
+Need the live Stripe key, so check them on the live site:
+
+- [ ] Buy any product: in the Stripe dashboard the payment's description reads
+  like "1× Hoodie Fading Smile (M, Grey)" and the session metadata has
+  `items` = `priceId:M:Grey::1`.
+- [ ] A cart under 100 € shows "Faltam X € para portes grátis" and Stripe
+  charges 5,50 € shipping.
+- [ ] A cart of 100 € or more shows "Portes grátis" and Stripe's shipping
+  line is 0 €.
+
 ## Write product descriptions
 
 Every product's `description`, `composition` and `care` is empty in
@@ -53,35 +65,9 @@ it.
 - The product page already shows each one as soon as it's filled in, and
   hides it while empty.
 
-## Free shipping over €100 (you said you'd handle this)
-
-The Delivery page promises free shipping for orders over €100 (mainland and
-islands), but checkout always charges €5.50. To make it real, change the rule
-in one place, `src/lib/shop.ts`: the checkout route, the cart total, the
-product-page note and the product data for Google all read the shipping cost
-from there. Or remove the "Grátis para encomendas acima de 100 €" lines from
-the Delivery page (`deliveryPage.shippingOptions.*.free` in the three locale
-files).
-
 ## Islands delivery time
 
 The Delivery page says Madeira and the Azores "may take a few days longer
 than the mainland" because there was no real figure. Once you know the
 carrier's time, put it in `deliveryPage.shippingOptions.islands.duration` in
 the three locale files.
-
-## Send size and colour to Stripe
-
-The checkout route groups cart lines by price ID only
-(`src/app/api/stripe/checkout_sessions/route.ts`), so the chosen size and
-colour never reach Stripe: not on the order, the receipt, or the FREAK CARD
-webhook. Every product has a single size/colour today, so nothing is lost yet,
-but the first product sold in S/M/L will arrive without the size.
-
-- Send `color` and `size` with each cart item; check them against the
-  product's `sizes`/`colors` on the server.
-- Keep one Stripe line per variant (don't merge by price ID).
-- Put the variant where the shop will see it: line-item `metadata` or a
-  compact `metadata.items` on the session (`priceId:size:color:qty`, under
-  500 characters).
-- Do this before adding any product with more than one size or colour.

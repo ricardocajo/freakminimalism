@@ -12,23 +12,45 @@ import {
 } from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { colorMapping } from "@/helpers/colorMapping";
 import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
+import { colorName, isUnique, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
 
 interface SingleProductProps {
   product: Product;
 }
 
-const toCssColor = (color: string) => colorMapping[color] ?? color;
+// With a single option there is nothing to choose, so it starts selected;
+// with several the customer has to pick (no silent default).
+const only = <T,>(list: T[]) => (list.length === 1 ? list[0] : null);
 
 export const SingleProduct = ({ product }: SingleProductProps) => {
   const { t, i18n } = useTranslation();
   const language = resolveLang(i18n.language);
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
-  const [selectedSize, setSelectedSize] = useState<string | null>(
-    product.sizes.length ? product.sizes[0] : null,
-  );
+  const options = productOptions(product);
+  const unique = isUnique(product);
+  const [selectedColor, setSelectedColor] = useState<string | null>(only(options.colors)?.id ?? null);
+  const [selectedSize, setSelectedSize] = useState<string | null>(only(options.sizes));
+  const [selectedThread, setSelectedThread] = useState<string | null>(only(options.threadColors)?.id ?? null);
+
+  const swatches = (list: ColorChoice[], selected: string | null, onSelect: (id: string) => void) =>
+    list.map((color) => {
+      const isSelected = selected === color.id;
+      const label = colorName(color, color.id, language, t);
+      return (
+        <button
+          key={color.id}
+          onClick={() => onSelect(color.id)}
+          aria-label={label}
+          aria-pressed={isSelected}
+          title={label}
+          className={`w-9 h-9 rounded-full transition-all duration-150 ease outline-none ring-offset-2 ring-offset-background-secondary ${
+            isSelected ? "ring-2 ring-white scale-105" : "ring-1 ring-border-primary hover:ring-border-secondary"
+          }`}
+          style={{ backgroundColor: color.css }}
+        />
+      );
+    });
 
   const { composition, care } = product.translations[language];
 
@@ -41,6 +63,11 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
         <div className="sticky flex flex-col items-center justify-center w-full h-full gap-5 grow basis-600 top-8">
           <div className="w-full border border-solid rounded border-border-primary bg-background-secondary">
             <div className="flex flex-col justify-between gap-3 p-5 border-b border-solid border-border-primary">
+              {unique ? (
+                <span className="self-start px-2 py-0.5 text-xs font-semibold tracking-wide uppercase border rounded-full border-white/40">
+                  {t("productDetails.uniquePiece")}
+                </span>
+              ) : null}
               <h1 className="text-3xl font-bold">
                 {product.translations[language].name}
               </h1>
@@ -66,10 +93,13 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                   <span className="text-lg font-semibold">{formatPrice(product.price, i18n.language)}</span>
                 )}
               </div>
+              {!unique && MADE_TO_ORDER_DAYS ? (
+                <p className="text-xs text-[#A1A1A1]">{t("productDetails.madeToOrder", { days: MADE_TO_ORDER_DAYS })}</p>
+              ) : null}
             </div>
-            <div className="p-5">
-              <div className="flex flex-wrap gap-2.5">
-                {product.sizes.map((size) => (
+            <div className="flex flex-col gap-5 p-5">
+              <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.size")}>
+                {options.sizes.map((size) => (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
@@ -84,32 +114,25 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-2.5 mt-5">
-                {product.colors.map((color) => {
-                  const isSelected = selectedColor === color;
-                  return (
-                    <button
-                      key={color}
-                      onClick={() => setSelectedColor(color)}
-                      aria-label={t(`colors.${color}`, { defaultValue: color })}
-                      aria-pressed={isSelected}
-                      title={t(`colors.${color}`, { defaultValue: color })}
-                      className={`w-9 h-9 rounded-full transition-all duration-150 ease outline-none ring-offset-2 ring-offset-background-secondary ${
-                        isSelected
-                          ? "ring-2 ring-white scale-105"
-                          : "ring-1 ring-border-primary hover:ring-border-secondary"
-                      }`}
-                      style={{ backgroundColor: toCssColor(color) }}
-                    />
-                  );
-                })}
+              <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.color")}>
+                {swatches(options.colors, selectedColor, setSelectedColor)}
               </div>
+              {options.threadColors.length > 0 ? (
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-sm text-[#A1A1A1]">{t("productDetails.threadColor")}</span>
+                  <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.threadColor")}>
+                    {swatches(options.threadColors, selectedThread, setSelectedThread)}
+                  </div>
+                </div>
+              ) : null}
             </div>
             <div className="border-t border-solid border-border-primary">
               <AddToCart
                 product={product}
+                options={options}
                 selectedColor={selectedColor}
                 selectedSize={selectedSize}
+                selectedThread={selectedThread}
               />
             </div>
           </div>
