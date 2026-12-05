@@ -102,26 +102,17 @@ Already set up (5 Dec 2026): Stripe webhook `we_1UjJ2rCTQhRcTCnZJxieAZUj`
    `oversold` in its metadata (and a log line in Vercel): refund it from the
    Stripe dashboard.
 
-## Write product descriptions
+## Product composition
 
-Every product's `description`, `composition` and `care` is empty in
-`src/data/products.ts` (`pt`, `en` and `es`). Filling them in would do more for
-Google and for shoppers than anything else on this list: product pages
-currently have no text besides the name and price, so search engines have
-nothing to index and shoppers can't see what a piece is made of or how to wash
-it.
-
-- `description`: a sentence or two on the piece (design, embroidery, fit).
-  It also becomes the page's Google description and its product data.
-- `composition`: e.g. "100% algodão orgânico" / "100% organic cotton" /
-  "100% algodón orgánico".
-- `care`: washing instructions.
-- The product page already shows each one as soon as it's filled in, and
-  hides it while empty.
+Descriptions and care instructions are written (5 Dec 2026, from the photos;
+correct anything that's off in `src/data/products.ts`). `composition` is
+still empty for every product, because the fabric can't be seen in a photo:
+fill it in (e.g. "100% algodão" / "100% cotton" / "100% algodón") from the
+supplier's labels. The product page shows it as soon as it's filled in.
 
 ## Islands delivery time
 
-The Delivery page says Madeira and the Azores "may take a few days longer
-than the mainland" because there was no real figure. Once you know the
-carrier's time, put it in `deliveryPage.shippingOptions.islands.duration` in
-the three locale files.
+The Delivery page says "Prazo em avaliação" (under assessment) for Madeira
+and the Azores. Once you know the carrier's time, put it in
+`deliveryPage.shippingOptions.islands.duration` in the three locale files.
+

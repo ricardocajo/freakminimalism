@@ -166,7 +166,7 @@
       },
       "islands": {
         "title": "Madeira y Azores",
-        "duration": "Puede tardar unos días más que en el continente",
+        "duration": "Plazo en evaluación",
         "price": "Envío: {{price}}",
         "free": "Gratis en pedidos desde {{threshold}}"
       }

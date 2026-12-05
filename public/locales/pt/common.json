@@ -166,7 +166,7 @@
       },
       "islands": {
         "title": "Madeira e Açores",
-        "duration": "Pode demorar mais alguns dias do que no continente",
+        "duration": "Prazo em avaliação",
         "price": "Portes: {{price}}",
         "free": "Grátis a partir de {{threshold}}"
       }

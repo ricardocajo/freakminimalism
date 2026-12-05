@@ -7,9 +7,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cKCTQhRcTCnZEgjfaYAM",
     translations: {
-      en: { name: "3D Leaf Ashtray", description: "", composition: "", care: "" },
-      pt: { name: "Cinzeiro Folha 3D", description: "", composition: "", care: "" },
-      es: { name: "Cenicero Hoja 3D", description: "", composition: "", care: "" },
+      en: { name: "3D Leaf Ashtray", description: "Black 3D-printed ashtray with a yellow leaf at its centre.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Cinzeiro Folha 3D", description: "Cinzeiro preto impresso em 3D, com uma folha amarela em destaque no centro.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Cenicero Hoja 3D", description: "Cenicero negro impreso en 3D, con una hoja amarilla en el centro.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 10,
     categories: ["3dworks"],
@@ -23,9 +23,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cKCTQhRcTCnZbIwpmV1u",
     translations: {
-      en: { name: "3D Pentagram Ashtray", description: "", composition: "", care: "" },
-      pt: { name: "Cinzeiro Pentagrama 3D", description: "", composition: "", care: "" },
-      es: { name: "Cenicero Pentagrama 3D", description: "", composition: "", care: "" },
+      en: { name: "3D Pentagram Ashtray", description: "Round black 3D-printed ashtray with a red pentagram inside.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Cinzeiro Pentagrama 3D", description: "Cinzeiro redondo preto impresso em 3D, com um pentagrama vermelho no fundo.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Cenicero Pentagrama 3D", description: "Cenicero redondo negro impreso en 3D, con un pentagrama rojo en el fondo.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 13,
     categories: ["3dworks"],
@@ -39,9 +39,9 @@ export const products: Product[] = [
   {
     _id: "price_1RcpQdCTQhRcTCnZnYk8yxli",
     translations: {
-      en: { name: "3D Hex Case", description: "", composition: "", care: "" },
-      pt: { name: "Caixa Hexagonal 3D", description: "", composition: "", care: "" },
-      es: { name: "Caja Hexagonal 3D", description: "", composition: "", care: "" },
+      en: { name: "3D Hex Case", description: "Grey 3D-printed case with a hexagon pattern and a yellow-and-grey lid. Fits in a pocket.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Caixa Hexagonal 3D", description: "Caixa cinzenta impressa em 3D, com padrão hexagonal e tampa amarela e cinzenta. Cabe no bolso.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Caja Hexagonal 3D", description: "Caja gris impresa en 3D, con patrón hexagonal y tapa amarilla y gris. Cabe en el bolsillo.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 15,
     categories: ["3dworks"],
@@ -55,9 +55,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cLCTQhRcTCnZGag54zzs",
     translations: {
-      en: { name: "3D Amp Pick Holder", description: "", composition: "", care: "" },
-      pt: { name: "Suporte de Palhetas 3D", description: "", composition: "", care: "" },
-      es: { name: "Soporte de Púas 3D", description: "", composition: "", care: "" },
+      en: { name: "3D Amp Pick Holder", description: "Pick holder shaped like a mini amp, 3D printed. Keeps your picks at hand, right by the guitar.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Suporte de Palhetas 3D", description: "Suporte de palhetas em forma de mini amplificador, impresso em 3D. As tuas palhetas sempre à mão, ao lado da guitarra.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Soporte de Púas 3D", description: "Soporte para púas con forma de mini amplificador, impreso en 3D. Tus púas siempre a mano, junto a la guitarra.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 10,
     categories: ["3dworks"],
@@ -71,9 +71,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cMCTQhRcTCnZrsyUGosz",
     translations: {
-      en: { name: "3D Frog Reco-Reco", description: "", composition: "", care: "" },
-      pt: { name: "Reco-Reco Sapo 3D", description: "", composition: "", care: "" },
-      es: { name: "Güiro Rana 3D", description: "", composition: "", care: "" },
+      en: { name: "3D Frog Reco-Reco", description: "Frog-shaped guiro, 3D printed, with a stick: run it along the frog's back and hear it croak.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Reco-Reco Sapo 3D", description: "Reco-reco em forma de sapo, impresso em 3D, com baqueta: passa-a pelas costas do sapo e ouve-o coaxar.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Güiro Rana 3D", description: "Güiro con forma de rana, impreso en 3D, con baqueta: pásala por el lomo de la rana y escúchala croar.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 10,
     categories: ["3dworks"],
@@ -87,9 +87,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cNCTQhRcTCnZutnrWr17",
     translations: {
-      en: { name: "Montijo Apron", description: "", composition: "", care: "" },
-      pt: { name: "Avental Montijo", description: "", composition: "", care: "" },
-      es: { name: "Delantal Montijo", description: "", composition: "", care: "" },
+      en: { name: "Montijo Apron", description: "Black apron with a colour image of Montijo and the words “Montijo, Portugal”. For cooking with hometown pride.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Avental Montijo", description: "Avental preto com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Para cozinhar com orgulho na terra.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Delantal Montijo", description: "Delantal negro con una imagen a color de Montijo y la firma «Montijo, Portugal». Para cocinar con orgullo de tu tierra.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 13,
     categories: ["accessories"],
@@ -103,9 +103,9 @@ export const products: Product[] = [
   {
     _id: "price_1RgOxCCTQhRcTCnZBUQuVBzN",
     translations: {
-      en: { name: "FM Cap", description: "", composition: "", care: "" },
-      pt: { name: "Boné FM", description: "", composition: "", care: "" },
-      es: { name: "Gorra FM", description: "", composition: "", care: "" },
+      en: { name: "FM Cap", description: "Mesh-back cap with the FM logo embroidered on the front. In black, or black with a white mesh; you also pick the thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Boné FM", description: "Boné com rede atrás e o logótipo FM bordado à frente. Em preto ou preto com rede branca; escolhe também a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Gorra FM", description: "Gorra con rejilla trasera y el logotipo FM bordado delante. En negro o negro con rejilla blanca; también eliges el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 17,
     categories: ["hats"],
@@ -120,9 +120,9 @@ export const products: Product[] = [
   {
     _id: "price_1T3fFPCTQhRcTCnZ3aaI3igs",
     translations: {
-      en: { name: "MandalaKaos Baseline Panama Hat", description: "", composition: "", care: "" },
-      pt: { name: "Panamá MandalaKaos Baseline", description: "", composition: "", care: "" },
-      es: { name: "Panamá MandalaKaos Baseline", description: "", composition: "", care: "" },
+      en: { name: "MandalaKaos Baseline Panama Hat", description: "Bucket hat with “MandalaKaos · Freak Minimalism” embroidered on the side. In partnership with MandalaKaos. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Panamá MandalaKaos Baseline", description: "Chapéu panamá com «MandalaKaos · Freak Minimalism» bordado de lado. Em parceria com a MandalaKaos. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Panamá MandalaKaos Baseline", description: "Sombrero de pescador con «MandalaKaos · Freak Minimalism» bordado en el lateral. En colaboración con MandalaKaos. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 18,
     categories: ["hats", "parcerias"],
@@ -138,9 +138,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cOCTQhRcTCnZE80dbic3",
     translations: {
-      en: { name: "MandalaKaos Panama Hat", description: "", composition: "", care: "" },
-      pt: { name: "Panamá MandalaKaos", description: "", composition: "", care: "" },
-      es: { name: "Panamá MandalaKaos", description: "", composition: "", care: "" },
+      en: { name: "MandalaKaos Panama Hat", description: "Bucket hat with a geometric icosahedron embroidered on the front. In partnership with MandalaKaos. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Panamá MandalaKaos", description: "Chapéu panamá com um icosaedro geométrico bordado à frente. Em parceria com a MandalaKaos. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Panamá MandalaKaos", description: "Sombrero de pescador con un icosaedro geométrico bordado delante. En colaboración con MandalaKaos. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 18,
     categories: ["hats", "parcerias"],
@@ -156,9 +156,9 @@ export const products: Product[] = [
   {
     _id: "price_1T3f5kCTQhRcTCnZzgLMsVcW",
     translations: {
-      en: { name: "Pokemon Panama Hat", description: "", composition: "", care: "" },
-      pt: { name: "Panamá Pokemon", description: "", composition: "", care: "" },
-      es: { name: "Panamá Pokemon", description: "", composition: "", care: "" },
+      en: { name: "Pokemon Panama Hat", description: "Bucket hat with a Poké Ball embroidered on the front. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Panamá Pokemon", description: "Chapéu panamá com uma Poké Ball bordada à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Panamá Pokemon", description: "Sombrero de pescador con una Poké Ball bordada delante. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 17,
     categories: ["hats"],
@@ -174,9 +174,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cSCTQhRcTCnZVjwDl8cf",
     translations: {
-      en: { name: "FREAK Beanie", description: "", composition: "", care: "" },
-      pt: { name: "Gorro FREAK", description: "", composition: "", care: "" },
-      es: { name: "Gorro FREAK", description: "", composition: "", care: "" },
+      en: { name: "FREAK Beanie", description: "Beanie with “FREAK” embroidered on a front patch. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Gorro FREAK", description: "Gorro com «FREAK» bordado num patch à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Gorro FREAK", description: "Gorro con «FREAK» bordado en un parche delantero. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 10,
     categories: ["hats"],
@@ -192,9 +192,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cSCTQhRcTCnZCtBPrhm5",
     translations: {
-      en: { name: "FREAK Goggles Beanie", description: "", composition: "", care: "" },
-      pt: { name: "Gorro FREAK Goggles", description: "", composition: "", care: "" },
-      es: { name: "Gorro FREAK Goggles", description: "", composition: "", care: "" },
+      en: { name: "FREAK Goggles Beanie", description: "Beanie with a pair of goggles embroidered on a front patch. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Gorro FREAK Goggles", description: "Gorro com uns óculos de aviador bordados num patch à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Gorro FREAK Goggles", description: "Gorro con unas gafas de aviador bordadas en un parche delantero. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 10,
     categories: ["hats"],
@@ -210,9 +210,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cTCTQhRcTCnZIjUQ6TD7",
     translations: {
-      en: { name: "Velhote Hoodie", description: "", composition: "", care: "" },
-      pt: { name: "Hoodie Velhote", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Velhote", description: "", composition: "", care: "" },
+      en: { name: "Velhote Hoodie", description: "Hoodie with the Velhote (the old timer) embroidered on the chest: striped cap, bushy moustache and plenty of attitude. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Velhote", description: "Hoodie com o Velhote bordado no peito: boné às riscas, bigode farfalhudo e muita pinta. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Velhote", description: "Sudadera con capucha con el Velhote (el abuelo) bordado en el pecho: gorra de rayas, bigote poblado y mucho estilo. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["man"],
@@ -228,9 +228,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cUCTQhRcTCnZEfqP16OD",
     translations: {
-      en: { name: "Fading Smile Hoodie", description: "", composition: "", care: "" },
-      pt: { name: "Hoodie Fading Smile", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Fading Smile", description: "", composition: "", care: "" },
+      en: { name: "Fading Smile Hoodie", description: "Hoodie with a melting red smiley, green eyes and golden stars, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Fading Smile", description: "Hoodie com um smile vermelho a derreter, de olhos verdes e estrelas douradas, bordado à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Fading Smile", description: "Sudadera con capucha con una cara sonriente roja que se derrite, ojos verdes y estrellas doradas, bordada delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["man"],
@@ -246,9 +246,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cVCTQhRcTCnZwUEPhkTk",
     translations: {
-      en: { name: "Nami Hoodie", description: "", composition: "", care: "" },
-      pt: { name: "Hoodie Nami", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Nami", description: "", composition: "", care: "" },
+      en: { name: "Nami Hoodie", description: "Hoodie with Nami embroidered small on the chest, a subtle detail. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Nami", description: "Hoodie com a Nami bordada em pequeno no peito, num detalhe discreto. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Nami", description: "Sudadera con capucha con Nami bordada en pequeño en el pecho, un detalle discreto. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["woman"],
@@ -264,9 +264,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cWCTQhRcTCnZH9ldnB14",
     translations: {
-      en: { name: "Sun & Moon Hoodie", description: "", composition: "", care: "" },
-      pt: { name: "Hoodie Sol e Lua", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Sol y Luna", description: "", composition: "", care: "" },
+      en: { name: "Sun & Moon Hoodie", description: "Hoodie with a sun and moon face in gold and cream, embroidered on the chest. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Sol e Lua", description: "Hoodie com um sol e uma lua de rosto, em dourado e creme, bordados no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Sol y Luna", description: "Sudadera con capucha con un sol y una luna con rostro, en dorado y crema, bordados en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["woman"],
@@ -282,9 +282,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cXCTQhRcTCnZmCgzM7C7",
     translations: {
-      en: { name: "MandalaKaos Keychain", description: "", composition: "", care: "" },
-      pt: { name: "Porta-Chaves MandalaKaos", description: "", composition: "", care: "" },
-      es: { name: "Llavero MandalaKaos", description: "", composition: "", care: "" },
+      en: { name: "MandalaKaos Keychain", description: "Keychain on a dark green herringbone strap, with the FM logo embroidered in aqua and a metal ring. In partnership with MandalaKaos.", composition: "", care: "Wipe with a damp cloth." },
+      pt: { name: "Porta-Chaves MandalaKaos", description: "Porta-chaves em fita espinhada verde-escura, com o logótipo FM bordado a verde-água e argola de metal. Em parceria com a MandalaKaos.", composition: "", care: "Limpa com um pano húmido." },
+      es: { name: "Llavero MandalaKaos", description: "Llavero de cinta de espiga verde oscuro, con el logotipo FM bordado en verde agua y anilla de metal. En colaboración con MandalaKaos.", composition: "", care: "Limpia con un paño húmedo." },
     },
     price: 7.5,
     categories: ["accessories", "parcerias"],
@@ -298,9 +298,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cYCTQhRcTCnZR6BYtDcJ",
     translations: {
-      en: { name: "Courage Dog Sweatshirt 1", description: "", composition: "", care: "" },
-      pt: { name: "Sweat Courage Dog 1", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Courage Dog 1", description: "", composition: "", care: "" },
+      en: { name: "Courage Dog Sweatshirt 1", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, looking as scared as ever. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Sweat Courage Dog 1", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, com o ar assustado de sempre. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Courage Dog 1", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, con su cara de susto de siempre. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 45,
     categories: ["man"],
@@ -316,9 +316,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cZCTQhRcTCnZETSOCvlK",
     translations: {
-      en: { name: "Courage Dog Sweatshirt 2", description: "", composition: "", care: "" },
-      pt: { name: "Sweat Courage Dog 2", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Courage Dog 2", description: "", composition: "", care: "" },
+      en: { name: "Courage Dog Sweatshirt 2", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, running off with red eyes. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Sweat Courage Dog 2", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, a fugir de olhos vermelhos. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Courage Dog 2", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, huyendo con los ojos rojos. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 45,
     categories: ["man"],
@@ -334,9 +334,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9caCTQhRcTCnZBAcIq67E",
     translations: {
-      en: { name: "Wonder Woman Hoodie", description: "", composition: "", care: "" },
-      pt: { name: "Hoodie Wonder Woman", description: "", composition: "", care: "" },
-      es: { name: "Sudadera Wonder Woman", description: "", composition: "", care: "" },
+      en: { name: "Wonder Woman Hoodie", description: "Hoodie with the Wonder Woman emblem embroidered large on the front, in red, gold and blue. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Wonder Woman", description: "Hoodie com o emblema da Wonder Woman bordado em grande à frente, a vermelho, dourado e azul. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Wonder Woman", description: "Sudadera con capucha con el emblema de Wonder Woman bordado en grande delante, en rojo, dorado y azul. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["woman"],
@@ -352,9 +352,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cbCTQhRcTCnZMibfPIke",
     translations: {
-      en: { name: "MandalaKaos Towel", description: "", composition: "", care: "" },
-      pt: { name: "Toalha MandalaKaos", description: "", composition: "", care: "" },
-      es: { name: "Toalla MandalaKaos", description: "", composition: "", care: "" },
+      en: { name: "MandalaKaos Towel", description: "Grey towel with a line-drawn snake and the Freak Minimalism logo. In partnership with MandalaKaos.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Toalha MandalaKaos", description: "Toalha cinzenta com uma serpente desenhada em linha e o logótipo Freak Minimalism. Em parceria com a MandalaKaos.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Toalla MandalaKaos", description: "Toalla gris con una serpiente dibujada en línea y el logotipo Freak Minimalism. En colaboración con MandalaKaos.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 37,
     categories: ["accessories", "parcerias"],
@@ -370,9 +370,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9ccCTQhRcTCnZdDqQi6qD",
     translations: {
-      en: { name: "Freedom T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Freedom", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Freedom", description: "", composition: "", care: "" },
+      en: { name: "Freedom T-Shirt", description: "T-shirt with a black and pink outline butterfly and the word “Freedom” embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Freedom", description: "T-shirt com uma borboleta em traço preto e cor-de-rosa e a palavra «Freedom» bordadas à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Freedom", description: "Camiseta con una mariposa en trazo negro y rosa y la palabra «Freedom» bordadas delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -388,9 +388,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cdCTQhRcTCnZ28vj3v8U",
     translations: {
-      en: { name: "F.T.C. T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt F.T.C.", description: "", composition: "", care: "" },
-      es: { name: "Camiseta F.T.C.", description: "", composition: "", care: "" },
+      en: { name: "F.T.C. T-Shirt", description: "T-shirt with “F.T.C.” embroidered in pink across the chest. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt F.T.C.", description: "T-shirt com «F.T.C.» bordado a cor-de-rosa no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta F.T.C.", description: "Camiseta con «F.T.C.» bordado en rosa en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -406,9 +406,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9ceCTQhRcTCnZ9T6KYVZx",
     translations: {
-      en: { name: "Japan Mask T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Máscara Japonesa", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Máscara Japonesa", description: "", composition: "", care: "" },
+      en: { name: "Japan Mask T-Shirt", description: "T-shirt with a Japanese fox mask (kitsune) in white and pink, and a katana, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Máscara Japonesa", description: "T-shirt com uma máscara japonesa de raposa (kitsune), em branco e cor-de-rosa, e uma katana, bordadas à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Máscara Japonesa", description: "Camiseta con una máscara japonesa de zorro (kitsune), en blanco y rosa, y una katana, bordadas delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -424,9 +424,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cfCTQhRcTCnZx8GPMNeV",
     translations: {
-      en: { name: "Minnie T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Minnie", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Minnie", description: "", composition: "", care: "" },
+      en: { name: "Minnie T-Shirt", description: "Kids' T-shirt with Minnie surrounded by hearts, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Minnie", description: "T-shirt de criança com a Minnie rodeada de corações, bordada à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Minnie", description: "Camiseta infantil con Minnie rodeada de corazones, bordada delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["kids"],
@@ -442,9 +442,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cgCTQhRcTCnZLmmTunvo",
     translations: {
-      en: { name: "Montijo T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Montijo", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Montijo", description: "", composition: "", care: "" },
+      en: { name: "Montijo T-Shirt", description: "T-shirt with a colour image of Montijo and the words “Montijo, Portugal”. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Montijo", description: "T-shirt com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Montijo", description: "Camiseta con una imagen a color de Montijo y la firma «Montijo, Portugal». Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -462,9 +462,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9chCTQhRcTCnZx5boo6ol",
     translations: {
-      en: { name: "Nezuko T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Nezuko", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Nezuko", description: "", composition: "", care: "" },
+      en: { name: "Nezuko T-Shirt", description: "T-shirt with Nezuko's face, pink eyes and bamboo muzzle, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Nezuko", description: "T-shirt com o rosto da Nezuko, de olhos cor-de-rosa e bambu na boca, bordado à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Nezuko", description: "Camiseta con el rostro de Nezuko, ojos rosas y bambú en la boca, bordado delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -480,9 +480,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9chCTQhRcTCnZy8A3QWyX",
     translations: {
-      en: { name: "Solo Leveling T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Solo Leveling", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Solo Leveling", description: "", composition: "", care: "" },
+      en: { name: "Solo Leveling T-Shirt", description: "T-shirt with the chilling grin from Solo Leveling, in shades of blue, on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Solo Leveling", description: "T-shirt com o sorriso arrepiante de Solo Leveling, em tons de azul, à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Solo Leveling", description: "Camiseta con la sonrisa escalofriante de Solo Leveling, en tonos azules, delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -498,9 +498,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9ciCTQhRcTCnZ4MyQ9c92",
     translations: {
-      en: { name: "Substance Abuser T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Substance Abuser", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Substance Abuser", description: "", composition: "", care: "" },
+      en: { name: "Substance Abuser T-Shirt", description: "T-shirt with “Substance Abuser” embroidered in white across the chest. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Substance Abuser", description: "T-shirt com «Substance Abuser» bordado a branco no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Substance Abuser", description: "Camiseta con «Substance Abuser» bordado en blanco en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -516,9 +516,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cjCTQhRcTCnZXAlqZZLt",
     translations: {
-      en: { name: "Sunflower T-Shirt", description: "", composition: "", care: "" },
-      pt: { name: "T-Shirt Girassol", description: "", composition: "", care: "" },
-      es: { name: "Camiseta Girasol", description: "", composition: "", care: "" },
+      en: { name: "Sunflower T-Shirt", description: "T-shirt with a golden sunflower and pink flowers embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Girassol", description: "T-shirt com um girassol dourado e flores cor-de-rosa bordados à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Girasol", description: "Camiseta con un girasol dorado y flores rosas bordados delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -534,9 +534,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpN8CTQhRcTCnZRFdNcLLf",
     translations: {
-      en: { name: "Montijo Tote Bag", description: "", composition: "", care: "" },
-      pt: { name: "Tote Bag Montijo", description: "", composition: "", care: "" },
-      es: { name: "Tote bag Montijo", description: "", composition: "", care: "" },
+      en: { name: "Montijo Tote Bag", description: "Black tote bag with a colour image of Montijo and the words “Montijo, Portugal”.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Tote Bag Montijo", description: "Saco de pano preto com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal».", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Tote bag Montijo", description: "Bolsa de tela negra con una imagen a color de Montijo y la firma «Montijo, Portugal».", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 10,
     categories: ["accessories"],
@@ -550,9 +550,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpN9CTQhRcTCnZ5dLMtRT0",
     translations: {
-      en: { name: "Feather Earring", description: "", composition: "", care: "" },
-      pt: { name: "Brinco Pena", description: "", composition: "", care: "" },
-      es: { name: "Pendiente Pluma", description: "", composition: "", care: "" },
+      en: { name: "Feather Earring", description: "Handmade earring with pink and white feathers and beads. One-off piece: there is only this one.", composition: "", care: "Keep away from water, perfume and creams. Store somewhere dry." },
+      pt: { name: "Brinco Pena", description: "Brinco feito à mão, com penas cor-de-rosa e brancas e contas. Peça única: só existe esta.", composition: "", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
+      es: { name: "Pendiente Pluma", description: "Pendiente hecho a mano, con plumas rosas y blancas y cuentas. Pieza única: solo existe esta.", composition: "", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
     },
     edition: "unique",
     price: 5,
@@ -567,9 +567,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpNACTQhRcTCnZggfFb7bX",
     translations: {
-      en: { name: "Medium Dreamcatcher", description: "", composition: "", care: "" },
-      pt: { name: "Espanta-Espíritos Médio", description: "", composition: "", care: "" },
-      es: { name: "Atrapasueños Mediano", description: "", composition: "", care: "" },
+      en: { name: "Medium Dreamcatcher", description: "Handmade dreamcatcher in purple and lilac, with tassels and a clip to hang it. One-off piece: there is only this one.", composition: "", care: "Dust gently with a dry cloth or a soft brush." },
+      pt: { name: "Espanta-Espíritos Médio", description: "Espanta-espíritos feito à mão, em roxo e lilás, com franjas e mosquetão para pendurar. Peça única: só existe esta.", composition: "", care: "Tira o pó com cuidado, com um pano seco ou um pincel macio." },
+      es: { name: "Atrapasueños Mediano", description: "Atrapasueños hecho a mano, en morado y lila, con flecos y mosquetón para colgar. Pieza única: solo existe esta.", composition: "", care: "Quita el polvo con cuidado, con un paño seco o un pincel suave." },
     },
     edition: "unique",
     price: 10,
@@ -584,9 +584,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpNBCTQhRcTCnZZX0dcdRD",
     translations: {
-      en: { name: "Beaded Bracelet", description: "", composition: "", care: "" },
-      pt: { name: "Pulseira de Contas", description: "", composition: "", care: "" },
-      es: { name: "Pulsera de Cuentas", description: "", composition: "", care: "" },
+      en: { name: "Beaded Bracelet", description: "Handmade bracelet with purple and lilac beads on a cord. One-off piece: there is only this one.", composition: "", care: "Keep away from water, perfume and creams. Store somewhere dry." },
+      pt: { name: "Pulseira de Contas", description: "Pulseira feita à mão, com contas roxas e lilás num cordão. Peça única: só existe esta.", composition: "", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
+      es: { name: "Pulsera de Cuentas", description: "Pulsera hecha a mano, con cuentas moradas y lilas en un cordón. Pieza única: solo existe esta.", composition: "", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
     },
     edition: "unique",
     price: 2.5,
@@ -601,9 +601,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpNDCTQhRcTCnZVzw3sfYC",
     translations: {
-      en: { name: "Painting “-”", description: "", composition: "", care: "" },
-      pt: { name: "Pintura «-»", description: "", composition: "", care: "" },
-      es: { name: "Pintura «-»", description: "", composition: "", care: "" },
+      en: { name: "Painting “-”", description: "Abstract painting: geometric shapes in aqua, orange and black, with fluid swirls of purple and blue. One-off piece: there is only this one.", composition: "", care: "Hang away from direct sunlight and damp. Dust with a soft, dry cloth." },
+      pt: { name: "Pintura «-»", description: "Pintura abstrata: formas geométricas em verde-água, laranja e preto, com manchas fluidas em roxo e azul. Peça única: só existe esta.", composition: "", care: "Pendura longe da luz direta do sol e da humidade. Tira o pó com um pano seco e macio." },
+      es: { name: "Pintura «-»", description: "Pintura abstracta: formas geométricas en verde agua, naranja y negro, con manchas fluidas en morado y azul. Pieza única: solo existe esta.", composition: "", care: "Cuélgala lejos de la luz directa del sol y de la humedad. Quita el polvo con un paño seco y suave." },
     },
     edition: "unique",
     price: 90,
