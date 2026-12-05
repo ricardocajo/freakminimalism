@@ -4,6 +4,7 @@ import { SingleProduct } from "@/components/products/SingleProduct";
 import { Products } from "@/components/products/Products";
 import { getProduct, getRandomProducts, productHref, products } from "@/app/actions";
 import { YouMightAlsoLikeHeading } from "./YouMightAlsoLike";
+import { isReleased } from "@/lib/release";
 import { SITE_URL } from "@/lib/site";
 import { SHIPPING_CENTS } from "@/lib/shop";
 
@@ -77,7 +78,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       url: `${SITE_URL}${productHref(product._id)}`,
       priceCurrency: "EUR",
       price: (product.discountPrice ?? product.price).toFixed(2),
-      availability: "https://schema.org/InStock",
+      availability: `https://schema.org/${isReleased(product) ? "InStock" : "PreOrder"}`,
       shippingDetails: {
         "@type": "OfferShippingDetails",
         shippingRate: { "@type": "MonetaryAmount", value: (SHIPPING_CENTS / 100).toFixed(2), currency: "EUR" },

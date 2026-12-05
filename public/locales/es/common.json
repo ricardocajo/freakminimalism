@@ -65,7 +65,6 @@
     "no_color_message": "Elige un color para continuar."
   },
   "cartPage": {
-    "emailInvalid": "Este email no parece correcto. Revísalo o deja el campo vacío.",
     "title": "TU CARRITO",
     "empty": {
       "title": "TU CARRITO ESTÁ VACÍO",
@@ -143,7 +142,10 @@
     "unitsLeft_other": "Quedan {{count}}",
     "variantSoldOut": "Agotado en este color y talla. Elige otro.",
     "soldOutNote": "Este artículo se ha agotado. Mira otras piezas abajo.",
-    "threadAsPhoto": "Como en la foto"
+    "threadAsPhoto": "Como en la foto",
+    "availableFrom": "Disponible a partir del {{date}}",
+    "earlyAccessHint": "Los miembros Mega y Ultimate de FREAK CARD compran antes: entra en el carrito con tu cuenta.",
+    "earlyAccess": "Acceso anticipado FREAK CARD: ya puedes comprar (lanzamiento el {{date}})."
   },
   "sizeGuidePage": {
     "title": "Guía de tallas",
@@ -231,7 +233,8 @@
     "invalid_item": "Un producto de tu carrito ya no está disponible. Quítalo e inténtalo de nuevo.",
     "empty_cart": "Tu carrito está vacío.",
     "sold_out": "Una pieza única de tu carrito se acaba de vender y se ha retirado. Revisa el carrito e inténtalo de nuevo.",
-    "not_enough_stock": "Ya no quedan unidades suficientes de un artículo de tu carrito. Revisa las cantidades e inténtalo de nuevo."
+    "not_enough_stock": "Ya no quedan unidades suficientes de un artículo de tu carrito. Revisa las cantidades e inténtalo de nuevo.",
+    "not_released": "Uno de los productos aún no se ha lanzado. Si eres miembro Mega o Ultimate, entra con tu cuenta FREAK CARD en el carrito."
   },
   "errorPage": {
     "title": "Algo ha salido mal",

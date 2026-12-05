@@ -13,7 +13,9 @@ import { useCallback, useState } from "react";
 import { ChevronDown, ShieldCheck } from "lucide-react";
 import { getProduct, productHref } from "@/app/actions";
 import { resolveLang } from "@/libs/utils";
-import { FREE_SHIPPING_THRESHOLD_CENTS, formatPrice, isTestOnlyCart, shippingCentsFor, toCents } from "@/lib/shop";
+import { FREE_SHIPPING_THRESHOLD_CENTS, formatPrice, isTestOnlyCart, toCents } from "@/lib/shop";
+import { orderPerks } from "@/lib/memberPerks";
+import { smallEmbroideryCents } from "@/app/customize/pricing";
 import { FreakCardPanel } from "@/components/cart/FreakCardPanel";
 import type { FreakCardBenefits } from "@/lib/freakCardAuth";
 
@@ -75,12 +77,15 @@ export default function CartPage() {
     );
   // Same rule as the checkout route, so this total is what Stripe charges.
   const ships = cart.length > 0 && !isTestOnlyCart(cart.map((i) => i._id));
-  const baseShipping = ships ? shippingCentsFor(toCents(total)) / 100 : 0;
-  const memberShipping = !!benefits?.free_shipping_available && baseShipping > 0;
-  const shipping = memberShipping ? 0 : baseShipping;
+  const perks = orderPerks(benefits, {
+    subtotalCents: toCents(total),
+    smallEmbroideryCents: Math.max(0, ...cart.map((i) => (i.custom ? smallEmbroideryCents(i.custom) : 0))),
+    ships,
+  });
+  const shipping = perks.shippingCents / 100;
   const missingForFree = ships && shipping > 0 ? (FREE_SHIPPING_THRESHOLD_CENTS - toCents(total)) / 100 : 0;
-  // Member 10 % (Mega/Ultimate), shown here; with a promo code the checkout keeps the bigger one.
-  const memberDiscount = benefits?.discount_available ? Math.round(toCents(total) * benefits.discount_pct) / 10000 : 0;
+  // With a promo code typed too, the checkout keeps whichever discount is bigger.
+  const memberDiscount = (perks.discountCents + perks.embroideryCents) / 100;
 
   // Avoid flashing "empty cart" before CartContext has read localStorage.
   if (!hydrated) {

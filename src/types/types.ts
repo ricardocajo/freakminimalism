@@ -45,6 +45,13 @@ export interface Product {
   photoColors?: Record<string, string>;
   /** Thread colours the customer may pick instead of those in the photo: "all", a list of THREAD_COLORS ids, or none. */
   threadColors?: "all" | string[];
+  /**
+   * Launch date and time (ISO 8601 with offset, e.g. "2026-12-20T10:00:00+00:00").
+   * Until then the product is out of the grid, search and sitemap; its page says
+   * "Disponível a …" and only FREAK CARD members whose early access has opened can
+   * buy it (Mega 24 h before, Ultimate 48 h before). The checkout route enforces it.
+   */
+  releaseAt?: string;
 }
 
 /** One embroidery position on a customised garment. */

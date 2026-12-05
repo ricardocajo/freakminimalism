@@ -15,7 +15,7 @@ interface ButtonCheckoutProps {
 }
 
 // Error codes the checkout route returns with a 4xx, each with its own message.
-const KNOWN_ERRORS = ["invalid_promo", "too_many_units", "invalid_item", "empty_cart", "not_enough_stock"];
+const KNOWN_ERRORS = ["invalid_promo", "too_many_units", "invalid_item", "empty_cart", "not_enough_stock", "not_released"];
 
 export const ButtonCheckout = ({ cartItems, promoCode, disabled }: ButtonCheckoutProps) => {
   const [isPending, startTransition] = useTransition();

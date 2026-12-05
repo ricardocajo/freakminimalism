@@ -65,7 +65,6 @@
     "no_color_message": "Choose a colour to continue."
   },
   "cartPage": {
-    "emailInvalid": "This email doesn't look right. Check it, or leave it empty.",
     "title": "YOUR SHOPPING CART",
     "empty": {
       "title": "YOUR CART IS EMPTY",
@@ -143,7 +142,10 @@
     "unitsLeft_other": "{{count}} left",
     "variantSoldOut": "Sold out in this colour and size. Pick another.",
     "soldOutNote": "This piece has sold out. See other pieces below.",
-    "threadAsPhoto": "As in the photo"
+    "threadAsPhoto": "As in the photo",
+    "availableFrom": "Available from {{date}}",
+    "earlyAccessHint": "FREAK CARD Mega and Ultimate members buy early: sign in with your account in the cart.",
+    "earlyAccess": "FREAK CARD early access: you can buy now (launch on {{date}})."
   },
   "sizeGuidePage": {
     "title": "Size guide",
@@ -231,7 +233,8 @@
     "invalid_item": "A product in your cart is no longer available. Remove it and try again.",
     "empty_cart": "Your cart is empty.",
     "sold_out": "A one-of-a-kind piece in your cart has just sold and was removed. Check your cart and try again.",
-    "not_enough_stock": "There aren't enough units left of something in your cart. Check the quantities and try again."
+    "not_enough_stock": "There aren't enough units left of something in your cart. Check the quantities and try again.",
+    "not_released": "One of the products hasn't launched yet. If you're a Mega or Ultimate member, sign in with your FREAK CARD account in the cart."
   },
   "errorPage": {
     "title": "Something went wrong",

@@ -1,6 +1,7 @@
 import { Product } from "@/types/types";
 import { products as productData, storefrontProducts } from "@/data/products";
 import { mixProducts, mixProductsRotated } from "@/data/mixProducts";
+import { isReleased } from "@/lib/release";
 
 export const products: Product[] = productData;
 
@@ -45,8 +46,8 @@ export const getCategoryProducts = (category: string) => {
   // Mixed as well: even a single family reads better with its sub-groups
   // spread out.
   return mixProducts(
-    products.filter((product) =>
-      product.categories.some((cat) => cat.toLowerCase() === resolved),
+    products.filter(
+      (product) => isReleased(product) && product.categories.some((cat) => cat.toLowerCase() === resolved),
     ),
   );
 };

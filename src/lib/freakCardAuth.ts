@@ -32,6 +32,8 @@ export interface FreakCardBenefits {
   discount_available: boolean;
   free_shipping_available: boolean;
   free_embroidery_available: boolean;
+  /** Hours before a launch the member may buy (Ultimate 48, Mega 24, others 0). */
+  early_access_hours?: number;
 }
 
 export type AuthError = "invalid_email" | "not_member" | "wrong_code" | "rate_limited" | "network" | "failed";
@@ -48,7 +50,15 @@ function classify(status: number, body: { error_code?: string; code?: string; ms
   return "failed";
 }
 
-async function call(path: string, body: unknown): Promise<{ ok: true; data: any } | { ok: false; error: AuthError }> {
+interface AuthData {
+  access_token?: string;
+  refresh_token?: string;
+  expires_at?: number;
+  expires_in?: number;
+  user?: { id?: string; email?: string };
+}
+
+async function call(path: string, body: unknown): Promise<{ ok: true; data: AuthData } | { ok: false; error: AuthError }> {
   try {
     const res = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, { method: "POST", headers, body: JSON.stringify(body) });
     const data = await res.json().catch(() => ({}));
@@ -59,15 +69,15 @@ async function call(path: string, body: unknown): Promise<{ ok: true; data: any 
   }
 }
 
-function save(data: any): FreakCardSession | null {
+function save({ access_token, refresh_token, expires_at, expires_in, user }: AuthData): FreakCardSession | null {
+  if (!access_token || !refresh_token || !user?.id || !UUID_RE.test(user.id)) return null;
   const s: FreakCardSession = {
-    accessToken: data?.access_token,
-    refreshToken: data?.refresh_token,
-    expiresAt: Number(data?.expires_at) || Math.floor(Date.now() / 1000) + Number(data?.expires_in || 3600),
-    userId: data?.user?.id,
-    email: String(data?.user?.email || "").toLowerCase(),
+    accessToken: access_token,
+    refreshToken: refresh_token,
+    expiresAt: expires_at || Math.floor(Date.now() / 1000) + (expires_in || 3600),
+    userId: user.id,
+    email: (user.email ?? "").toLowerCase(),
   };
-  if (!s.accessToken || !s.refreshToken || !UUID_RE.test(s.userId || "")) return null;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* private mode: session for this page only */ }
   return s;
 }

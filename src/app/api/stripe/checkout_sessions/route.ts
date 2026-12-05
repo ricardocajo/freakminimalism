@@ -2,16 +2,17 @@ import Stripe from 'stripe';
 import { NextResponse } from 'next/server';
 import { products } from '@/data/products';
 import { isValidEmail } from '@/lib/email';
-import { isTestOnlyCart, shippingCentsFor, toCents } from '@/lib/shop';
+import { isTestOnlyCart, toCents } from '@/lib/shop';
 import { isUnique, isValidChoice } from '@/data/options';
 import type { Product } from '@/types/types';
 import { getUnits, isCountedId, isSold, isUniqueId, stockKey } from '@/lib/stock';
-import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom } from '@/app/customize/pricing';
+import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom, smallEmbroideryCents } from '@/app/customize/pricing';
 import { validateCustomSpec } from '@/app/customize/validate';
 import { customDescription, customName, designPaths } from '@/app/customize/describe';
 import { memberBenefits } from '@/lib/freakCardServer';
 import { tierName } from '@/lib/freakCardAuth';
-import { EMBROIDERY_TIER_CENTS } from '@/app/customize/pricing';
+import { orderPerks } from '@/lib/memberPerks';
+import { earlyAccessOpen, isReleased } from '@/lib/release';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-08-27.basil',
@@ -38,8 +39,8 @@ const MAX_QUANTITY_PER_ITEM = 20;
 const MAX_CUSTOM_LINES = 10;
 
 interface CustomLine {
-  kind: 'garment' | 'patch';
-  embroideries: number;
+  /** Worth of Ultimate's free small embroidery on this line (0 = no small position). */
+  smallEmbroideryCents: number;
   name: string;
   description: string;
   unitCents: number;
@@ -149,8 +150,7 @@ export async function POST(request: Request) {
         const price = priceCustom(spec, qty);
         if (!price) return NextResponse.json({ error: 'invalid_item' }, { status: 400 });
         customLines.push({
-          kind: spec.kind === 'patch' ? 'patch' : 'garment',
-          embroideries: price.lines.filter((l) => l.key !== 'base' && l.key !== 'patch' && l.key !== 'size').length,
+          smallEmbroideryCents: smallEmbroideryCents(spec),
           name: customName(spec),
           description: customDescription(spec),
           unitCents: price.unitCents,
@@ -226,13 +226,30 @@ export async function POST(request: Request) {
     const tierLabel = benefits ? tierName(benefits.tier) : '';
     const applied: string[] = [];
 
-    // Ultimate: one small embroidery free per calendar month, on one unit of the
-    // first customised garment that has an embroidery.
-    const smallEmbroideryCents = EMBROIDERY_TIER_CENTS.small ?? 0;
-    const freeEmbroideryLine = benefits?.free_embroidery_available && smallEmbroideryCents > 0
-      ? customLines.findIndex((c) => c.kind === 'garment' && c.embroideries > 0 && c.unitCents > smallEmbroideryCents)
-      : -1;
-    if (freeEmbroideryLine >= 0) applied.push('embroidery');
+    // Launches (Phase 4b): before releaseAt only members whose early access has
+    // opened may buy. Decided here from Supabase's answer, never from the cart.
+    const now = Date.now();
+    const notYet = Array.from(unitsPerProduct.keys()).filter((id) => {
+      const product = PRODUCTS_BY_ID.get(id)!;
+      return !isReleased(product, now) && !earlyAccessOpen(product, benefits?.early_access_hours ?? 0, now);
+    });
+    if (notYet.length > 0) {
+      return NextResponse.json({ error: 'not_released', ids: notYet }, { status: 409 });
+    }
+
+    const variantList = Array.from(variants.values());
+    const subtotalCents =
+      variantList.reduce((sum, v) => sum + toCents(v.product.discountPrice ?? v.product.price) * v.quantity, 0) +
+      customLines.reduce((sum, c) => sum + c.unitCents * c.quantity, 0);
+    const shipsAtAll = !(customLines.length === 0 && isTestOnlyCart(unitsPerProduct.keys()));
+    // The free small embroidery goes on one unit of the first piece that has one.
+    const smallLine = customLines.findIndex((c) => c.smallEmbroideryCents > 0);
+    const perks = orderPerks(benefits, {
+      subtotalCents,
+      smallEmbroideryCents: customLines[smallLine]?.smallEmbroideryCents ?? 0,
+      ships: shipsAtAll,
+    });
+    if (perks.embroideryCents > 0) applied.push('embroidery');
     const customLineItem = (c: CustomLine, quantity: number, unitCents: number, note?: string) => ({
       quantity,
       price_data: {
@@ -249,18 +266,14 @@ export async function POST(request: Request) {
       // Customised pieces have no Stripe price: name and description carry
       // what the shop has to make, on the order and on the receipt.
       ...customLines.flatMap((c, i) =>
-        i === freeEmbroideryLine
+        i === smallLine && perks.embroideryCents > 0
           ? [
-              customLineItem(c, 1, c.unitCents - smallEmbroideryCents, `1 bordado pequeno incluído (${tierLabel})`),
+              customLineItem(c, 1, c.unitCents - perks.embroideryCents, `1 bordado pequeno incluído (${tierLabel})`),
               ...(c.quantity > 1 ? [customLineItem(c, c.quantity - 1, c.unitCents)] : []),
             ]
           : [customLineItem(c, c.quantity, c.unitCents)],
       ),
     ];
-    const variantList = Array.from(variants.values());
-    const subtotalCents =
-      variantList.reduce((sum, v) => sum + toCents(v.product.discountPrice ?? v.product.price) * v.quantity, 0) +
-      customLines.reduce((sum, c) => sum + c.unitCents * c.quantity, 0);
 
     // custom_N: what to make and where the design files are (Supabase Storage,
     // bucket customize-designs); custom_N_notes: the customer's notes.
@@ -286,7 +299,7 @@ export async function POST(request: Request) {
     // Stripe takes one discount per order: with a member discount and a typed
     // code, the bigger one wins and the cart is told which (notice).
     let notice: 'promo_better' | 'member_better' | undefined;
-    const memberDiscountCents = benefits?.discount_available ? Math.round((subtotalCents * benefits.discount_pct) / 100) : 0;
+    const memberDiscountCents = perks.discountCents;
     if (typeof promoCode === 'string' && promoCode.length > 0) {
       const promoList = await stripe.promotionCodes.list({ code: promoCode, active: true, limit: 1 });
       const found = promoList.data[0];
@@ -295,7 +308,7 @@ export async function POST(request: Request) {
       }
       discounts = [{ promotion_code: found.id }];
       if (memberDiscountCents > 0) {
-        const promoCents = await promoValueCents(found, subtotalCents);
+        const promoCents = await promoValueCents(found, subtotalCents - perks.embroideryCents);
         if (memberDiscountCents > promoCents) {
           discounts = [{ coupon: MEMBER_COUPON }];
           applied.push('discount');
@@ -319,15 +332,10 @@ export async function POST(request: Request) {
 
     // Free from FREE_SHIPPING_THRESHOLD_CENTS, counted before any promo code
     // (Stripe applies the code after the session is built).
-    let shippingCents = shippingCentsFor(subtotalCents);
-    const shipsAtAll = !(customLines.length === 0 && isTestOnlyCart(unitsPerProduct.keys()));
     // Member free shipping is only used up when there was shipping to pay.
-    let memberShippingLabel: string | undefined;
-    if (benefits?.free_shipping_available && shipsAtAll && shippingCents > 0) {
-      shippingCents = 0;
-      applied.push('shipping');
-      memberShippingLabel = `${freeShippingLabel} (${tierLabel})`;
-    }
+    const { shippingCents } = perks;
+    if (perks.freeShipping) applied.push('shipping');
+    const memberShippingLabel = perks.freeShipping ? `${freeShippingLabel} (${tierLabel})` : undefined;
 
     // Internal end-to-end test products ship nothing, so charging the €5.50 PT
     // shipping rate on them would make a €0.50 test cost €6.00. Only skip it

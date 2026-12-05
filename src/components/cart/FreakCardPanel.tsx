@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import { isValidEmail } from "@/lib/email";
 import {
   fetchBenefits,
-  readSession,
   sendCode,
   signOut,
   tierName,
@@ -32,14 +31,13 @@ export function FreakCardPanel({ onBenefits }: { onBenefits: (b: FreakCardBenefi
   const [left, setLeft] = useState(0);
   const [benefits, setBenefits] = useState<FreakCardBenefits | null>(null);
 
-  const load = useCallback(async () => {
-    const b = readSession() ? await fetchBenefits() : null;
+  const show = useCallback((b: FreakCardBenefits | null) => {
     setBenefits(b);
     onBenefits(b);
   }, [onBenefits]);
 
   // Remembered login from an earlier visit.
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void fetchBenefits().then(show); }, [show]);
 
   useEffect(() => {
     if (left <= 0) return;
@@ -67,8 +65,10 @@ export function FreakCardPanel({ onBenefits }: { onBenefits: (b: FreakCardBenefi
       setCode("");
       return setError(r.error);
     }
-    await load();
+    const b = await fetchBenefits();
     setBusy(false);
+    if (!b) return setError("network");
+    show(b);
     setOpen(false);
     setStep("email");
     setCode("");
@@ -76,8 +76,7 @@ export function FreakCardPanel({ onBenefits }: { onBenefits: (b: FreakCardBenefi
 
   const leave = () => {
     signOut();
-    setBenefits(null);
-    onBenefits(null);
+    show(null);
   };
 
   if (benefits) {

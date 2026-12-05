@@ -18,6 +18,7 @@ import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
 import { useSoldOut, useUnits } from "@/lib/useSoldOut";
 import { stockKey } from "@/lib/stockKey";
+import { useLaunch } from "@/lib/useLaunch";
 import { colorName, isCounted, isReadyMade, isUnique, photoFor, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
 
 interface SingleProductProps {
@@ -42,6 +43,12 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
     // The colour in the first photo, since that is the one on screen.
     only(options.colors)?.id ?? Object.keys(product.photoColors ?? {})[0] ?? null,
   );
+  const { release, upcoming, earlyAccess } = useLaunch(product);
+  const releaseLabel = release !== null
+    ? new Date(release).toLocaleString(language === "en" ? "en-GB" : language === "es" ? "es-ES" : "pt-PT", {
+        day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon",
+      })
+    : "";
   const [selectedSize, setSelectedSize] = useState<string | null>(only(options.sizes));
   const [selectedThread, setSelectedThread] = useState<string | null>(null);
   const [threadOpen, setThreadOpen] = useState(false);
@@ -226,7 +233,16 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                 <p className="p-5 text-sm text-center text-[#A1A1A1]">
                   {counted ? (soldOut ? t("productDetails.soldOutNote") : t("productDetails.variantSoldOut")) : t("productDetails.soldNote")}
                 </p>
+              ) : upcoming ? (
+                <p className="p-5 text-sm text-center text-[#A1A1A1]">
+                  {t("productDetails.availableFrom", { date: releaseLabel })}
+                  <span className="block mt-1 text-xs">{t("productDetails.earlyAccessHint")}</span>
+                </p>
               ) : (
+              <>
+              {earlyAccess ? (
+                <p className="px-5 pt-4 text-xs text-center text-emerald-300">{t("productDetails.earlyAccess", { date: releaseLabel })}</p>
+              ) : null}
               <AddToCart
                 product={product}
                 selectedColor={selectedColor}
@@ -234,6 +250,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                 selectedThread={selectedThread}
                 onMissing={askFor}
               />
+              </>
               )}
             </div>
           </div>

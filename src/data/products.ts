@@ -1,5 +1,6 @@
 import type { Product } from "@/types/types";
 import { mixProducts } from "@/data/mixProducts";
+import { isReleased } from "@/lib/release";
 
 // Source of truth for the catalogue. Every `_id` must be the Stripe Price ID
 // for that product — it is passed straight to Stripe Checkout as the line item.
@@ -557,6 +558,9 @@ export const products: Product[] = [
 // against a cheap product without exposing it to customers. It stays reachable
 // at /test/<price-id>, is left out of "you might also like", renders
 // noindex/nofollow, and is exempt from the shipping rate.
+//
+// Products with a future releaseAt are also left out until their launch (counted
+// when the site is built: redeploy at launch time so they appear, see CLAUDE.md).
 export const storefrontProducts: Product[] = mixProducts(
-  products.filter((product) => !product.categories.includes("test")),
+  products.filter((product) => !product.categories.includes("test") && isReleased(product)),
 );

@@ -103,6 +103,10 @@ export function priceCustom(spec: CustomSpec, quantity = 1): CustomPrice | null 
   return { unitCents: lines.reduce((sum, l) => sum + l.cents, 0), lines };
 }
 
+/** What Ultimate's free small embroidery is worth on this piece: 0 unless it has a small position. */
+export const smallEmbroideryCents = (spec: CustomSpec) =>
+  spec.kind === "garment" && spec.areas.some((a) => AREA_TIER[a.areaId] === "small") ? (EMBROIDERY_TIER_CENTS.small ?? 0) : 0;
+
 /** Lowest price for a model with one small embroidery ("desde 25 €"), or null when not priced. */
 export function startingPriceCents(category: string, model: string, densities: (string | undefined)[] = [undefined]) {
   const small = EMBROIDERY_TIER_CENTS.small;
