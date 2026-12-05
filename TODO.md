@@ -24,8 +24,11 @@ the Vercel preview of the `review-fixes` branch (or right after it goes live).
   on WhatsApp" → the message is still in Portuguese.
 - [ ] **Stripe page language:** with the site in English, the Stripe page opens
   in English and the shipping line reads "Shipping (Portugal)"; in Portuguese
-  it opens in Portuguese with "Envio para Portugal". The total there matches the
-  cart's total (shipping included).
+  it opens in Portuguese with "Envio para Portugal"; in Spanish it opens in
+  Spanish with "Envío a Portugal". The total there matches the cart's total
+  (shipping included).
+- [ ] **Spanish site:** pick "Español" in the flag menu → menus, cart and
+  product names ("Gorra Alas") are in Spanish and prices read "16,00 €".
 - [ ] **Share preview:** paste a product link into WhatsApp → it shows the
   product photo and name.
 - [ ] **Google Search Console:** submit `https://freak-minimalism.com/sitemap.xml`.
@@ -36,7 +39,7 @@ the Vercel preview of the `review-fixes` branch (or right after it goes live).
 ## Write product descriptions
 
 Every product's `description`, `composition` and `care` is empty in
-`src/data/products.ts` (both `pt` and `en`). Filling them in would do more for
+`src/data/products.ts` (`pt`, `en` and `es`). Filling them in would do more for
 Google and for shoppers than anything else on this list: product pages
 currently have no text besides the name and price, so search engines have
 nothing to index and shoppers can't see what a piece is made of or how to wash
@@ -44,10 +47,28 @@ it.
 
 - `description`: a sentence or two on the piece (design, embroidery, fit).
   It also becomes the page's Google description and its product data.
-- `composition`: e.g. "100% algodão orgânico" / "100% organic cotton".
+- `composition`: e.g. "100% algodão orgânico" / "100% organic cotton" /
+  "100% algodón orgánico".
 - `care`: washing instructions.
 - The product page already shows each one as soon as it's filled in, and
   hides it while empty.
+
+## Free shipping over €100 (you said you'd handle this)
+
+The Delivery page promises free shipping for orders over €100 (mainland and
+islands), but checkout always charges €5.50. To make it real, change the rule
+in one place, `src/lib/shop.ts`: the checkout route, the cart total, the
+product-page note and the product data for Google all read the shipping cost
+from there. Or remove the "Grátis para encomendas acima de 100 €" lines from
+the Delivery page (`deliveryPage.shippingOptions.*.free` in the three locale
+files).
+
+## Islands delivery time
+
+The Delivery page says Madeira and the Azores "may take a few days longer
+than the mainland" because there was no real figure. Once you know the
+carrier's time, put it in `deliveryPage.shippingOptions.islands.duration` in
+the three locale files.
 
 ## Send size and colour to Stripe
 
