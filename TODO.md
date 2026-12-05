@@ -105,8 +105,8 @@ Already set up (5 Dec 2026): Stripe webhook `we_1UjJ2rCTQhRcTCnZJxieAZUj`
 ## Product composition
 
 Clothes (T-shirts, hoodies, sweats) say "100% algodão". Hats, the apron,
-the tote bag, the towel, the 3D pieces, handcraft and art have no
-composition yet; add it in `src/data/products.ts` if you want it shown.
+the tote bag, the towel, the 3D pieces, handcraft and art say "A confirmar"
+(placeholder): replace it in `src/data/products.ts` once known.
 
 ## Islands delivery time
 

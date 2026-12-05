@@ -7,9 +7,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cKCTQhRcTCnZEgjfaYAM",
     translations: {
-      en: { name: "3D Leaf Ashtray", description: "Black 3D-printed ashtray with a yellow leaf at its centre.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
-      pt: { name: "Cinzeiro Folha 3D", description: "Cinzeiro preto impresso em 3D, com uma folha amarela em destaque no centro.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
-      es: { name: "Cenicero Hoja 3D", description: "Cenicero negro impreso en 3D, con una hoja amarilla en el centro.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
+      en: { name: "3D Leaf Ashtray", description: "Black 3D-printed ashtray with a yellow leaf at its centre.", composition: "To be confirmed", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Cinzeiro Folha 3D", description: "Cinzeiro preto impresso em 3D, com uma folha amarela em destaque no centro.", composition: "A confirmar", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Cenicero Hoja 3D", description: "Cenicero negro impreso en 3D, con una hoja amarilla en el centro.", composition: "Por confirmar", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 10,
     categories: ["3dworks"],
@@ -23,9 +23,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cKCTQhRcTCnZbIwpmV1u",
     translations: {
-      en: { name: "3D Pentagram Ashtray", description: "Round black 3D-printed ashtray with a red pentagram inside.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
-      pt: { name: "Cinzeiro Pentagrama 3D", description: "Cinzeiro redondo preto impresso em 3D, com um pentagrama vermelho no fundo.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
-      es: { name: "Cenicero Pentagrama 3D", description: "Cenicero redondo negro impreso en 3D, con un pentagrama rojo en el fondo.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
+      en: { name: "3D Pentagram Ashtray", description: "Round black 3D-printed ashtray with a red pentagram inside.", composition: "To be confirmed", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Cinzeiro Pentagrama 3D", description: "Cinzeiro redondo preto impresso em 3D, com um pentagrama vermelho no fundo.", composition: "A confirmar", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Cenicero Pentagrama 3D", description: "Cenicero redondo negro impreso en 3D, con un pentagrama rojo en el fondo.", composition: "Por confirmar", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 13,
     categories: ["3dworks"],
@@ -39,9 +39,9 @@ export const products: Product[] = [
   {
     _id: "price_1RcpQdCTQhRcTCnZnYk8yxli",
     translations: {
-      en: { name: "3D Hex Case", description: "Grey 3D-printed case with a hexagon pattern and a yellow-and-grey lid. Fits in a pocket.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
-      pt: { name: "Caixa Hexagonal 3D", description: "Caixa cinzenta impressa em 3D, com padrão hexagonal e tampa amarela e cinzenta. Cabe no bolso.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
-      es: { name: "Caja Hexagonal 3D", description: "Caja gris impresa en 3D, con patrón hexagonal y tapa amarilla y gris. Cabe en el bolsillo.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
+      en: { name: "3D Hex Case", description: "Grey 3D-printed case with a hexagon pattern and a yellow-and-grey lid. Fits in a pocket.", composition: "To be confirmed", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Caixa Hexagonal 3D", description: "Caixa cinzenta impressa em 3D, com padrão hexagonal e tampa amarela e cinzenta. Cabe no bolso.", composition: "A confirmar", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Caja Hexagonal 3D", description: "Caja gris impresa en 3D, con patrón hexagonal y tapa amarilla y gris. Cabe en el bolsillo.", composition: "Por confirmar", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 15,
     categories: ["3dworks"],
@@ -55,9 +55,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cLCTQhRcTCnZGag54zzs",
     translations: {
-      en: { name: "3D Amp Pick Holder", description: "Pick holder shaped like a mini amp, 3D printed. Keeps your picks at hand, right by the guitar.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
-      pt: { name: "Suporte de Palhetas 3D", description: "Suporte de palhetas em forma de mini amplificador, impresso em 3D. As tuas palhetas sempre à mão, ao lado da guitarra.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
-      es: { name: "Soporte de Púas 3D", description: "Soporte para púas con forma de mini amplificador, impreso en 3D. Tus púas siempre a mano, junto a la guitarra.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
+      en: { name: "3D Amp Pick Holder", description: "Pick holder shaped like a mini amp, 3D printed. Keeps your picks at hand, right by the guitar.", composition: "To be confirmed", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Suporte de Palhetas 3D", description: "Suporte de palhetas em forma de mini amplificador, impresso em 3D. As tuas palhetas sempre à mão, ao lado da guitarra.", composition: "A confirmar", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Soporte de Púas 3D", description: "Soporte para púas con forma de mini amplificador, impreso en 3D. Tus púas siempre a mano, junto a la guitarra.", composition: "Por confirmar", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 10,
     categories: ["3dworks"],
@@ -71,9 +71,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cMCTQhRcTCnZrsyUGosz",
     translations: {
-      en: { name: "3D Frog Reco-Reco", description: "Frog-shaped guiro, 3D printed, with a stick: run it along the frog's back and hear it croak.", composition: "", care: "Wipe with a damp cloth. Not dishwasher safe." },
-      pt: { name: "Reco-Reco Sapo 3D", description: "Reco-reco em forma de sapo, impresso em 3D, com baqueta: passa-a pelas costas do sapo e ouve-o coaxar.", composition: "", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
-      es: { name: "Güiro Rana 3D", description: "Güiro con forma de rana, impreso en 3D, con baqueta: pásala por el lomo de la rana y escúchala croar.", composition: "", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
+      en: { name: "3D Frog Reco-Reco", description: "Frog-shaped guiro, 3D printed, with a stick: run it along the frog's back and hear it croak.", composition: "To be confirmed", care: "Wipe with a damp cloth. Not dishwasher safe." },
+      pt: { name: "Reco-Reco Sapo 3D", description: "Reco-reco em forma de sapo, impresso em 3D, com baqueta: passa-a pelas costas do sapo e ouve-o coaxar.", composition: "A confirmar", care: "Limpa com um pano húmido. Não vai à máquina de lavar loiça." },
+      es: { name: "Güiro Rana 3D", description: "Güiro con forma de rana, impreso en 3D, con baqueta: pásala por el lomo de la rana y escúchala croar.", composition: "Por confirmar", care: "Limpia con un paño húmedo. No apto para lavavajillas." },
     },
     price: 10,
     categories: ["3dworks"],
@@ -87,9 +87,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cNCTQhRcTCnZutnrWr17",
     translations: {
-      en: { name: "Montijo Apron", description: "Black apron with a colour image of Montijo and the words “Montijo, Portugal”. For cooking with hometown pride.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Avental Montijo", description: "Avental preto com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Para cozinhar com orgulho na terra.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Delantal Montijo", description: "Delantal negro con una imagen a color de Montijo y la firma «Montijo, Portugal». Para cocinar con orgullo de tu tierra.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Montijo Apron", description: "Black apron with a colour image of Montijo and the words “Montijo, Portugal”. For cooking with hometown pride.", composition: "To be confirmed", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Avental Montijo", description: "Avental preto com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Para cozinhar com orgulho na terra.", composition: "A confirmar", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Delantal Montijo", description: "Delantal negro con una imagen a color de Montijo y la firma «Montijo, Portugal». Para cocinar con orgullo de tu tierra.", composition: "Por confirmar", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 13,
     categories: ["accessories"],
@@ -103,9 +103,9 @@ export const products: Product[] = [
   {
     _id: "price_1RgOxCCTQhRcTCnZBUQuVBzN",
     translations: {
-      en: { name: "FM Cap", description: "Mesh-back cap with the FM logo embroidered on the front. In black, or black with a white mesh; you also pick the thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
-      pt: { name: "Boné FM", description: "Boné com rede atrás e o logótipo FM bordado à frente. Em preto ou preto com rede branca; escolhe também a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
-      es: { name: "Gorra FM", description: "Gorra con rejilla trasera y el logotipo FM bordado delante. En negro o negro con rejilla blanca; también eliges el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
+      en: { name: "FM Cap", description: "Mesh-back cap with the FM logo embroidered on the front. In black, or black with a white mesh; you also pick the thread colour.", composition: "To be confirmed", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Boné FM", description: "Boné com rede atrás e o logótipo FM bordado à frente. Em preto ou preto com rede branca; escolhe também a cor da linha.", composition: "A confirmar", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Gorra FM", description: "Gorra con rejilla trasera y el logotipo FM bordado delante. En negro o negro con rejilla blanca; también eliges el color del hilo.", composition: "Por confirmar", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 17,
     categories: ["hats"],
@@ -120,9 +120,9 @@ export const products: Product[] = [
   {
     _id: "price_1T3fFPCTQhRcTCnZ3aaI3igs",
     translations: {
-      en: { name: "MandalaKaos Baseline Panama Hat", description: "Bucket hat with “MandalaKaos · Freak Minimalism” embroidered on the side. In partnership with MandalaKaos. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
-      pt: { name: "Panamá MandalaKaos Baseline", description: "Chapéu panamá com «MandalaKaos · Freak Minimalism» bordado de lado. Em parceria com a MandalaKaos. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
-      es: { name: "Panamá MandalaKaos Baseline", description: "Sombrero de pescador con «MandalaKaos · Freak Minimalism» bordado en el lateral. En colaboración con MandalaKaos. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
+      en: { name: "MandalaKaos Baseline Panama Hat", description: "Bucket hat with “MandalaKaos · Freak Minimalism” embroidered on the side. In partnership with MandalaKaos. Made to order: pick the colour and thread colour.", composition: "To be confirmed", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Panamá MandalaKaos Baseline", description: "Chapéu panamá com «MandalaKaos · Freak Minimalism» bordado de lado. Em parceria com a MandalaKaos. Por encomenda: escolhe a cor e a cor da linha.", composition: "A confirmar", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Panamá MandalaKaos Baseline", description: "Sombrero de pescador con «MandalaKaos · Freak Minimalism» bordado en el lateral. En colaboración con MandalaKaos. Por encargo: elige el color y el color del hilo.", composition: "Por confirmar", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 18,
     categories: ["hats", "parcerias"],
@@ -138,9 +138,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cOCTQhRcTCnZE80dbic3",
     translations: {
-      en: { name: "MandalaKaos Panama Hat", description: "Bucket hat with a geometric icosahedron embroidered on the front. In partnership with MandalaKaos. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
-      pt: { name: "Panamá MandalaKaos", description: "Chapéu panamá com um icosaedro geométrico bordado à frente. Em parceria com a MandalaKaos. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
-      es: { name: "Panamá MandalaKaos", description: "Sombrero de pescador con un icosaedro geométrico bordado delante. En colaboración con MandalaKaos. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
+      en: { name: "MandalaKaos Panama Hat", description: "Bucket hat with a geometric icosahedron embroidered on the front. In partnership with MandalaKaos. Made to order: pick the colour and thread colour.", composition: "To be confirmed", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Panamá MandalaKaos", description: "Chapéu panamá com um icosaedro geométrico bordado à frente. Em parceria com a MandalaKaos. Por encomenda: escolhe a cor e a cor da linha.", composition: "A confirmar", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Panamá MandalaKaos", description: "Sombrero de pescador con un icosaedro geométrico bordado delante. En colaboración con MandalaKaos. Por encargo: elige el color y el color del hilo.", composition: "Por confirmar", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 18,
     categories: ["hats", "parcerias"],
@@ -156,9 +156,9 @@ export const products: Product[] = [
   {
     _id: "price_1T3f5kCTQhRcTCnZzgLMsVcW",
     translations: {
-      en: { name: "Pokemon Panama Hat", description: "Bucket hat with a Poké Ball embroidered on the front. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
-      pt: { name: "Panamá Pokemon", description: "Chapéu panamá com uma Poké Ball bordada à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
-      es: { name: "Panamá Pokemon", description: "Sombrero de pescador con una Poké Ball bordada delante. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
+      en: { name: "Pokemon Panama Hat", description: "Bucket hat with a Poké Ball embroidered on the front. Made to order: pick the colour and thread colour.", composition: "To be confirmed", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Panamá Pokemon", description: "Chapéu panamá com uma Poké Ball bordada à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "A confirmar", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Panamá Pokemon", description: "Sombrero de pescador con una Poké Ball bordada delante. Por encargo: elige el color y el color del hilo.", composition: "Por confirmar", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 17,
     categories: ["hats"],
@@ -174,9 +174,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cSCTQhRcTCnZVjwDl8cf",
     translations: {
-      en: { name: "FREAK Beanie", description: "Beanie with “FREAK” embroidered on a front patch. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
-      pt: { name: "Gorro FREAK", description: "Gorro com «FREAK» bordado num patch à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
-      es: { name: "Gorro FREAK", description: "Gorro con «FREAK» bordado en un parche delantero. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
+      en: { name: "FREAK Beanie", description: "Beanie with “FREAK” embroidered on a front patch. Made to order: pick the colour and thread colour.", composition: "To be confirmed", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Gorro FREAK", description: "Gorro com «FREAK» bordado num patch à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "A confirmar", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Gorro FREAK", description: "Gorro con «FREAK» bordado en un parche delantero. Por encargo: elige el color y el color del hilo.", composition: "Por confirmar", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 10,
     categories: ["hats"],
@@ -192,9 +192,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cSCTQhRcTCnZCtBPrhm5",
     translations: {
-      en: { name: "FREAK Goggles Beanie", description: "Beanie with a pair of goggles embroidered on a front patch. Made to order: pick the colour and thread colour.", composition: "", care: "Hand wash in cold water and let it air dry." },
-      pt: { name: "Gorro FREAK Goggles", description: "Gorro com uns óculos de aviador bordados num patch à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "", care: "Lava à mão em água fria e deixa secar ao ar." },
-      es: { name: "Gorro FREAK Goggles", description: "Gorro con unas gafas de aviador bordadas en un parche delantero. Por encargo: elige el color y el color del hilo.", composition: "", care: "Lava a mano en agua fría y deja secar al aire." },
+      en: { name: "FREAK Goggles Beanie", description: "Beanie with a pair of goggles embroidered on a front patch. Made to order: pick the colour and thread colour.", composition: "To be confirmed", care: "Hand wash in cold water and let it air dry." },
+      pt: { name: "Gorro FREAK Goggles", description: "Gorro com uns óculos de aviador bordados num patch à frente. Por encomenda: escolhe a cor e a cor da linha.", composition: "A confirmar", care: "Lava à mão em água fria e deixa secar ao ar." },
+      es: { name: "Gorro FREAK Goggles", description: "Gorro con unas gafas de aviador bordadas en un parche delantero. Por encargo: elige el color y el color del hilo.", composition: "Por confirmar", care: "Lava a mano en agua fría y deja secar al aire." },
     },
     price: 10,
     categories: ["hats"],
@@ -282,9 +282,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cXCTQhRcTCnZmCgzM7C7",
     translations: {
-      en: { name: "MandalaKaos Keychain", description: "Keychain on a dark green herringbone strap, with the FM logo embroidered in aqua and a metal ring. In partnership with MandalaKaos.", composition: "", care: "Wipe with a damp cloth." },
-      pt: { name: "Porta-Chaves MandalaKaos", description: "Porta-chaves em fita espinhada verde-escura, com o logótipo FM bordado a verde-água e argola de metal. Em parceria com a MandalaKaos.", composition: "", care: "Limpa com um pano húmido." },
-      es: { name: "Llavero MandalaKaos", description: "Llavero de cinta de espiga verde oscuro, con el logotipo FM bordado en verde agua y anilla de metal. En colaboración con MandalaKaos.", composition: "", care: "Limpia con un paño húmedo." },
+      en: { name: "MandalaKaos Keychain", description: "Keychain on a dark green herringbone strap, with the FM logo embroidered in aqua and a metal ring. In partnership with MandalaKaos.", composition: "To be confirmed", care: "Wipe with a damp cloth." },
+      pt: { name: "Porta-Chaves MandalaKaos", description: "Porta-chaves em fita espinhada verde-escura, com o logótipo FM bordado a verde-água e argola de metal. Em parceria com a MandalaKaos.", composition: "A confirmar", care: "Limpa com um pano húmido." },
+      es: { name: "Llavero MandalaKaos", description: "Llavero de cinta de espiga verde oscuro, con el logotipo FM bordado en verde agua y anilla de metal. En colaboración con MandalaKaos.", composition: "Por confirmar", care: "Limpia con un paño húmedo." },
     },
     price: 7.5,
     categories: ["accessories", "parcerias"],
@@ -352,9 +352,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cbCTQhRcTCnZMibfPIke",
     translations: {
-      en: { name: "MandalaKaos Towel", description: "Grey towel with a line-drawn snake and the Freak Minimalism logo. In partnership with MandalaKaos.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Toalha MandalaKaos", description: "Toalha cinzenta com uma serpente desenhada em linha e o logótipo Freak Minimalism. Em parceria com a MandalaKaos.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Toalla MandalaKaos", description: "Toalla gris con una serpiente dibujada en línea y el logotipo Freak Minimalism. En colaboración con MandalaKaos.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "MandalaKaos Towel", description: "Grey towel with a line-drawn snake and the Freak Minimalism logo. In partnership with MandalaKaos.", composition: "To be confirmed", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Toalha MandalaKaos", description: "Toalha cinzenta com uma serpente desenhada em linha e o logótipo Freak Minimalism. Em parceria com a MandalaKaos.", composition: "A confirmar", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Toalla MandalaKaos", description: "Toalla gris con una serpiente dibujada en línea y el logotipo Freak Minimalism. En colaboración con MandalaKaos.", composition: "Por confirmar", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 37,
     categories: ["accessories", "parcerias"],
@@ -534,9 +534,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpN8CTQhRcTCnZRFdNcLLf",
     translations: {
-      en: { name: "Montijo Tote Bag", description: "Black tote bag with a colour image of Montijo and the words “Montijo, Portugal”.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Tote Bag Montijo", description: "Saco de pano preto com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal».", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Tote bag Montijo", description: "Bolsa de tela negra con una imagen a color de Montijo y la firma «Montijo, Portugal».", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Montijo Tote Bag", description: "Black tote bag with a colour image of Montijo and the words “Montijo, Portugal”.", composition: "To be confirmed", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Tote Bag Montijo", description: "Saco de pano preto com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal».", composition: "A confirmar", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Tote bag Montijo", description: "Bolsa de tela negra con una imagen a color de Montijo y la firma «Montijo, Portugal».", composition: "Por confirmar", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 10,
     categories: ["accessories"],
@@ -550,9 +550,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpN9CTQhRcTCnZ5dLMtRT0",
     translations: {
-      en: { name: "Feather Earring", description: "Handmade earring with pink and white feathers and beads. One-off piece: there is only this one.", composition: "", care: "Keep away from water, perfume and creams. Store somewhere dry." },
-      pt: { name: "Brinco Pena", description: "Brinco feito à mão, com penas cor-de-rosa e brancas e contas. Peça única: só existe esta.", composition: "", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
-      es: { name: "Pendiente Pluma", description: "Pendiente hecho a mano, con plumas rosas y blancas y cuentas. Pieza única: solo existe esta.", composition: "", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
+      en: { name: "Feather Earring", description: "Handmade earring with pink and white feathers and beads. One-off piece: there is only this one.", composition: "To be confirmed", care: "Keep away from water, perfume and creams. Store somewhere dry." },
+      pt: { name: "Brinco Pena", description: "Brinco feito à mão, com penas cor-de-rosa e brancas e contas. Peça única: só existe esta.", composition: "A confirmar", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
+      es: { name: "Pendiente Pluma", description: "Pendiente hecho a mano, con plumas rosas y blancas y cuentas. Pieza única: solo existe esta.", composition: "Por confirmar", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
     },
     edition: "unique",
     price: 5,
@@ -567,9 +567,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpNACTQhRcTCnZggfFb7bX",
     translations: {
-      en: { name: "Medium Dreamcatcher", description: "Handmade dreamcatcher in purple and lilac, with tassels and a clip to hang it. One-off piece: there is only this one.", composition: "", care: "Dust gently with a dry cloth or a soft brush." },
-      pt: { name: "Espanta-Espíritos Médio", description: "Espanta-espíritos feito à mão, em roxo e lilás, com franjas e mosquetão para pendurar. Peça única: só existe esta.", composition: "", care: "Tira o pó com cuidado, com um pano seco ou um pincel macio." },
-      es: { name: "Atrapasueños Mediano", description: "Atrapasueños hecho a mano, en morado y lila, con flecos y mosquetón para colgar. Pieza única: solo existe esta.", composition: "", care: "Quita el polvo con cuidado, con un paño seco o un pincel suave." },
+      en: { name: "Medium Dreamcatcher", description: "Handmade dreamcatcher in purple and lilac, with tassels and a clip to hang it. One-off piece: there is only this one.", composition: "To be confirmed", care: "Dust gently with a dry cloth or a soft brush." },
+      pt: { name: "Espanta-Espíritos Médio", description: "Espanta-espíritos feito à mão, em roxo e lilás, com franjas e mosquetão para pendurar. Peça única: só existe esta.", composition: "A confirmar", care: "Tira o pó com cuidado, com um pano seco ou um pincel macio." },
+      es: { name: "Atrapasueños Mediano", description: "Atrapasueños hecho a mano, en morado y lila, con flecos y mosquetón para colgar. Pieza única: solo existe esta.", composition: "Por confirmar", care: "Quita el polvo con cuidado, con un paño seco o un pincel suave." },
     },
     edition: "unique",
     price: 10,
@@ -584,9 +584,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpNBCTQhRcTCnZZX0dcdRD",
     translations: {
-      en: { name: "Beaded Bracelet", description: "Handmade bracelet with purple and lilac beads on a cord. One-off piece: there is only this one.", composition: "", care: "Keep away from water, perfume and creams. Store somewhere dry." },
-      pt: { name: "Pulseira de Contas", description: "Pulseira feita à mão, com contas roxas e lilás num cordão. Peça única: só existe esta.", composition: "", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
-      es: { name: "Pulsera de Cuentas", description: "Pulsera hecha a mano, con cuentas moradas y lilas en un cordón. Pieza única: solo existe esta.", composition: "", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
+      en: { name: "Beaded Bracelet", description: "Handmade bracelet with purple and lilac beads on a cord. One-off piece: there is only this one.", composition: "To be confirmed", care: "Keep away from water, perfume and creams. Store somewhere dry." },
+      pt: { name: "Pulseira de Contas", description: "Pulseira feita à mão, com contas roxas e lilás num cordão. Peça única: só existe esta.", composition: "A confirmar", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
+      es: { name: "Pulsera de Cuentas", description: "Pulsera hecha a mano, con cuentas moradas y lilas en un cordón. Pieza única: solo existe esta.", composition: "Por confirmar", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
     },
     edition: "unique",
     price: 2.5,
@@ -601,9 +601,9 @@ export const products: Product[] = [
   {
     _id: "price_1UEpNDCTQhRcTCnZVzw3sfYC",
     translations: {
-      en: { name: "Painting “-”", description: "Abstract painting: geometric shapes in aqua, orange and black, with fluid swirls of purple and blue. One-off piece: there is only this one.", composition: "", care: "Hang away from direct sunlight and damp. Dust with a soft, dry cloth." },
-      pt: { name: "Pintura «-»", description: "Pintura abstrata: formas geométricas em verde-água, laranja e preto, com manchas fluidas em roxo e azul. Peça única: só existe esta.", composition: "", care: "Pendura longe da luz direta do sol e da humidade. Tira o pó com um pano seco e macio." },
-      es: { name: "Pintura «-»", description: "Pintura abstracta: formas geométricas en verde agua, naranja y negro, con manchas fluidas en morado y azul. Pieza única: solo existe esta.", composition: "", care: "Cuélgala lejos de la luz directa del sol y de la humedad. Quita el polvo con un paño seco y suave." },
+      en: { name: "Painting “-”", description: "Abstract painting: geometric shapes in aqua, orange and black, with fluid swirls of purple and blue. One-off piece: there is only this one.", composition: "To be confirmed", care: "Hang away from direct sunlight and damp. Dust with a soft, dry cloth." },
+      pt: { name: "Pintura «-»", description: "Pintura abstrata: formas geométricas em verde-água, laranja e preto, com manchas fluidas em roxo e azul. Peça única: só existe esta.", composition: "A confirmar", care: "Pendura longe da luz direta do sol e da humidade. Tira o pó com um pano seco e macio." },
+      es: { name: "Pintura «-»", description: "Pintura abstracta: formas geométricas en verde agua, naranja y negro, con manchas fluidas en morado y azul. Pieza única: solo existe esta.", composition: "Por confirmar", care: "Cuélgala lejos de la luz directa del sol y de la humedad. Quita el polvo con un paño seco y suave." },
     },
     edition: "unique",
     price: 90,
