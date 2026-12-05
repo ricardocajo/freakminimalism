@@ -5,6 +5,7 @@ import { isValidEmail } from '@/lib/email';
 import { isTestOnlyCart, shippingCentsFor, toCents } from '@/lib/shop';
 import { isUnique, isValidChoice } from '@/data/options';
 import type { Product } from '@/types/types';
+import { isSold, isUniqueId } from '@/lib/stock';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-08-27.basil',
@@ -124,6 +125,18 @@ export async function POST(request: Request) {
       }
     }
 
+    // One-off pieces: refuse any that has already sold, and keep the payment
+    // page open only 30 minutes (Stripe's minimum) so two buyers rarely overlap.
+    const uniqueInCart = Array.from(unitsPerProduct.keys()).filter(isUniqueId);
+    if (uniqueInCart.length > 0) {
+      const soldFlags = await Promise.all(uniqueInCart.map((id) => isSold(stripe, id)));
+      const sold = uniqueInCart.filter((_, i) => soldFlags[i]);
+      if (sold.length > 0) {
+        return NextResponse.json({ error: 'sold_out', ids: sold }, { status: 409 });
+      }
+    }
+    const expiry = uniqueInCart.length > 0 ? { expires_at: Math.floor(Date.now() / 1000) + 30 * 60 + 60 } : {};
+
     // Stripe gets one line per price; the colour/size/thread of each unit goes
     // in the session metadata and the payment description, where the shop sees it.
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = Array.from(unitsPerProduct, ([priceId, quantity]) => ({
@@ -204,6 +217,7 @@ export async function POST(request: Request) {
         line_items: lineItems,
         mode: 'payment',
         locale: stripeLocale,
+        ...expiry,
         ...promotion,
         ...(email ? { customer_email: email } : {}),
         billing_address_collection: 'required',

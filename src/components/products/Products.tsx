@@ -6,6 +6,8 @@ import { Product } from "@/types/types";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
+import { isUnique } from "@/data/options";
+import { useSoldOut } from "@/lib/useSoldOut";
 
 interface ProductsProps {
   products: Product[];
@@ -15,6 +17,7 @@ interface ProductsProps {
 export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
   const { t, i18n } = useTranslation();
   const language = resolveLang(i18n.language);
+  const sold = useSoldOut();
   const showCustomization =
     extraClassname.startsWith("category-") || extraClassname === "";
 
@@ -56,7 +59,7 @@ export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
         </div>
       )}
       <div className={gridClassname + " " + extraClassname}>
-        {products.map((product) => {
+        {products.filter((p) => !sold.has(p._id)).map((product) => {
           const name = product.translations[language].name;
           const hasDiscount = Boolean(product.discountPrice);
           const discountPct = hasDiscount
@@ -71,6 +74,11 @@ export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
               key={product._id}
               className="group relative flex flex-col justify-between border border-solid border-border-primary rounded-lg overflow-hidden bg-background-secondary transition-all duration-200 hover:border-[#3a3a3a] hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
             >
+              {isUnique(product) && (
+                <span className="absolute top-2 right-2 z-10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white bg-black/70 border border-white/30 rounded-full">
+                  {t("productDetails.uniquePiece")}
+                </span>
+              )}
               {hasDiscount && (
                 <span className="absolute top-2 left-2 z-10 inline-flex items-center justify-center px-2 py-0.5 text-xs font-semibold text-white bg-[#E53E3E] rounded-full shadow-md">
                   -{discountPct}%

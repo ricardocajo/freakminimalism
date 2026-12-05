@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { storefrontProducts as allProducts } from "@/data/products";
+import { useSoldOut } from "@/lib/useSoldOut";
 import { Product } from "@/types/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,11 +22,13 @@ const SearchContent = () => {
   const { t, i18n } = useTranslation("common");
   const language = resolveLang(i18n.language);
 
+  const sold = useSoldOut();
   const filteredProducts = useMemo<Product[]>(() => {
-    if (!query) return allProducts;
+    const available = allProducts.filter((p) => !sold.has(p._id));
+    if (!query) return available;
     const normalizedSearch = normalizeText(query.trim());
 
-    return allProducts.filter((product) => {
+    return available.filter((product) => {
       const en = normalizeText(product.translations.en.name);
       const pt = normalizeText(product.translations.pt.name);
       const es = normalizeText(product.translations.es.name);
@@ -34,7 +37,7 @@ const SearchContent = () => {
         [en, pt, es].some((n) => n.includes(normalizedSearch) || normalizedSearch.includes(n))
       );
     });
-  }, [query]);
+  }, [query, sold]);
 
   return (
     <section>

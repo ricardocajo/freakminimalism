@@ -111,7 +111,9 @@
     "thread": "hilo",
     "threadColor": "Color del hilo del bordado",
     "uniquePiece": "Pieza única",
-    "madeToOrder": "Hecho por encargo · envío en {{days}} días laborables"
+    "madeToOrder": "Hecho por encargo · envío en {{days}} días laborables",
+    "sold": "Vendida",
+    "soldNote": "Esta pieza única ya ha encontrado dueño. Mira otras piezas abajo."
   },
   "sizeGuidePage": {
     "title": "Guía de tallas",
@@ -187,7 +189,8 @@
     "invalid_promo": "Este código promocional no existe, ha caducado o no se aplica a este pedido.",
     "too_many_units": "Puedes comprar hasta 20 unidades de cada producto por pedido.",
     "invalid_item": "Un producto de tu carrito ya no está disponible. Quítalo e inténtalo de nuevo.",
-    "empty_cart": "Tu carrito está vacío."
+    "empty_cart": "Tu carrito está vacío.",
+    "sold_out": "Una pieza única de tu carrito se acaba de vender y se ha retirado. Revisa el carrito e inténtalo de nuevo."
   },
   "errorPage": {
     "title": "Algo ha salido mal",

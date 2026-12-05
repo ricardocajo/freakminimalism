@@ -3,7 +3,7 @@
 import { useCallback, useTransition } from "react";
 import { Loader } from "../common/Loader";
 import { toast } from "sonner";
-import { CartItem } from "@/contexts/CartContext";
+import { CartItem, useCart } from "@/contexts/CartContext";
 import { useTranslation } from "react-i18next";
 
 interface ButtonCheckoutProps {
@@ -21,6 +21,7 @@ const KNOWN_ERRORS = ["invalid_promo", "too_many_units", "invalid_item", "empty_
 export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCardUserId, disabled }: ButtonCheckoutProps) => {
   const [isPending, startTransition] = useTransition();
   const { t, i18n } = useTranslation();
+  const { removeFromCart } = useCart();
 
   const handleCheckout = useCallback(async () => {
     try {
@@ -30,7 +31,13 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
         body: JSON.stringify({ cartItems, promoCode, freakCardEmail, freakCardUserId, locale: i18n.language }),
       });
       if (!res.ok) {
-        const { error } = await res.json().catch(() => ({ error: undefined }));
+        const { error, ids } = await res.json().catch(() => ({ error: undefined, ids: undefined }));
+        if (error === "sold_out" && Array.isArray(ids)) {
+          // Someone else bought the one-off piece: take it out of this cart.
+          cartItems.filter((item) => ids.includes(item._id)).forEach(removeFromCart);
+          toast.error(t("checkoutErrors.sold_out"));
+          return;
+        }
         if (KNOWN_ERRORS.includes(error)) {
           toast.error(t(`checkoutErrors.${error}`));
           return;
@@ -46,7 +53,7 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
       console.error("Error creating checkout session:", error);
       toast.error(t("cartPage.checkoutError"));
     }
-  }, [cartItems, promoCode, freakCardEmail, freakCardUserId, t, i18n.language]);
+  }, [cartItems, promoCode, freakCardEmail, freakCardUserId, removeFromCart, t, i18n.language]);
 
   return (
     <button

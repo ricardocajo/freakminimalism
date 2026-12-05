@@ -111,7 +111,9 @@
     "thread": "linha",
     "threadColor": "Cor da linha do bordado",
     "uniquePiece": "Peça única",
-    "madeToOrder": "Feito por encomenda · envio em {{days}} dias úteis"
+    "madeToOrder": "Feito por encomenda · envio em {{days}} dias úteis",
+    "sold": "Vendida",
+    "soldNote": "Esta peça única já encontrou dono. Vê outras peças em baixo."
   },
   "sizeGuidePage": {
     "title": "Guia de tamanhos",
@@ -187,7 +189,8 @@
     "invalid_promo": "Este código promocional não existe, expirou ou não se aplica a esta encomenda.",
     "too_many_units": "Podes comprar até 20 unidades de cada produto por encomenda.",
     "invalid_item": "Um produto do teu carrinho já não está disponível. Remove-o e tenta novamente.",
-    "empty_cart": "O teu carrinho está vazio."
+    "empty_cart": "O teu carrinho está vazio.",
+    "sold_out": "Uma peça única do teu carrinho acabou de ser vendida e foi retirada. Revê o carrinho e tenta novamente."
   },
   "errorPage": {
     "title": "Algo correu mal",

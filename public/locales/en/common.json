@@ -111,7 +111,9 @@
     "thread": "thread",
     "threadColor": "Embroidery thread colour",
     "uniquePiece": "One of a kind",
-    "madeToOrder": "Made to order · ships in {{days}} working days"
+    "madeToOrder": "Made to order · ships in {{days}} working days",
+    "sold": "Sold",
+    "soldNote": "This one-of-a-kind piece has found its owner. See other pieces below."
   },
   "sizeGuidePage": {
     "title": "Size guide",
@@ -187,7 +189,8 @@
     "invalid_promo": "This promo code doesn't exist, has expired or doesn't apply to this order.",
     "too_many_units": "You can buy up to 20 units of each product per order.",
     "invalid_item": "A product in your cart is no longer available. Remove it and try again.",
-    "empty_cart": "Your cart is empty."
+    "empty_cart": "Your cart is empty.",
+    "sold_out": "A one-of-a-kind piece in your cart has just sold and was removed. Check your cart and try again."
   },
   "errorPage": {
     "title": "Something went wrong",

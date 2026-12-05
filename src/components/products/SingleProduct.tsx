@@ -14,6 +14,7 @@ import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
+import { useSoldOut } from "@/lib/useSoldOut";
 import { colorName, isUnique, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
 
 interface SingleProductProps {
@@ -29,6 +30,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
   const language = resolveLang(i18n.language);
   const options = productOptions(product);
   const unique = isUnique(product);
+  const sold = useSoldOut().has(product._id);
   const [selectedColor, setSelectedColor] = useState<string | null>(only(options.colors)?.id ?? null);
   const [selectedSize, setSelectedSize] = useState<string | null>(only(options.sizes));
   const [selectedThread, setSelectedThread] = useState<string | null>(only(options.threadColors)?.id ?? null);
@@ -65,7 +67,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
             <div className="flex flex-col justify-between gap-3 p-5 border-b border-solid border-border-primary">
               {unique ? (
                 <span className="self-start px-2 py-0.5 text-xs font-semibold tracking-wide uppercase border rounded-full border-white/40">
-                  {t("productDetails.uniquePiece")}
+                  {sold ? t("productDetails.sold") : t("productDetails.uniquePiece")}
                 </span>
               ) : null}
               <h1 className="text-3xl font-bold">
@@ -127,6 +129,9 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
               ) : null}
             </div>
             <div className="border-t border-solid border-border-primary">
+              {sold ? (
+                <p className="p-5 text-sm text-center text-[#A1A1A1]">{t("productDetails.soldNote")}</p>
+              ) : (
               <AddToCart
                 product={product}
                 options={options}
@@ -134,6 +139,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                 selectedSize={selectedSize}
                 selectedThread={selectedThread}
               />
+              )}
             </div>
           </div>
           <div className="w-full" data-orientation="vertical">
