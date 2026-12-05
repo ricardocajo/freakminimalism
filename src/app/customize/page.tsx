@@ -157,8 +157,11 @@ export default function CustomizePage() {
   };
 
   // Choices -------------------------------------------------------------------
+  // Coming back from patches (up to 1000 for a quote), keep the quantity within the garment limit.
+  const clampForGarments = () => setQuantity((q) => Math.min(q, MAX_CUSTOM_GARMENTS));
   const chooseCategory = (c: Category) => {
     setFlow("garment");
+    clampForGarments();
     setCategory(c);
     if (c.subcategories.length === 1) chooseModel(c, c.subcategories[0]);
     requestAnimationFrame(() => modelsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -173,6 +176,7 @@ export default function CustomizePage() {
     setCategory(c);
     setSub(s);
     setFlow("garment");
+    clampForGarments();
     setStep(1);
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
