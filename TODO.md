@@ -104,11 +104,9 @@ Already set up (5 Dec 2026): Stripe webhook `we_1UjJ2rCTQhRcTCnZJxieAZUj`
 
 ## Product composition
 
-Descriptions and care instructions are written (5 Dec 2026, from the photos;
-correct anything that's off in `src/data/products.ts`). `composition` is
-still empty for every product, because the fabric can't be seen in a photo:
-fill it in (e.g. "100% algodão" / "100% cotton" / "100% algodón") from the
-supplier's labels. The product page shows it as soon as it's filled in.
+Clothes (T-shirts, hoodies, sweats) say "100% algodão". Hats, the apron,
+the tote bag, the towel, the 3D pieces, handcraft and art have no
+composition yet; add it in `src/data/products.ts` if you want it shown.
 
 ## Islands delivery time
 

@@ -210,9 +210,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cTCTQhRcTCnZIjUQ6TD7",
     translations: {
-      en: { name: "Velhote Hoodie", description: "Hoodie with the Velhote (the old timer) embroidered on the chest: striped cap, bushy moustache and plenty of attitude. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Hoodie Velhote", description: "Hoodie com o Velhote bordado no peito: boné às riscas, bigode farfalhudo e muita pinta. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Velhote", description: "Sudadera con capucha con el Velhote (el abuelo) bordado en el pecho: gorra de rayas, bigote poblado y mucho estilo. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Velhote Hoodie", description: "Hoodie with the Velhote (the old timer) embroidered on the chest: striped cap, bushy moustache and plenty of attitude. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Velhote", description: "Hoodie com o Velhote bordado no peito: boné às riscas, bigode farfalhudo e muita pinta. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Velhote", description: "Sudadera con capucha con el Velhote (el abuelo) bordado en el pecho: gorra de rayas, bigote poblado y mucho estilo. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["man"],
@@ -228,9 +228,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cUCTQhRcTCnZEfqP16OD",
     translations: {
-      en: { name: "Fading Smile Hoodie", description: "Hoodie with a melting red smiley, green eyes and golden stars, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Hoodie Fading Smile", description: "Hoodie com um smile vermelho a derreter, de olhos verdes e estrelas douradas, bordado à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Fading Smile", description: "Sudadera con capucha con una cara sonriente roja que se derrite, ojos verdes y estrellas doradas, bordada delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Fading Smile Hoodie", description: "Hoodie with a melting red smiley, green eyes and golden stars, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Fading Smile", description: "Hoodie com um smile vermelho a derreter, de olhos verdes e estrelas douradas, bordado à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Fading Smile", description: "Sudadera con capucha con una cara sonriente roja que se derrite, ojos verdes y estrellas doradas, bordada delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["man"],
@@ -246,9 +246,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cVCTQhRcTCnZwUEPhkTk",
     translations: {
-      en: { name: "Nami Hoodie", description: "Hoodie with Nami embroidered small on the chest, a subtle detail. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Hoodie Nami", description: "Hoodie com a Nami bordada em pequeno no peito, num detalhe discreto. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Nami", description: "Sudadera con capucha con Nami bordada en pequeño en el pecho, un detalle discreto. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Nami Hoodie", description: "Hoodie with Nami embroidered small on the chest, a subtle detail. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Nami", description: "Hoodie com a Nami bordada em pequeno no peito, num detalhe discreto. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Nami", description: "Sudadera con capucha con Nami bordada en pequeño en el pecho, un detalle discreto. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["woman"],
@@ -264,9 +264,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cWCTQhRcTCnZH9ldnB14",
     translations: {
-      en: { name: "Sun & Moon Hoodie", description: "Hoodie with a sun and moon face in gold and cream, embroidered on the chest. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Hoodie Sol e Lua", description: "Hoodie com um sol e uma lua de rosto, em dourado e creme, bordados no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Sol y Luna", description: "Sudadera con capucha con un sol y una luna con rostro, en dorado y crema, bordados en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Sun & Moon Hoodie", description: "Hoodie with a sun and moon face in gold and cream, embroidered on the chest. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Sol e Lua", description: "Hoodie com um sol e uma lua de rosto, em dourado e creme, bordados no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Sol y Luna", description: "Sudadera con capucha con un sol y una luna con rostro, en dorado y crema, bordados en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["woman"],
@@ -298,9 +298,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cYCTQhRcTCnZR6BYtDcJ",
     translations: {
-      en: { name: "Courage Dog Sweatshirt 1", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, looking as scared as ever. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Sweat Courage Dog 1", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, com o ar assustado de sempre. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Courage Dog 1", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, con su cara de susto de siempre. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Courage Dog Sweatshirt 1", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, looking as scared as ever. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Sweat Courage Dog 1", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, com o ar assustado de sempre. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Courage Dog 1", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, con su cara de susto de siempre. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 45,
     categories: ["man"],
@@ -316,9 +316,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cZCTQhRcTCnZETSOCvlK",
     translations: {
-      en: { name: "Courage Dog Sweatshirt 2", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, running off with red eyes. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Sweat Courage Dog 2", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, a fugir de olhos vermelhos. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Courage Dog 2", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, huyendo con los ojos rojos. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Courage Dog Sweatshirt 2", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, running off with red eyes. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Sweat Courage Dog 2", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, a fugir de olhos vermelhos. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Courage Dog 2", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, huyendo con los ojos rojos. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 45,
     categories: ["man"],
@@ -334,9 +334,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9caCTQhRcTCnZBAcIq67E",
     translations: {
-      en: { name: "Wonder Woman Hoodie", description: "Hoodie with the Wonder Woman emblem embroidered large on the front, in red, gold and blue. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Hoodie Wonder Woman", description: "Hoodie com o emblema da Wonder Woman bordado em grande à frente, a vermelho, dourado e azul. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Wonder Woman", description: "Sudadera con capucha con el emblema de Wonder Woman bordado en grande delante, en rojo, dorado y azul. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Wonder Woman Hoodie", description: "Hoodie with the Wonder Woman emblem embroidered large on the front, in red, gold and blue. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "Hoodie Wonder Woman", description: "Hoodie com o emblema da Wonder Woman bordado em grande à frente, a vermelho, dourado e azul. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Sudadera Wonder Woman", description: "Sudadera con capucha con el emblema de Wonder Woman bordado en grande delante, en rojo, dorado y azul. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 36,
     categories: ["woman"],
@@ -370,9 +370,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9ccCTQhRcTCnZdDqQi6qD",
     translations: {
-      en: { name: "Freedom T-Shirt", description: "T-shirt with a black and pink outline butterfly and the word “Freedom” embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Freedom", description: "T-shirt com uma borboleta em traço preto e cor-de-rosa e a palavra «Freedom» bordadas à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Freedom", description: "Camiseta con una mariposa en trazo negro y rosa y la palabra «Freedom» bordadas delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Freedom T-Shirt", description: "T-shirt with a black and pink outline butterfly and the word “Freedom” embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Freedom", description: "T-shirt com uma borboleta em traço preto e cor-de-rosa e a palavra «Freedom» bordadas à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Freedom", description: "Camiseta con una mariposa en trazo negro y rosa y la palabra «Freedom» bordadas delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -388,9 +388,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cdCTQhRcTCnZ28vj3v8U",
     translations: {
-      en: { name: "F.T.C. T-Shirt", description: "T-shirt with “F.T.C.” embroidered in pink across the chest. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt F.T.C.", description: "T-shirt com «F.T.C.» bordado a cor-de-rosa no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta F.T.C.", description: "Camiseta con «F.T.C.» bordado en rosa en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "F.T.C. T-Shirt", description: "T-shirt with “F.T.C.” embroidered in pink across the chest. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt F.T.C.", description: "T-shirt com «F.T.C.» bordado a cor-de-rosa no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta F.T.C.", description: "Camiseta con «F.T.C.» bordado en rosa en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -406,9 +406,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9ceCTQhRcTCnZ9T6KYVZx",
     translations: {
-      en: { name: "Japan Mask T-Shirt", description: "T-shirt with a Japanese fox mask (kitsune) in white and pink, and a katana, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Máscara Japonesa", description: "T-shirt com uma máscara japonesa de raposa (kitsune), em branco e cor-de-rosa, e uma katana, bordadas à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Máscara Japonesa", description: "Camiseta con una máscara japonesa de zorro (kitsune), en blanco y rosa, y una katana, bordadas delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Japan Mask T-Shirt", description: "T-shirt with a Japanese fox mask (kitsune) in white and pink, and a katana, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Máscara Japonesa", description: "T-shirt com uma máscara japonesa de raposa (kitsune), em branco e cor-de-rosa, e uma katana, bordadas à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Máscara Japonesa", description: "Camiseta con una máscara japonesa de zorro (kitsune), en blanco y rosa, y una katana, bordadas delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -424,9 +424,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cfCTQhRcTCnZx8GPMNeV",
     translations: {
-      en: { name: "Minnie T-Shirt", description: "Kids' T-shirt with Minnie surrounded by hearts, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Minnie", description: "T-shirt de criança com a Minnie rodeada de corações, bordada à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Minnie", description: "Camiseta infantil con Minnie rodeada de corazones, bordada delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Minnie T-Shirt", description: "Kids' T-shirt with Minnie surrounded by hearts, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Minnie", description: "T-shirt de criança com a Minnie rodeada de corações, bordada à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Minnie", description: "Camiseta infantil con Minnie rodeada de corazones, bordada delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["kids"],
@@ -442,9 +442,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cgCTQhRcTCnZLmmTunvo",
     translations: {
-      en: { name: "Montijo T-Shirt", description: "T-shirt with a colour image of Montijo and the words “Montijo, Portugal”. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Montijo", description: "T-shirt com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Montijo", description: "Camiseta con una imagen a color de Montijo y la firma «Montijo, Portugal». Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Montijo T-Shirt", description: "T-shirt with a colour image of Montijo and the words “Montijo, Portugal”. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Montijo", description: "T-shirt com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Montijo", description: "Camiseta con una imagen a color de Montijo y la firma «Montijo, Portugal». Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -462,9 +462,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9chCTQhRcTCnZx5boo6ol",
     translations: {
-      en: { name: "Nezuko T-Shirt", description: "T-shirt with Nezuko's face, pink eyes and bamboo muzzle, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Nezuko", description: "T-shirt com o rosto da Nezuko, de olhos cor-de-rosa e bambu na boca, bordado à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Nezuko", description: "Camiseta con el rostro de Nezuko, ojos rosas y bambú en la boca, bordado delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Nezuko T-Shirt", description: "T-shirt with Nezuko's face, pink eyes and bamboo muzzle, embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Nezuko", description: "T-shirt com o rosto da Nezuko, de olhos cor-de-rosa e bambu na boca, bordado à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Nezuko", description: "Camiseta con el rostro de Nezuko, ojos rosas y bambú en la boca, bordado delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
@@ -480,9 +480,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9chCTQhRcTCnZy8A3QWyX",
     translations: {
-      en: { name: "Solo Leveling T-Shirt", description: "T-shirt with the chilling grin from Solo Leveling, in shades of blue, on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Solo Leveling", description: "T-shirt com o sorriso arrepiante de Solo Leveling, em tons de azul, à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Solo Leveling", description: "Camiseta con la sonrisa escalofriante de Solo Leveling, en tonos azules, delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Solo Leveling T-Shirt", description: "T-shirt with the chilling grin from Solo Leveling, in shades of blue, on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Solo Leveling", description: "T-shirt com o sorriso arrepiante de Solo Leveling, em tons de azul, à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Solo Leveling", description: "Camiseta con la sonrisa escalofriante de Solo Leveling, en tonos azules, delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -498,9 +498,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9ciCTQhRcTCnZ4MyQ9c92",
     translations: {
-      en: { name: "Substance Abuser T-Shirt", description: "T-shirt with “Substance Abuser” embroidered in white across the chest. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Substance Abuser", description: "T-shirt com «Substance Abuser» bordado a branco no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Substance Abuser", description: "Camiseta con «Substance Abuser» bordado en blanco en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Substance Abuser T-Shirt", description: "T-shirt with “Substance Abuser” embroidered in white across the chest. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Substance Abuser", description: "T-shirt com «Substance Abuser» bordado a branco no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Substance Abuser", description: "Camiseta con «Substance Abuser» bordado en blanco en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["man"],
@@ -516,9 +516,9 @@ export const products: Product[] = [
   {
     _id: "price_1UA9cjCTQhRcTCnZXAlqZZLt",
     translations: {
-      en: { name: "Sunflower T-Shirt", description: "T-shirt with a golden sunflower and pink flowers embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Girassol", description: "T-shirt com um girassol dourado e flores cor-de-rosa bordados à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Girasol", description: "Camiseta con un girasol dorado y flores rosas bordados delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
+      en: { name: "Sunflower T-Shirt", description: "T-shirt with a golden sunflower and pink flowers embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
+      pt: { name: "T-Shirt Girassol", description: "T-shirt com um girassol dourado e flores cor-de-rosa bordados à frente. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
+      es: { name: "Camiseta Girasol", description: "Camiseta con un girasol dorado y flores rosas bordados delante. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
     price: 17,
     categories: ["woman"],
