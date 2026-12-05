@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { storefrontProducts as allProducts } from "@/data/products";
 import { useSoldOut } from "@/lib/useSoldOut";
+import { CustomizeBanner } from "@/components/common/CustomizeBanner";
 import { Product } from "@/types/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,20 +43,7 @@ const SearchContent = () => {
   return (
     <section>
       <div className="flex flex-col gap-6 mt-4">
-        <div className="flex items-center justify-center">
-          <div className="flex flex-col items-center text-center">
-            <span className="text-sm text-[#A1A1A1]">{t("products.customizeMessage")}</span>
-            <Link
-              href="/customize"
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium bg-gradient-to-r from-[#00B4DB] to-[#0083B0] text-white rounded-full hover:from-[#00A1CE] hover:to-[#007195] transition-all"
-            >
-              {t("products.customizeButton")}
-              <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </Link>
-          </div>
-        </div>
+        <CustomizeBanner />
         <div className="container mx-auto">
           <h1 className="text-3xl font-bold mb-8 glow-title">{t("search.results")}</h1>
           <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-3.5 sm:gap-y-9 sm:grid-cols-auto-fill-250">

@@ -272,5 +272,16 @@
   },
   "sizes": {
     "Tamanho Único": "Tamanho único"
+  },
+  "customizeBanner": {
+    "eyebrow": "Personalizar",
+    "mobileTitle": "Bordamos o teu design",
+    "title": "Cria uma peça com o teu design",
+    "subtitle": "Escolhe a peça, a cor e o tamanho, envia-nos a tua imagem e nós bordamos para ti.",
+    "step1": "Escolhe a peça",
+    "step2": "Envia o teu design",
+    "step3": "Recebe em casa",
+    "cta": "Começar",
+    "imageAlt": "Hoodie preto com sol e lua bordados"
   }
 }

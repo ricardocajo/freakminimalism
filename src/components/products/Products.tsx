@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CustomizeBanner } from "@/components/common/CustomizeBanner";
 import { Images } from "./Images";
 import { Product } from "@/types/types";
 import { useTranslation } from "react-i18next";
@@ -33,31 +34,7 @@ export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
 
   return (
     <div className="flex flex-col gap-6 mt-4">
-      {showCustomization && (
-        <div className="flex items-center justify-center">
-          <div className="flex flex-col items-center text-center">
-            <Link
-              href="/customize"
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium bg-gradient-to-r from-[#00B4DB] to-[#0083B0] text-white rounded-full hover:from-[#00A1CE] hover:to-[#007195] transition-all"
-            >
-              {t("products.customizeButton")}
-              <svg
-                className="w-2.5 h-2.5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      )}
+      {showCustomization && <CustomizeBanner />}
       <div className={gridClassname + " " + extraClassname}>
         {products.filter((p) => !sold.has(p._id)).map((product) => {
           const name = product.translations[language].name;

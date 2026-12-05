@@ -302,5 +302,16 @@
   },
   "sizes": {
     "Tamanho Único": "One size"
+  },
+  "customizeBanner": {
+    "eyebrow": "Customise",
+    "mobileTitle": "We embroider your design",
+    "title": "Make a piece with your own design",
+    "subtitle": "Pick the piece, colour and size, send us your image and we'll embroider it for you.",
+    "step1": "Pick the piece",
+    "step2": "Send your design",
+    "step3": "Get it delivered",
+    "cta": "Start",
+    "imageAlt": "Black hoodie with an embroidered sun and moon"
   }
 }

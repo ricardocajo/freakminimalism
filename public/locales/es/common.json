@@ -302,5 +302,16 @@
   },
   "sizes": {
     "Tamanho Único": "Talla única"
+  },
+  "customizeBanner": {
+    "eyebrow": "Personalizar",
+    "mobileTitle": "Bordamos tu diseño",
+    "title": "Crea una pieza con tu diseño",
+    "subtitle": "Elige la pieza, el color y la talla, envíanos tu imagen y la bordamos para ti.",
+    "step1": "Elige la pieza",
+    "step2": "Envía tu diseño",
+    "step3": "Recíbela en casa",
+    "cta": "Empezar",
+    "imageAlt": "Sudadera negra con sol y luna bordados"
   }
 }
