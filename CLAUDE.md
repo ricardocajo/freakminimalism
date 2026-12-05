@@ -8,6 +8,21 @@ At the start of every conversation, always activate the Serena project by callin
 
 ---
 
+## Working safely (read first)
+
+The person you work with may not be a software engineer, so the engineering judgement is yours. The full rules are in `../FREAK-CLIENTE/CLAUDE.md` and apply here too. In short:
+- **Explain first, in plain words.** Ask and wait for an explicit "yes" before anything live or hard to undo:
+  - pushing to `main` (it deploys the shop);
+  - any Stripe change (live mode, real money);
+  - SQL or settings on Supabase;
+  - Vercel environment variables;
+  - deleting anything.
+- **Secrets never go in tracked files, commits or replies.** They live only in `.env.local`, Vercel env vars or Supabase secrets. If one leaks, tell the owner and rotate it. The Supabase anon key is public; the secret/service_role key must never reach Vercel or browser code.
+- **Never trust the browser.** Prices, discounts, shipping, member plan and stock are decided in the checkout route (`src/app/api/stripe/checkout_sessions/route.ts`), never from what the cart sends.
+- **Never turn off a protection to make something work.** That includes CSP, webhook signature checks, server-side validation and RLS.
+- **Test what you changed and say how.** Keep this file and `TODO.md` true in the same commit.
+- **FREAK CARD work** (points, member plans, the cart's member login) follows `../FREAK-CLIENTE/docs/FREAK-CARD-PLAN.md`.
+
 ## Project Overview
 
 **Freak Minimalism** is a Portuguese minimalist clothing/accessories brand. The site is a Next.js e-commerce storefront hosted on Vercel's free tier. It uses Stripe Checkout for payments — there is no database, no user auth, and no CMS. All product data lives in a static TypeScript file.
