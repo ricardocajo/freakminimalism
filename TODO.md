@@ -81,19 +81,18 @@ Live tests once prices are in:
 
 The code is live but dormant: nothing is a one-off until a product has
 `edition: "unique"` (comes from the "Products" tab of
-`docs/catalogue-data.xlsx`). Before tagging the first one:
+`docs/catalogue-data.xlsx`).
 
-1. Stripe dashboard → Developers → Webhooks → **Add endpoint**:
-   `https://www.freak-minimalism.com/api/stripe/webhook`, event
-   **checkout.session.completed** only. (This is a second endpoint; leave the
-   FREAK CARD one as it is.)
-2. Copy its signing secret (`whsec_…`) into Vercel → Settings → Environment
-   Variables as `STRIPE_WEBHOOK_SECRET` (Production), then redeploy.
-3. Test: buy a unique piece → its Stripe Product becomes archived, the piece
+Already set up (5 Dec 2026): Stripe webhook `we_1UjJ2rCTQhRcTCnZJxieAZUj`
+→ `https://www.freak-minimalism.com/api/stripe/webhook`
+(checkout.session.completed), and `STRIPE_WEBHOOK_SECRET` on Vercel
+(Production). Signed events are accepted on the live site.
+
+1. Test: buy a unique piece → its Stripe Product becomes archived, the piece
    disappears from the grid within a minute and its page says "Vendida".
-4. To put a piece back on sale (cancelled order):
+2. To put a piece back on sale (cancelled order):
    `node --env-file-if-exists=.env.local scripts/stripe-restock.mjs <priceId>`.
-5. If two people pay for the same piece at once, the second payment gets
+3. If two people pay for the same piece at once, the second payment gets
    `oversold` in its metadata (and a log line in Vercel): refund it from the
    Stripe dashboard.
 
