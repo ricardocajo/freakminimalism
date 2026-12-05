@@ -4,6 +4,9 @@ import { createContext, useContext, useMemo, useSyncExternalStore } from "react"
 import { type CartItem } from "@/types/types";
 import { products } from "@/data/products";
 import { isUnique, isValidChoice } from "@/data/options";
+import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom } from "@/app/customize/pricing";
+import { validateCustomSpec } from "@/app/customize/validate";
+import { customName } from "@/app/customize/describe";
 import { toast } from "sonner";
 
 export type { CartItem };
@@ -13,7 +16,7 @@ interface CartContextType {
   totalItems: number;
   total: number;
   /** Returns false when the product is already at MAX_PER_PRODUCT. */
-  addToCart: (item: CartItem) => boolean;
+  addToCart: (item: CartItem, quantity?: number) => boolean;
   removeFromCart: (item: CartItem) => void;
   decrementQuantity: (item: CartItem) => void;
   emptyCart: () => void;
@@ -33,7 +36,10 @@ export const unitsOfProduct = (cart: CartItem[], productId: string) =>
   cart.reduce((n, item) => (item._id === productId ? n + item.quantity : n), 0);
 
 /** A one-off piece can be bought once; anything else up to MAX_PER_PRODUCT. */
-export const maxUnitsOf = (productId: string) => {
+export const isCustomId = (id: string) => id.startsWith("custom:");
+
+export const maxUnitsOf = (productId: string, item?: CartItem) => {
+  if (isCustomId(productId)) return item?.custom?.kind === "patch" ? MAX_PATCHES : MAX_CUSTOM_GARMENTS;
   const product = productById.get(productId);
   return product && isUnique(product) ? 1 : MAX_PER_PRODUCT;
 };
@@ -46,7 +52,29 @@ const sameVariant = (a: CartItem, b: CartItem) =>
 // user who edited their localStorage to set price=0 sees the canonical price.
 const productById = new Map(products.map((p) => [p._id, p]));
 
+// Customised pieces: the spec is re-checked and the price recomputed, the
+// same way catalogue prices are re-read from products.ts.
+function reconcileCustom(item: CartItem): CartItem | null {
+  const spec = validateCustomSpec(item.custom, { requireDesigns: true });
+  if (!spec) return null;
+  const max = maxUnitsOf(item._id, item);
+  const qty = Math.max(1, Math.min(max, Number.isInteger(item.quantity) ? item.quantity : 1));
+  const price = priceCustom(spec, qty);
+  if (!price) return null;
+  return {
+    _id: item._id,
+    name: customName(spec),
+    price: price.unitCents / 100,
+    color: spec.kind === "garment" ? spec.color : "",
+    size: spec.kind === "garment" ? spec.size : `${spec.widthMm} × ${spec.heightMm} mm`,
+    image: typeof item.image === "string" && item.image.startsWith("/images/") ? item.image : "/images/customize-banner.webp",
+    quantity: qty,
+    custom: spec,
+  };
+}
+
 function reconcile(item: CartItem): CartItem | null {
+  if (isCustomId(item._id)) return reconcileCustom(item);
   const product = productById.get(item._id);
   if (!product) return null; // discarded: product no longer exists in catalog
   // Discarded too when the colour/size/thread is no longer offered (the
@@ -129,8 +157,10 @@ const subscribe = (onChange: () => void) => {
 
 const setCart = (update: (prev: CartItem[]) => CartItem[]) => {
   const prev = getSnapshot();
-  const items = update(prev);
-  if (items === prev) return;
+  const updated = update(prev);
+  if (updated === prev) return;
+  // Patch prices depend on the quantity: re-price customised lines on change.
+  const items = updated.map((i) => (isCustomId(i._id) ? reconcileCustom(i) ?? i : i));
   const raw = JSON.stringify({ v: CART_SCHEMA_VERSION, items });
   try {
     window.localStorage.setItem(CART_STORAGE_KEY, raw);
@@ -154,12 +184,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const cart = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
-  const addToCart = (item: CartItem) => {
+  const addToCart = (item: CartItem, quantity = 1) => {
     // Reconcile the incoming item against the catalog so a tampered call to
     // addToCart can't slip a fake price/name into the rendered cart.
     const reconciled = reconcile(item);
     if (!reconciled) return false;
-    const max = maxUnitsOf(reconciled._id);
+    const max = maxUnitsOf(reconciled._id, reconciled);
     if (unitsOfProduct(cart, reconciled._id) >= max) return false;
     setCart((prev) => {
       // Re-checked against the latest state in case of rapid repeated clicks.
@@ -168,11 +198,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (existing) {
         return prev.map((cartItem) =>
           sameVariant(cartItem, reconciled)
-            ? { ...cartItem, quantity: Math.min(max, cartItem.quantity + 1) }
+            ? { ...cartItem, quantity: Math.min(max, cartItem.quantity + quantity) }
             : cartItem,
         );
       }
-      return [...prev, { ...reconciled, quantity: 1 }];
+      return [...prev, { ...reconciled, quantity: Math.max(1, Math.min(max, quantity)) }];
     });
     return true;
   };

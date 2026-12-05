@@ -2,7 +2,9 @@ const isDev = process.env.NODE_ENV !== "production";
 
 // Content-Security-Policy. The site loads nothing from other domains (Stripe
 // is a full-page redirect, Vercel Analytics is served from /_vercel on this
-// domain), so everything is 'self'.
+// domain), so everything is 'self' — except connect-src, which also allows the
+// FREAK CARD Supabase project: Personalizar uploads designs there
+// (src/lib/designUploads.ts).
 // 'unsafe-inline' scripts: Next inlines its page data in <script> tags; the
 // alternative (per-request nonces) would turn off static pre-rendering.
 // It still blocks scripts from any other domain. Dev needs 'unsafe-eval'.
@@ -14,7 +16,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://ckqhzjicmtbowuikrerw.supabase.co",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

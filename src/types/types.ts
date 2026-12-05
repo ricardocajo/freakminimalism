@@ -40,6 +40,38 @@ export interface Product {
   threadColors?: "all" | string[];
 }
 
+/** One embroidery position on a customised garment. */
+export interface CustomArea {
+  /** PrintArea id from customize/data.ts, e.g. "peito". */
+  areaId: string;
+  /** Storage path of the uploaded design: pending/<uuid>/<file>. Optional only for WhatsApp orders. */
+  designPath?: string;
+  /** THREAD_COLORS id, or "design" for the colours of the design itself. */
+  thread?: string;
+}
+
+/** What the customer built on the Personalizar page. Category/model names are the Portuguese ones from CATEGORIES. */
+export type CustomSpec =
+  | {
+      kind: "garment";
+      category: string;
+      model: string;
+      /** Fabric weight for models that have it ("150", "190", "240", "300"). */
+      density?: string;
+      /** Colour as shown to the shop (Portuguese label). */
+      color: string;
+      size: string;
+      areas: CustomArea[];
+      notes?: string;
+    }
+  | {
+      kind: "patch";
+      widthMm: number;
+      heightMm: number;
+      designPath?: string;
+      notes?: string;
+    };
+
 export interface CartItem {
   _id: string;
   name: string;
@@ -51,4 +83,6 @@ export interface CartItem {
   threadColor?: string;
   image: string;
   quantity: number;
+  /** Set on items built on the Personalizar page; their _id is "custom:<uuid>". */
+  custom?: CustomSpec;
 }

@@ -2,6 +2,7 @@
 
 import { useCart, maxUnitsOf, unitsOfProduct } from "@/contexts/CartContext";
 import { colorName, productOptions } from "@/data/options";
+import { customDescriptionFor } from "@/app/customize/describe";
 import { isValidEmail } from "@/lib/email";
 import { CartItem } from "@/contexts/CartContext";
 import Link from "next/link";
@@ -69,6 +70,16 @@ export default function CartPage() {
     const thread = colorName(opts?.threadColors.find((c) => c.id === item.threadColor), item.threadColor, lang, t);
     return `${color} · ${t("productDetails.thread")} ${thread}`;
   };
+  // Size | colour, or for a customised piece its description (colour, size, positions).
+  const variantRow = (item: CartItem) =>
+    item.custom ? (
+      <div className="text-xs text-[#A1A1A1] leading-snug">{customDescriptionFor(item.custom, t, resolveLang(i18n.language))}</div>
+    ) : (
+      <>
+        <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
+        <div className="text-sm pl-2.5">{variantLabel(item)}</div>
+      </>
+    );
   // Same rule as the checkout route, so this total is what Stripe charges.
   const ships = cart.length > 0 && !isTestOnlyCart(cart.map((i) => i._id));
   const shipping = ships ? shippingCentsFor(toCents(total)) / 100 : 0;
@@ -107,14 +118,19 @@ export default function CartPage() {
           cart.map((item: CartItem) => {
             // The stored name is whatever language was active when it was added;
             // read it from the catalogue so it follows the language and renames.
-            const name = getProduct(item._id)?.translations[resolveLang(i18n.language)].name ?? item.name;
+            const name = item.custom
+              ? t(item.custom.kind === "patch" ? "cartPage.customPatch" : "cartPage.customGarment", {
+                  model: item.custom.kind === "garment" ? t(`customize.names.${item.custom.model}`, { defaultValue: item.custom.model }) : "",
+                })
+              : getProduct(item._id)?.translations[resolveLang(i18n.language)].name ?? item.name;
+            const href = item.custom ? "/customize" : productHref(item._id);
             return (
             <div
               key={`${item._id}|${item.color}|${item.size}|${item.threadColor ?? ""}`}
               className="flex justify-between border border-solid border-border-primary rounded-md overflow-hidden flex-row sm:flex-col"
             >
               <Link
-                href={productHref(item._id)}
+                href={href}
                 className="w-6/12 sm:w-full hover:scale-105 transition-all"
               >
                 <div className="relative w-full h-32 sm:h-48">
@@ -129,7 +145,7 @@ export default function CartPage() {
               </Link>
               <div className="w-6/12 sm:w-full flex justify-between flex-col gap-2.5 p-3.5 bg-background-secondary z-10">
                 <div className="flex justify-between w-full">
-                  <Link href={productHref(item._id)} className="w-10/12">
+                  <Link href={href} className="w-10/12">
                     <h2 className="text-sm font-semibold truncate">{name}</h2>
                   </Link>
                   <button
@@ -167,10 +183,7 @@ export default function CartPage() {
                 ) : (
                   <div className="text-sm">{price(item.price * item.quantity)}</div>
                 )}
-                <div className="flex sm:hidden">
-                  <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
-                  <div className="text-sm pl-2.5">{variantLabel(item)}</div>
-                </div>
+                <div className="flex sm:hidden">{variantRow(item)}</div>
                 <div className="flex items-center justify-between sm:hidden">
                   <div className="flex bg-black w-min">
                     <button
@@ -186,8 +199,8 @@ export default function CartPage() {
                     <button
                       aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
-                      disabled={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id)}
-                      title={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id) ? t("cart.limit_reached") : undefined}
+                      disabled={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id, item)}
+                      title={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id, item) ? t("cart.limit_reached") : undefined}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary disabled:opacity-40 disabled:hover:text-[#A1A1A1]"
                     >
                       +
@@ -210,17 +223,14 @@ export default function CartPage() {
                     <button
                       aria-label={t("cartPage.increase")}
                       onClick={() => addToCart(item)}
-                      disabled={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id)}
-                      title={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id) ? t("cart.limit_reached") : undefined}
+                      disabled={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id, item)}
+                      title={unitsOfProduct(cart, item._id) >= maxUnitsOf(item._id, item) ? t("cart.limit_reached") : undefined}
                       className="flex items-center justify-center w-8 h-8 p-2 border border-solid rounded-r text-[#A1A1A1] transition-all hover:text-white border-border-primary disabled:opacity-40 disabled:hover:text-[#A1A1A1]"
                     >
                       +
                     </button>
                   </div>
-                  <div className="flex">
-                    <div className="text-sm pr-2.5 border-r">{t(`sizes.${item.size}`, { defaultValue: item.size })}</div>
-                    <div className="text-sm pl-2.5">{variantLabel(item)}</div>
-                  </div>
+                  <div className="flex">{variantRow(item)}</div>
                 </div>
               </div>
             </div>

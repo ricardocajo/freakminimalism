@@ -6,6 +6,9 @@ import { isTestOnlyCart, shippingCentsFor, toCents } from '@/lib/shop';
 import { isUnique, isValidChoice } from '@/data/options';
 import type { Product } from '@/types/types';
 import { isSold, isUniqueId } from '@/lib/stock';
+import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom } from '@/app/customize/pricing';
+import { validateCustomSpec } from '@/app/customize/validate';
+import { customDescription, customName, designPaths } from '@/app/customize/describe';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-08-27.basil',
@@ -28,9 +31,22 @@ const MAX_LINE_ITEMS = 50;
 // Same limit as MAX_PER_PRODUCT in CartContext: units per product, all variants together.
 const MAX_QUANTITY_PER_ITEM = 20;
 
+// Stripe allows 50 metadata keys; each customised line uses two.
+const MAX_CUSTOM_LINES = 10;
+
+interface CustomLine {
+  name: string;
+  description: string;
+  unitCents: number;
+  quantity: number;
+  paths: string[];
+  notes?: string;
+}
+
 interface IncomingCartItem {
   _id: unknown;
   quantity: unknown;
+  custom?: unknown;
   color?: unknown;
   size?: unknown;
   threadColor?: unknown;
@@ -98,7 +114,31 @@ export async function POST(request: Request) {
     // against what the product can actually be bought in.
     const variants = new Map<string, Variant>();
     const unitsPerProduct = new Map<string, number>();
+    const customLines: CustomLine[] = [];
     for (const raw of cartItems as IncomingCartItem[]) {
+      // Pieces built on the Personalizar page: re-checked and re-priced here.
+      if (typeof raw._id === 'string' && raw._id.startsWith('custom:')) {
+        const spec = validateCustomSpec(raw.custom, { requireDesigns: true });
+        const qty = Number(raw.quantity);
+        const max = spec?.kind === 'patch' ? MAX_PATCHES : MAX_CUSTOM_GARMENTS;
+        if (!spec || customLines.length >= MAX_CUSTOM_LINES) {
+          return NextResponse.json({ error: 'invalid_item' }, { status: 400 });
+        }
+        if (!Number.isInteger(qty) || qty < 1 || qty > max) {
+          return NextResponse.json({ error: 'invalid_quantity' }, { status: 400 });
+        }
+        const price = priceCustom(spec, qty);
+        if (!price) return NextResponse.json({ error: 'invalid_item' }, { status: 400 });
+        customLines.push({
+          name: customName(spec),
+          description: customDescription(spec),
+          unitCents: price.unitCents,
+          quantity: qty,
+          paths: designPaths(spec),
+          notes: spec.notes,
+        });
+        continue;
+      }
       const product = typeof raw._id === 'string' ? PRODUCTS_BY_ID.get(raw._id) : undefined;
       if (!product || !isValidChoice(product, raw)) {
         return NextResponse.json({ error: 'invalid_item' }, { status: 400 });
@@ -139,15 +179,38 @@ export async function POST(request: Request) {
 
     // Stripe gets one line per price; the colour/size/thread of each unit goes
     // in the session metadata and the payment description, where the shop sees it.
-    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = Array.from(unitsPerProduct, ([priceId, quantity]) => ({
-      price: priceId,
-      quantity,
-    }));
+    const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [
+      ...Array.from(unitsPerProduct, ([priceId, quantity]) => ({ price: priceId, quantity })),
+      // Customised pieces have no Stripe price: name and description carry
+      // what the shop has to make, on the order and on the receipt.
+      ...customLines.map((c) => ({
+        quantity: c.quantity,
+        price_data: {
+          currency: 'eur',
+          unit_amount: c.unitCents,
+          product_data: { name: c.name, description: c.description.slice(0, 500) },
+        },
+      })),
+    ];
     const variantList = Array.from(variants.values());
-    const subtotalCents = variantList.reduce(
-      (sum, v) => sum + toCents(v.product.discountPrice ?? v.product.price) * v.quantity,
-      0,
-    );
+    const subtotalCents =
+      variantList.reduce((sum, v) => sum + toCents(v.product.discountPrice ?? v.product.price) * v.quantity, 0) +
+      customLines.reduce((sum, c) => sum + c.unitCents * c.quantity, 0);
+
+    // custom_N: what to make and where the design files are (Supabase Storage,
+    // bucket customize-designs); custom_N_notes: the customer's notes.
+    const customMetadata: Record<string, string> = {};
+    customLines.forEach((c, i) => {
+      customMetadata[`custom_${i + 1}`] = [`${c.quantity}× ${c.name}`, c.description, ...c.paths].join(' | ').slice(0, 500);
+      if (c.notes) customMetadata[`custom_${i + 1}_notes`] = c.notes.slice(0, 500);
+    });
+    const summary = [
+      variantSummary(variantList),
+      ...customLines.map((c) => `${c.quantity}× ${c.name} (${c.description})`),
+    ]
+      .filter(Boolean)
+      .join('; ')
+      .slice(0, 1000);
 
     // A code typed in the cart is resolved here. If it doesn't exist or has
     // expired, stop and say so: carrying on would charge full price without
@@ -191,7 +254,7 @@ export async function POST(request: Request) {
     const shipping: Pick<
       Stripe.Checkout.SessionCreateParams,
       'shipping_address_collection' | 'shipping_options'
-    > = isTestOnlyCart(unitsPerProduct.keys())
+    > = customLines.length === 0 && isTestOnlyCart(unitsPerProduct.keys())
       ? {}
       : {
           shipping_address_collection: {
@@ -222,7 +285,7 @@ export async function POST(request: Request) {
         ...(email ? { customer_email: email } : {}),
         billing_address_collection: 'required',
         ...shipping,
-        payment_intent_data: { description: variantSummary(variantList) },
+        payment_intent_data: { description: summary },
         // Metadata flows through to the webhook so the loyalty side knows this came
         // from the storefront (vs. a subscription invoice on the FREAK CARD site).
         metadata: {
@@ -230,6 +293,7 @@ export async function POST(request: Request) {
           ...(email ? { freak_card_email: email } : {}),
           ...(memberId ? { freak_user_id: memberId } : {}),
           ...variantMetadata(variantList),
+          ...customMetadata,
         },
         success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${siteUrl}/cart`,

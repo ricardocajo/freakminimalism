@@ -1,7 +1,8 @@
 export type Subcategory = {
   name: string;
   path: string;
-  image?: string;
+  /** Card photo on the Personalizar page: a real front photo, ideally white (reads on the dark page). */
+  image: string;
 };
 
 export type Category = {
@@ -60,71 +61,63 @@ export const CATEGORIES: Category[] = [
   {
     name: "King",
     subcategories: [
-      { name: "T-Shirt", path: "/personalizar/KING/T-SHIRT", image: "/images/personalizar/KING/T-SHIRT/150/Luanda_Black_Front.jpg" },
-      { name: "Hood", path: "/personalizar/KING/HOOD", image: "/images/personalizar/KING/HOOD/00.png" },
-      { name: "Sweat", path: "/personalizar/KING/SWEAT", image: "/images/personalizar/KING/SWEAT/00.png" },
-      { name: "Polo", path: "/personalizar/KING/POLO", image: "/images/personalizar/KING/POLO/00.png" },
-      { name: "Manga Comprida", path: "/personalizar/KING/M.COMPRIDA" },
-      { name: "Zipp", path: "/personalizar/KING/ZIPP", image: "/images/personalizar/KING/ZIPP/95.png" },
+      { name: "T-Shirt", path: "/personalizar/KING/T-SHIRT", image: "/images/personalizar/KING/T-SHIRT/150/Luanda_White_Front.jpg" },
+      { name: "Hood", path: "/personalizar/KING/HOOD", image: "/images/personalizar/KING/HOOD/Branco.png" },
+      { name: "Sweat", path: "/personalizar/KING/SWEAT", image: "/images/personalizar/KING/SWEAT/Branco.png" },
+      { name: "Polo", path: "/personalizar/KING/POLO", image: "/images/personalizar/KING/POLO/Monaco_White_Front.jpg" },
+      { name: "Manga Comprida", path: "/personalizar/KING/M.COMPRIDA", image: "/images/personalizar/KING/M.COMPRIDA/Bucharest_White_Front.jpg" },
+      { name: "Zipp", path: "/personalizar/KING/ZIPP", image: "/images/personalizar/KING/ZIPP/Preto.png" },
     ],
   },
   {
     name: "Queen",
     subcategories: [
-      { name: "T-Shirt", path: "/personalizar/QUEEN/T-SHIRT", image: "/images/personalizar/QUEEN/T-SHIRT/150/Luanda_Black_Front.jpg" },
+      { name: "T-Shirt", path: "/personalizar/QUEEN/T-SHIRT", image: "/images/personalizar/QUEEN/T-SHIRT/150/Sofia_White_Front.jpg" },
       { name: "Hood", path: "/personalizar/QUEEN/HOOD", image: "/images/personalizar/QUEEN/HOOD/00.png" },
       { name: "Sweat", path: "/personalizar/QUEEN/SWEAT", image: "/images/personalizar/QUEEN/SWEAT/00.png" },
-      { name: "Polo", path: "/personalizar/QUEEN/POLO", image: "/images/personalizar/QUEEN/POLO/00.png" },
-      {
-        name: "Manga Comprida",
-        path: "/personalizar/QUEEN/MANGA CUMPRIDA",
-        image: "/images/personalizar/QUEEN/MANGA CUMPRIDA/Bucharest Women/Bucharest Women/Bucharest Women_Black_Front.jpg",
-      },
-      { name: "Zipp", path: "/personalizar/QUEEN/ZIPP", image: "/images/personalizar/QUEEN/ZIPP/95.png" },
-      {
-        name: "Polar Gama Women",
-        path: "/personalizar/QUEEN/POLAR",
-        image: "/images/personalizar/QUEEN/POLAR GAMA WOMEN/300/preto_f.jpg",
-      },
+      { name: "Polo", path: "/personalizar/QUEEN/POLO", image: "/images/personalizar/QUEEN/POLO/Monaco Women_White_Front.jpg" },
+      { name: "Manga Comprida", path: "/personalizar/QUEEN/MANGA CUMPRIDA", image: "/images/personalizar/QUEEN/MANGA CUMPRIDA/Bucharest Women_White_Front.jpg" },
+      { name: "Zipp", path: "/personalizar/QUEEN/ZIPP", image: "/images/personalizar/QUEEN/ZIPP/00.png" },
+      { name: "Polar Gama Women", path: "/personalizar/QUEEN/POLAR", image: "/images/personalizar/QUEEN/POLAR GAMA WOMEN/preto_f.jpg" },
     ],
   },
   {
     name: "Kid",
     subcategories: [
-      { name: "T-Shirt", path: "/personalizar/KID/T-SHIRT", image: "/images/personalizar/KID/T-SHIRT/Ankara Kids_Black_Front.jpg" },
-      { name: "Calças", path: "/personalizar/KID/CALCAS", image: "/images/personalizar/KID/CALCAS/preto_f.jpg" },
-      { name: "Polos", path: "/personalizar/KID/POLOS", image: "/images/personalizar/KID/POLOS/Adam kids_Black_Front.jpg" },
-      { name: "Hooded Kids", path: "/personalizar/KID/HOODEDKIDS", image: "/images/personalizar/KID/HOODEDKIDS/bc560103.jpg" },
-      { name: "Sweat", path: "/personalizar/KID/SWEAT", image: "/images/personalizar/KID/SWEAT/11.png" },
+      { name: "T-Shirt", path: "/personalizar/KID/T-SHIRT", image: "/images/personalizar/KID/T-SHIRT/Ankara Kids_White_Front.jpg" },
+      { name: "Calças", path: "/personalizar/KID/CALCAS", image: "/images/personalizar/KID/CALCAS/branco_f.jpg" },
+      { name: "Polos", path: "/personalizar/KID/POLOS", image: "/images/personalizar/KID/POLOS/Adam kids_White_Front.jpg" },
+      { name: "Hooded Kids", path: "/personalizar/KID/HOODEDKIDS", image: "/images/personalizar/KID/HOODEDKIDS/bc560103_00.jpg" },
+      { name: "Sweat", path: "/personalizar/KID/SWEAT", image: "/images/personalizar/KID/SWEAT/00.png" },
       { name: "Snapback", path: "/personalizar/KID/SNAPBACK", image: "/images/personalizar/KID/SNAPBACK/11.png" },
       { name: "Zipp Kids", path: "/personalizar/KID/ZIPPKIDS", image: "/images/personalizar/KID/ZIPPKIDS/11.png" },
       { name: "Fraser", path: "/personalizar/KID/FRASER", image: "/images/personalizar/KID/FRASER/11.png" },
-      { name: "Panama", path: "/personalizar/KID/PANAMA", image: "/images/personalizar/KID/PANAMA/11.png" },
+      { name: "Panama", path: "/personalizar/KID/PANAMA", image: "/images/personalizar/KID/PANAMA/00.png" },
     ],
   },
   {
     name: "Unisex",
     subcategories: [
-      { name: "Cavas", path: "/personalizar/UNISEX/CAVAS" },
-      { name: "Oversize", path: "/personalizar/UNISEX/OVERSIZE", image: "/images/personalizar/UNISEX/OVERSIZE/fjord_preto_f.jpg" },
-      { name: "Sweat Scarda", path: "/personalizar/UNISEX/SWEAT SCARDA" },
+      { name: "Cavas", path: "/personalizar/UNISEX/CAVAS", image: "/images/personalizar/UNISEX/CAVAS/Ibiza_White_Front.jpg" },
+      { name: "Oversize", path: "/personalizar/UNISEX/OVERSIZE", image: "/images/personalizar/UNISEX/OVERSIZE/fjord_branco_f.jpg" },
+      { name: "Sweat Scarda", path: "/personalizar/UNISEX/SWEAT SCARDA", image: "/images/personalizar/UNISEX/SWEAT SCARDA/branco_f.jpg" },
     ],
   },
   {
     name: "Chapéus",
     subcategories: [
-      { name: "Basebol", path: "/personalizar/CHAPEUS/BASEBOL", image: "/images/personalizar/CHAPEUS/BASEBOL/00.png" },
+      { name: "Basebol", path: "/personalizar/CHAPEUS/BASEBOL", image: "/images/personalizar/CHAPEUS/BASEBOL/11.png" },
       { name: "Boina", path: "/personalizar/CHAPEUS/BOINA", image: "/images/personalizar/CHAPEUS/BOINA/11.png" },
-      { name: "Clássico", path: "/personalizar/CHAPEUS/CLASSICO", image: "/images/personalizar/CHAPEUS/CLASSICO/00.png" },
+      { name: "Clássico", path: "/personalizar/CHAPEUS/CLASSICO", image: "/images/personalizar/CHAPEUS/CLASSICO/11.png" },
       { name: "Gola", path: "/personalizar/CHAPEUS/GOLA", image: "/images/personalizar/CHAPEUS/GOLA/11.png" },
       { name: "Gorro", path: "/personalizar/CHAPEUS/GORRO", image: "/images/personalizar/CHAPEUS/GORRO/11.png" },
-      { name: "Panamá", path: "/personalizar/CHAPEUS/PANAMA", image: "/images/personalizar/CHAPEUS/PANAMA/00.png" },
-      { name: "Panamá Curto", path: "/personalizar/CHAPEUS/PANAMACURTO", image: "/images/personalizar/CHAPEUS/PANAMACURTO/00.png" },
-      { name: "Recy", path: "/personalizar/CHAPEUS/RECY", image: "/images/personalizar/CHAPEUS/RECY/00.png" },
-      { name: "Snap Five", path: "/personalizar/CHAPEUS/SNAPFIVE", image: "/images/personalizar/CHAPEUS/SNAPFIVE/00.png" },
-      { name: "Tradicional", path: "/personalizar/CHAPEUS/TRADICIONAL", image: "/images/personalizar/CHAPEUS/TRADICIONAL/00.png" },
-      { name: "Whippy", path: "/personalizar/CHAPEUS/WHIPPY", image: "/images/personalizar/CHAPEUS/WHIPPY/52.png" },
-      { name: "Zion", path: "/personalizar/CHAPEUS/ZION", image: "/images/personalizar/CHAPEUS/ZION/00.png" },
+      { name: "Panamá", path: "/personalizar/CHAPEUS/PANAMA", image: "/images/personalizar/CHAPEUS/PANAMA/11.png" },
+      { name: "Panamá Curto", path: "/personalizar/CHAPEUS/PANAMACURTO", image: "/images/personalizar/CHAPEUS/PANAMACURTO/11.png" },
+      { name: "Recy", path: "/personalizar/CHAPEUS/RECY", image: "/images/personalizar/CHAPEUS/RECY/11.png" },
+      { name: "Snap Five", path: "/personalizar/CHAPEUS/SNAPFIVE", image: "/images/personalizar/CHAPEUS/SNAPFIVE/11.png" },
+      { name: "Tradicional", path: "/personalizar/CHAPEUS/TRADICIONAL", image: "/images/personalizar/CHAPEUS/TRADICIONAL/11.png" },
+      { name: "Whippy", path: "/personalizar/CHAPEUS/WHIPPY", image: "/images/personalizar/CHAPEUS/WHIPPY/96.png" },
+      { name: "Zion", path: "/personalizar/CHAPEUS/ZION", image: "/images/personalizar/CHAPEUS/ZION/11.png" },
     ],
   },
 ];
@@ -299,3 +292,20 @@ export const simpleColorLabel = (file: string) => {
   if (code && COLOR_CODE_MAP[code]) return COLOR_CODE_MAP[code];
   return prettyColorLabel(base.replace(/([a-z])([A-Z])/g, "$1 $2"));
 };
+
+// Fabric weights a model is sold in. T-shirts have a choice (photos live in
+// one folder per weight); the polo comes in one weight, shown for information.
+export type DensityOption = { value: string; label: string };
+export const densityOptions = (cat?: string, model?: string): DensityOption[] => {
+  if ((cat === "KING" || cat === "QUEEN") && model === "T-SHIRT")
+    return [
+      { value: "150", label: "150 g/m² — Luanda" },
+      { value: "190", label: "190 g/m² — Ankara" },
+    ];
+  if ((cat === "KING" || cat === "QUEEN") && model === "POLO") return [{ value: "240", label: "240 g/m²" }];
+  return [];
+};
+
+/** Sizes offered for a print profile: S–XL for garments, one size for hats. */
+export const ONE_SIZE = "Tamanho Único";
+export const sizesFor = (profile: PrintProfile): string[] => (profile.sized ? GARMENT_SIZES : [ONE_SIZE]);
