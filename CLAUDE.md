@@ -250,16 +250,17 @@ The storefront connects to the **FREAK CARD** loyalty app (repo: `~/Documents/FR
 
 ### How it works
 
-1. The cart page exposes a **"FREAK CARD email"** field (`freakCardEmail` state in the cart component).
-2. On checkout, `freakCardEmail` is sent to `/api/stripe/checkout_sessions` as part of the request body.
-3. The checkout route sets `customer_email: freakCardEmail` and `metadata.source: 'freakminimalism'` on the Stripe Session.
-4. Stripe fires `checkout.session.completed` to the FREAK CARD Supabase Edge Function (`stripe-webhook` v2).
-5. The webhook inserts a `purchases` row, then calls `attribute_purchase(p_purchase_id)`. That RPC resolves the member from `metadata.freak_user_id` when the cart forwarded a signed-in member's uuid, and falls back to matching `customer_email` for guests. It awards **3 points per € times the plan multiplier** (×1 / ×1.5 Mega / ×2 Ultimate, `fm_mult_plano`). The Stripe endpoint and its signing secret are set up since 5 Dec 2026, but **no real purchase has gone through it yet** (test in `TODO.md`; plan in `FREAK-CLIENTE/docs/FREAK-CARD-PLAN.md`, Phase 1).
+1. In the cart, "És membro FREAK CARD? Entra para teres as tuas vantagens" ([src/components/cart/FreakCardPanel.tsx](src/components/cart/FreakCardPanel.tsx)): email → the same 6-digit code as the card app → "Olá Ana · Ultimate Freak". [src/lib/freakCardAuth.ts](src/lib/freakCardAuth.ts) talks to Supabase Auth with plain `fetch` and the public anon key; the session stays in `localStorage` (`fc_shop_session`) on this site only. The shop never creates accounts (`create_user: false`).
+2. On checkout, the cart sends the member's access token (`freakCardToken`). The route calls `fm_beneficios` on Supabase with it ([src/lib/freakCardServer.ts](src/lib/freakCardServer.ts)); Supabase checks the token. The answer, never the browser, decides: 10 % via Stripe coupon `FC_MEMBER_10` (bigger promo code wins, the cart is told), free shipping, and for Ultimate one small embroidery off one customised garment a month.
+3. Session metadata: `freak_user_id`, `fc_tier`, `fc_benefits` (`discount,shipping,embroidery`: the monthly perks this order used, which `fm_beneficios` counts) and `source: 'freakminimalism'`. Guests pay as before; points still reach them if their Stripe email matches their FREAK CARD account.
+4. Stripe fires `checkout.session.completed` to the FREAK CARD `stripe-webhook` function (endpoint `we_1UjMLHCTQhRcTCnZ834Mzewr`, API 2024-06-20), which inserts a `purchases` row and calls `attribute_purchase`: **3 points per € of goods (shipping excluded) times the plan multiplier** (×1 / ×1.5 Mega / ×2 Ultimate).
+
+The old `fc_member` cookie and free-text email field are gone (the card app no longer writes the cookie).
 
 ### Key files in this repo
 
-- `src/app/api/stripe/checkout_sessions/route.ts` — accepts `freakCardEmail` from body, passes it to Stripe
-- `src/app/(carts)/cart/` — cart UI including the FREAK CARD email input
+- `src/app/api/stripe/checkout_sessions/route.ts` — asks `fm_beneficios`, applies the perks
+- `src/components/cart/FreakCardPanel.tsx`, `src/lib/freakCardAuth.ts`, `src/lib/freakCardServer.ts`, `src/lib/supabasePublic.ts`
 
 ### Supabase project (FREAK CARD)
 

@@ -9,6 +9,9 @@ import { getUnits, isCountedId, isSold, isUniqueId, stockKey } from '@/lib/stock
 import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom } from '@/app/customize/pricing';
 import { validateCustomSpec } from '@/app/customize/validate';
 import { customDescription, customName, designPaths } from '@/app/customize/describe';
+import { memberBenefits } from '@/lib/freakCardServer';
+import { tierName } from '@/lib/freakCardAuth';
+import { EMBROIDERY_TIER_CENTS } from '@/app/customize/pricing';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-08-27.basil',
@@ -23,9 +26,9 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
 // Prevents a manipulated client from swapping in arbitrary prices on this account.
 const PRODUCTS_BY_ID = new Map(products.map((p) => [p._id, p]));
 
-// FREAK CARD user ids are Postgres uuids — anything else is discarded rather than
-// forwarded to Stripe, so a tampered cookie can't inject arbitrary metadata.
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// FREAK CARD member discount (Mega/Ultimate). Created once in Stripe; never
+// offered as a promotion code, only applied here after Supabase confirms the plan.
+const MEMBER_COUPON = 'FC_MEMBER_10';
 
 const MAX_LINE_ITEMS = 50;
 // Same limit as MAX_PER_PRODUCT in CartContext: units per product, all variants together.
@@ -35,6 +38,8 @@ const MAX_QUANTITY_PER_ITEM = 20;
 const MAX_CUSTOM_LINES = 10;
 
 interface CustomLine {
+  kind: 'garment' | 'patch';
+  embroideries: number;
   name: string;
   description: string;
   unitCents: number;
@@ -94,9 +99,22 @@ const variantSummary = (variants: Variant[]) =>
     .join('; ')
     .slice(0, 1000);
 
+// What a promotion code takes off this order, to compare with the member 10 %.
+async function promoValueCents(promo: Stripe.PromotionCode, subtotalCents: number): Promise<number> {
+  // The coupon sits on promo.coupon (older API versions) or promo.promotion.coupon (basil).
+  const raw = (promo as unknown as { coupon?: unknown; promotion?: { coupon?: unknown } }).coupon
+    ?? (promo as unknown as { promotion?: { coupon?: unknown } }).promotion?.coupon;
+  let coupon: Stripe.Coupon | null = null;
+  if (typeof raw === 'string') coupon = await stripe.coupons.retrieve(raw).catch(() => null);
+  else if (raw && typeof raw === 'object') coupon = raw as Stripe.Coupon;
+  if (!coupon) return 0;
+  if (coupon.percent_off) return Math.round((subtotalCents * coupon.percent_off) / 100);
+  return Math.min(coupon.amount_off ?? 0, subtotalCents);
+}
+
 export async function POST(request: Request) {
   try {
-    const { cartItems, promoCode, freakCardEmail, freakCardUserId, locale } = await request.json();
+    const { cartItems, promoCode, freakCardToken, locale } = await request.json();
     // Stripe's page, its shipping label and the receipt follow the language
     // the customer was browsing in.
     const lang = typeof locale === 'string' ? locale.toLowerCase().slice(0, 2) : 'pt';
@@ -131,6 +149,8 @@ export async function POST(request: Request) {
         const price = priceCustom(spec, qty);
         if (!price) return NextResponse.json({ error: 'invalid_item' }, { status: 400 });
         customLines.push({
+          kind: spec.kind === 'patch' ? 'patch' : 'garment',
+          embroideries: price.lines.filter((l) => l.key !== 'base' && l.key !== 'patch' && l.key !== 'size').length,
           name: customName(spec),
           description: customDescription(spec),
           unitCents: price.unitCents,
@@ -200,20 +220,42 @@ export async function POST(request: Request) {
     const holdsStock = uniqueInCart.length > 0 || countedInCart.length > 0;
     const expiry = holdsStock ? { expires_at: Math.floor(Date.now() / 1000) + 30 * 60 + 60 } : {};
 
+    // FREAK CARD member perks (FREAK-CARD-PLAN, Phase 4). Supabase checks the
+    // member's login token and says what they get; the cart only shows it.
+    const benefits = await memberBenefits(freakCardToken);
+    const tierLabel = benefits ? tierName(benefits.tier) : '';
+    const applied: string[] = [];
+
+    // Ultimate: one small embroidery free per calendar month, on one unit of the
+    // first customised garment that has an embroidery.
+    const smallEmbroideryCents = EMBROIDERY_TIER_CENTS.small ?? 0;
+    const freeEmbroideryLine = benefits?.free_embroidery_available && smallEmbroideryCents > 0
+      ? customLines.findIndex((c) => c.kind === 'garment' && c.embroideries > 0 && c.unitCents > smallEmbroideryCents)
+      : -1;
+    if (freeEmbroideryLine >= 0) applied.push('embroidery');
+    const customLineItem = (c: CustomLine, quantity: number, unitCents: number, note?: string) => ({
+      quantity,
+      price_data: {
+        currency: 'eur',
+        unit_amount: unitCents,
+        product_data: { name: c.name, description: (note ? `${note}. ${c.description}` : c.description).slice(0, 500) },
+      },
+    });
+
     // Stripe gets one line per price; the colour/size/thread of each unit goes
     // in the session metadata and the payment description, where the shop sees it.
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [
       ...Array.from(unitsPerProduct, ([priceId, quantity]) => ({ price: priceId, quantity })),
       // Customised pieces have no Stripe price: name and description carry
       // what the shop has to make, on the order and on the receipt.
-      ...customLines.map((c) => ({
-        quantity: c.quantity,
-        price_data: {
-          currency: 'eur',
-          unit_amount: c.unitCents,
-          product_data: { name: c.name, description: c.description.slice(0, 500) },
-        },
-      })),
+      ...customLines.flatMap((c, i) =>
+        i === freeEmbroideryLine
+          ? [
+              customLineItem(c, 1, c.unitCents - smallEmbroideryCents, `1 bordado pequeno incluído (${tierLabel})`),
+              ...(c.quantity > 1 ? [customLineItem(c, c.quantity - 1, c.unitCents)] : []),
+            ]
+          : [customLineItem(c, c.quantity, c.unitCents)],
+      ),
     ];
     const variantList = Array.from(variants.values());
     const subtotalCents =
@@ -241,6 +283,10 @@ export async function POST(request: Request) {
     // code" field is offered on the payment page instead (Stripe allows only
     // one of the two per session).
     let discounts: Stripe.Checkout.SessionCreateParams.Discount[] | undefined;
+    // Stripe takes one discount per order: with a member discount and a typed
+    // code, the bigger one wins and the cart is told which (notice).
+    let notice: 'promo_better' | 'member_better' | undefined;
+    const memberDiscountCents = benefits?.discount_available ? Math.round((subtotalCents * benefits.discount_pct) / 100) : 0;
     if (typeof promoCode === 'string' && promoCode.length > 0) {
       const promoList = await stripe.promotionCodes.list({ code: promoCode, active: true, limit: 1 });
       const found = promoList.data[0];
@@ -248,27 +294,40 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'invalid_promo' }, { status: 400 });
       }
       discounts = [{ promotion_code: found.id }];
+      if (memberDiscountCents > 0) {
+        const promoCents = await promoValueCents(found, subtotalCents);
+        if (memberDiscountCents > promoCents) {
+          discounts = [{ coupon: MEMBER_COUPON }];
+          applied.push('discount');
+          notice = 'member_better';
+        } else {
+          notice = 'promo_better';
+        }
+      }
+    } else if (memberDiscountCents > 0) {
+      discounts = [{ coupon: MEMBER_COUPON }];
+      applied.push('discount');
     }
     const promotion: Pick<Stripe.Checkout.SessionCreateParams, 'discounts' | 'allow_promotion_codes'> =
       discounts ? { discounts } : { allow_promotion_codes: true };
 
-    // Optional FREAK CARD email — if the customer enters one, we pre-fill the Stripe
-    // checkout email so the loyalty webhook can match the purchase to their account.
-    // The cart blocks invalid emails; anything that still fails the check is dropped.
-    const cleanedEmail = typeof freakCardEmail === 'string' ? freakCardEmail.trim().toLowerCase() : '';
-    const trimmedEmail = isValidEmail(cleanedEmail) ? cleanedEmail : undefined;
-
-    // When the shopper is signed in on the FREAK CARD app, the cart forwards their
-    // user id. Matching on the id instead of the email makes attribution immune to
-    // typos and to checking out with a different Stripe email.
-    const memberId =
-      typeof freakCardUserId === 'string' && UUID_RE.test(freakCardUserId)
-        ? freakCardUserId.toLowerCase()
-        : undefined;
+    // Signed-in member: Supabase gave us their verified id and email. The id makes
+    // point attribution exact; the email pre-fills Stripe. Guests type their email
+    // on Stripe's page and still get points if it matches their FREAK CARD account.
+    const trimmedEmail = benefits && isValidEmail(benefits.email) ? benefits.email.toLowerCase() : undefined;
+    const memberId = benefits?.user_id.toLowerCase();
 
     // Free from FREE_SHIPPING_THRESHOLD_CENTS, counted before any promo code
     // (Stripe applies the code after the session is built).
-    const shippingCents = shippingCentsFor(subtotalCents);
+    let shippingCents = shippingCentsFor(subtotalCents);
+    const shipsAtAll = !(customLines.length === 0 && isTestOnlyCart(unitsPerProduct.keys()));
+    // Member free shipping is only used up when there was shipping to pay.
+    let memberShippingLabel: string | undefined;
+    if (benefits?.free_shipping_available && shipsAtAll && shippingCents > 0) {
+      shippingCents = 0;
+      applied.push('shipping');
+      memberShippingLabel = `${freeShippingLabel} (${tierLabel})`;
+    }
 
     // Internal end-to-end test products ship nothing, so charging the €5.50 PT
     // shipping rate on them would make a €0.50 test cost €6.00. Only skip it
@@ -277,7 +336,7 @@ export async function POST(request: Request) {
     const shipping: Pick<
       Stripe.Checkout.SessionCreateParams,
       'shipping_address_collection' | 'shipping_options'
-    > = customLines.length === 0 && isTestOnlyCart(unitsPerProduct.keys())
+    > = !shipsAtAll
       ? {}
       : {
           shipping_address_collection: {
@@ -291,7 +350,7 @@ export async function POST(request: Request) {
                   amount: shippingCents,
                   currency: 'eur',
                 },
-                display_name: shippingCents === 0 ? freeShippingLabel : shippingLabel,
+                display_name: memberShippingLabel ?? (shippingCents === 0 ? freeShippingLabel : shippingLabel),
               },
             },
           ],
@@ -308,13 +367,15 @@ export async function POST(request: Request) {
         ...(email ? { customer_email: email } : {}),
         billing_address_collection: 'required',
         ...shipping,
-        payment_intent_data: { description: summary },
+        payment_intent_data: { description: (tierLabel && benefits?.tier !== 'MEMBRO' ? `[${tierLabel}] ${summary}` : summary).slice(0, 1000) },
         // Metadata flows through to the webhook so the loyalty side knows this came
         // from the storefront (vs. a subscription invoice on the FREAK CARD site).
         metadata: {
           source: 'freakminimalism',
           ...(email ? { freak_card_email: email } : {}),
-          ...(memberId ? { freak_user_id: memberId } : {}),
+          ...(memberId ? { freak_user_id: memberId, fc_tier: benefits!.tier } : {}),
+          // Which monthly perks this order used: fm_beneficios counts them.
+          ...(applied.length ? { fc_benefits: applied.join(',') } : {}),
           ...variantMetadata(variantList),
           ...customMetadata,
         },
@@ -340,7 +401,7 @@ export async function POST(request: Request) {
       }
     }
 
-    return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url: session.url, ...(notice ? { notice } : {}) });
   } catch (error) {
     console.error('Stripe checkout session error:', error);
     return NextResponse.json(

@@ -6,9 +6,9 @@
 // carries each file's path. Bucket + rule: FREAK-CLIENTE
 // supabase/migrations/20261205_customize_designs_bucket.sql.
 
-export const SUPABASE_URL = "https://ckqhzjicmtbowuikrerw.supabase.co";
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNrcWh6amljbXRib3d1aWtyZXJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzNTIzMTksImV4cCI6MjA3NzkyODMxOX0.hjI15BLxOYpyyEBZfAjfWWyXujQpms8f_fXvO6XhIuo";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./supabasePublic";
+
+export { SUPABASE_URL };
 const BUCKET = "customize-designs";
 
 /** Same limits as the bucket. */

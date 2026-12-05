@@ -5,30 +5,31 @@ import { Loader } from "../common/Loader";
 import { toast } from "sonner";
 import { CartItem, useCart } from "@/contexts/CartContext";
 import { useTranslation } from "react-i18next";
+import { getAccessToken } from "@/lib/freakCardAuth";
 
 interface ButtonCheckoutProps {
   cartItems: CartItem[];
   promoCode?: string;
-  freakCardEmail?: string;
-  freakCardUserId?: string;
-  /** Blocks checkout, e.g. while the FREAK CARD email is invalid. */
+  /** Blocks checkout. */
   disabled?: boolean;
 }
 
 // Error codes the checkout route returns with a 4xx, each with its own message.
 const KNOWN_ERRORS = ["invalid_promo", "too_many_units", "invalid_item", "empty_cart", "not_enough_stock"];
 
-export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCardUserId, disabled }: ButtonCheckoutProps) => {
+export const ButtonCheckout = ({ cartItems, promoCode, disabled }: ButtonCheckoutProps) => {
   const [isPending, startTransition] = useTransition();
   const { t, i18n } = useTranslation();
   const { removeFromCart } = useCart();
 
   const handleCheckout = useCallback(async () => {
     try {
+      // FREAK CARD login (if any): the route asks Supabase for the member's perks.
+      const freakCardToken = (await getAccessToken()) ?? undefined;
       const res = await fetch("/api/stripe/checkout_sessions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cartItems, promoCode, freakCardEmail, freakCardUserId, locale: i18n.language }),
+        body: JSON.stringify({ cartItems, promoCode, freakCardToken, locale: i18n.language }),
       });
       if (!res.ok) {
         const { error, ids } = await res.json().catch(() => ({ error: undefined, ids: undefined }));
@@ -44,16 +45,21 @@ export const ButtonCheckout = ({ cartItems, promoCode, freakCardEmail, freakCard
         }
         throw new Error(`Checkout failed (${res.status})`);
       }
-      const { url } = await res.json();
+      const { url, notice } = await res.json();
       if (!url) {
         throw new Error("Missing checkout URL");
+      }
+      if (notice === "promo_better" || notice === "member_better") {
+        // Stripe takes one discount per order: say which one we used, then go.
+        toast.info(t(`cartPage.freakCard.${notice}`));
+        await new Promise((r) => setTimeout(r, 1800));
       }
       window.location.href = url;
     } catch (error) {
       console.error("Error creating checkout session:", error);
       toast.error(t("cartPage.checkoutError"));
     }
-  }, [cartItems, promoCode, freakCardEmail, freakCardUserId, removeFromCart, t, i18n.language]);
+  }, [cartItems, promoCode, removeFromCart, t, i18n.language]);
 
   return (
     <button

@@ -4,18 +4,18 @@ import { useCart, maxUnitsOf, unitsOfProduct } from "@/contexts/CartContext";
 import { CUSTOM_DAYS, colorName, productOptions } from "@/data/options";
 import { customDescriptionFor } from "@/app/customize/describe";
 import { WhatsAppHelp } from "@/components/common/WhatsAppHelp";
-import { isValidEmail } from "@/lib/email";
 import { CartItem } from "@/contexts/CartContext";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
-import { useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { ChevronDown, ShieldCheck } from "lucide-react";
 import { getProduct, productHref } from "@/app/actions";
 import { resolveLang } from "@/libs/utils";
 import { FREE_SHIPPING_THRESHOLD_CENTS, formatPrice, isTestOnlyCart, shippingCentsFor, toCents } from "@/lib/shop";
-import { readMemberCookie, clearMemberCookie, type FreakCardMember } from "@/lib/freakCard";
+import { FreakCardPanel } from "@/components/cart/FreakCardPanel";
+import type { FreakCardBenefits } from "@/lib/freakCardAuth";
 
 const ButtonCheckout = dynamic(
   () => import("@/components/cart/ButtonCheckout"),
@@ -41,24 +41,13 @@ export default function CartPage() {
   const { cart, removeFromCart, decrementQuantity, addToCart, total, hydrated } = useCart();
   const { t, i18n } = useTranslation();
   const [promoCode, setPromoCode] = useState<string>("");
-  const [freakCardEmail, setFreakCardEmail] = useState<string>("");
-  const emailInvalid = freakCardEmail !== "" && !isValidEmail(freakCardEmail);
-  // Shown once the field loses focus, not on every keystroke while typing.
-  const [emailTouched, setEmailTouched] = useState(false);
-  const showEmailError = emailInvalid && emailTouched;
-  // Signed-in FREAK CARD member, if the card app left an identity cookie on the
-  // shared parent domain. Lets us attribute points without asking them to retype.
-  // Read once the page is hydrated (no cookies on the server render).
-  const cookieMember = useMemo<FreakCardMember | null>(
-    () => (hydrated ? readMemberCookie() : null),
-    [hydrated],
-  );
-  const [forgotMember, setForgotMember] = useState(false);
+  // FREAK CARD member perks, for showing in the total only (the checkout route
+  // asks Supabase again and decides).
+  const [benefits, setBenefits] = useState<FreakCardBenefits | null>(null);
+  const onBenefits = useCallback((b: FreakCardBenefits | null) => setBenefits(b), []);
   // The promo and FREAK CARD fields fold into one-line rows so the fixed
   // checkout panel stays short on phones.
   const [promoOpen, setPromoOpen] = useState(false);
-  const [cardOpen, setCardOpen] = useState(false);
-  const member = forgotMember ? null : cookieMember;
 
   const price = (eur: number) => formatPrice(eur, i18n.language);
   // "Preto" or "Preto · linha Dourado" when the thread colour was chosen.
@@ -86,13 +75,12 @@ export default function CartPage() {
     );
   // Same rule as the checkout route, so this total is what Stripe charges.
   const ships = cart.length > 0 && !isTestOnlyCart(cart.map((i) => i._id));
-  const shipping = ships ? shippingCentsFor(toCents(total)) / 100 : 0;
+  const baseShipping = ships ? shippingCentsFor(toCents(total)) / 100 : 0;
+  const memberShipping = !!benefits?.free_shipping_available && baseShipping > 0;
+  const shipping = memberShipping ? 0 : baseShipping;
   const missingForFree = ships && shipping > 0 ? (FREE_SHIPPING_THRESHOLD_CENTS - toCents(total)) / 100 : 0;
-
-  const forgetMember = () => {
-    clearMemberCookie();
-    setForgotMember(true);
-  };
+  // Member 10 % (Mega/Ultimate), shown here; with a promo code the checkout keeps the bigger one.
+  const memberDiscount = benefits?.discount_available ? Math.round(toCents(total) * benefits.discount_pct) / 10000 : 0;
 
   // Avoid flashing "empty cart" before CartContext has read localStorage.
   if (!hydrated) {
@@ -276,70 +264,12 @@ export default function CartPage() {
               </div>
             )}
           </div>
-          {member ? (
-            <div className="flex items-center gap-2 px-3.5 py-3 border-b border-border-primary bg-background-secondary">
-              <span className="text-sm flex-1 min-w-0">
-                {t('cartPage.freakCard.earningAs')}
-                <span className="opacity-70 break-all">{member.email}</span>
-              </span>
-              <button
-                type="button"
-                onClick={forgetMember}
-                className="text-xs underline opacity-60 hover:opacity-100 whitespace-nowrap"
-              >
-                {t('cartPage.freakCard.notMe')}
-              </button>
-            </div>
-          ) : (
-            <div className="border-b border-border-primary bg-background-secondary">
-              <button
-                type="button"
-                onClick={() => setCardOpen((o) => !o)}
-                aria-expanded={cardOpen}
-                className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-sm text-left hover:bg-white/5 transition-colors"
-              >
-                <span>{t('cartPage.freakCard.question')}</span>
-                <span className="flex items-center gap-2 text-[#A1A1A1] min-w-0">
-                  {freakCardEmail && !cardOpen ? <span className="truncate text-white">{freakCardEmail}</span> : null}
-                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${cardOpen ? "rotate-180" : ""}`} aria-hidden />
-                </span>
-              </button>
-              {(cardOpen || showEmailError) && (
-                <div className="flex flex-col gap-1.5 px-3.5 pb-3">
-                  <input
-                    type="email"
-                    value={freakCardEmail}
-                    onChange={(e) => setFreakCardEmail(e.target.value.trim().toLowerCase())}
-                    placeholder={t('cartPage.freakCard.placeholder')}
-                    autoFocus={cardOpen}
-                    className="w-full bg-transparent border border-border-primary rounded px-3 py-2 text-base sm:text-sm placeholder:text-[#777] focus:outline-none focus:border-border-secondary"
-                    aria-label={t('cartPage.freakCard.ariaLabel')}
-                    autoComplete="email"
-                    inputMode="email"
-                    onBlur={() => setEmailTouched(true)}
-                    aria-invalid={showEmailError}
-                    aria-describedby={showEmailError ? "fc-email-error" : undefined}
-                  />
-                  {showEmailError && (
-                    <p id="fc-email-error" className="text-xs text-[#ff6b6b]">
-                      {t("cartPage.emailInvalid")}
-                    </p>
-                  )}
-                  <a
-                    href="https://cliente.freak-minimalism.com/login.html"
-                    className="text-xs underline opacity-60 hover:opacity-100"
-                  >
-                    {t('cartPage.freakCard.signIn')}
-                  </a>
-                </div>
-              )}
-            </div>
-          )}
+          <FreakCardPanel onBenefits={onBenefits} />
           <div className="flex">
             <div className="flex flex-col p-2.5 justify-center w-1/2 gap-2 text-center">
               <div className="flex gap-2.5 justify-center text-sm">
                 <span>{t('cartPage.total.label')}</span>
-                <span className="font-semibold">{price(total + shipping)}</span>
+                <span className="font-semibold">{price(total - memberDiscount + shipping)}</span>
               </div>
               <span className="text-xs text-[#A1A1A1]">
                 {!ships
@@ -348,6 +278,11 @@ export default function CartPage() {
                     ? t('cartPage.total.includes', { shipping: price(shipping) })
                     : t('cartPage.total.freeShipping')}
               </span>
+              {memberDiscount > 0 ? (
+                <span className="text-xs text-emerald-400">
+                  {t('cartPage.freakCard.discountLine', { amount: price(memberDiscount) })}
+                </span>
+              ) : null}
               {missingForFree > 0 ? (
                 <span className="text-xs text-emerald-400">
                   {t('cartPage.total.missingForFree', { amount: price(missingForFree) })}
@@ -358,9 +293,6 @@ export default function CartPage() {
               <ButtonCheckout
                 cartItems={cart}
                 promoCode={promoCode && PROMO_RE.test(promoCode) ? promoCode : undefined}
-                freakCardEmail={member?.email || freakCardEmail || undefined}
-                freakCardUserId={member?.id}
-                disabled={!member && emailInvalid}
               />
             </div>
           </div>
