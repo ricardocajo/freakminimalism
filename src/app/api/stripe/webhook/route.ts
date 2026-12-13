@@ -1,8 +1,9 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
-import { isUniqueId, priceIdsFromMetadata } from "@/lib/stock";
+import { isCountedId, isUniqueId, itemsFromMetadata, parseUnits, priceIdsFromMetadata, stockKey } from "@/lib/stock";
 
-// Storefront webhook: marks one-off pieces as sold. It is a separate Stripe
+// Storefront webhook: marks one-off pieces as sold and takes paid units off
+// counted pieces (edition "stock"). It is a separate Stripe
 // endpoint from the FREAK CARD webhook (which awards points) and only listens
 // to checkout.session.completed.
 //
@@ -58,11 +59,39 @@ export async function POST(request: Request) {
     await stripe.prices.update(priceId, { active: false }).catch(() => undefined);
   }
 
+  // Counted pieces: take the paid units off the price's `stock` metadata.
+  const paid = new Map<string, Map<string, number>>();
+  for (const item of itemsFromMetadata(session.metadata)) {
+    if (!isCountedId(item.priceId)) continue;
+    const perVariant = paid.get(item.priceId) ?? new Map<string, number>();
+    const k = stockKey(item.color, item.size);
+    perVariant.set(k, (perVariant.get(k) || 0) + item.quantity);
+    paid.set(item.priceId, perVariant);
+  }
+  for (const [priceId, perVariant] of paid) {
+    const price = await stripe.prices.retrieve(priceId);
+    // A retried event for a session already counted changes nothing.
+    const done = (price.metadata.stock_sessions || "").split(",").filter(Boolean);
+    if (done.includes(session.id)) continue;
+    const units = parseUnits(price.metadata);
+    let short = false;
+    for (const [k, qty] of perVariant) {
+      const left = (units[k] || 0) - qty;
+      if (left < 0) short = true;
+      if (left > 0) units[k] = left;
+      else delete units[k];
+    }
+    if (short) oversold.push(priceId);
+    // stock_sessions keeps the last few sessions only (metadata values hold 500 characters).
+    const recent = [...done, session.id].slice(-6).join(",");
+    await stripe.prices.update(priceId, { metadata: { stock: JSON.stringify(units), stock_sessions: recent } });
+  }
+
   if (oversold.length > 0) {
     await stripe.checkout.sessions.update(session.id, {
       metadata: { ...session.metadata, oversold: oversold.join(",") },
     });
-    console.error("Unique piece sold twice, refund needed:", session.id, oversold);
+    console.error("Piece sold beyond what was left, refund needed:", session.id, oversold);
   }
 
   return NextResponse.json({ received: true });

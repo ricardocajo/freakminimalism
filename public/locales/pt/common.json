@@ -115,7 +115,13 @@
     "uniquePiece": "Peça única",
     "madeToOrder": "Feito por encomenda · envio em {{days}} dias úteis",
     "sold": "Vendida",
-    "soldNote": "Esta peça única já encontrou dono. Vê outras peças em baixo."
+    "soldNote": "Esta peça única já encontrou dono. Vê outras peças em baixo.",
+    "inStock": "Em stock",
+    "soldOut": "Esgotado",
+    "unitsLeft_one": "Só resta {{count}}",
+    "unitsLeft_other": "Restam {{count}}",
+    "variantSoldOut": "Esgotado nesta cor e tamanho. Escolhe outro.",
+    "soldOutNote": "Este artigo esgotou. Vê outras peças em baixo."
   },
   "sizeGuidePage": {
     "title": "Guia de tamanhos",
@@ -192,7 +198,8 @@
     "too_many_units": "Podes comprar até 20 unidades de cada produto por encomenda.",
     "invalid_item": "Um produto do teu carrinho já não está disponível. Remove-o e tenta novamente.",
     "empty_cart": "O teu carrinho está vazio.",
-    "sold_out": "Uma peça única do teu carrinho acabou de ser vendida e foi retirada. Revê o carrinho e tenta novamente."
+    "sold_out": "Uma peça única do teu carrinho acabou de ser vendida e foi retirada. Revê o carrinho e tenta novamente.",
+    "not_enough_stock": "Já não há unidades suficientes de um artigo do teu carrinho. Revê as quantidades e tenta novamente."
   },
   "errorPage": {
     "title": "Algo correu mal",

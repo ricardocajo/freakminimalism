@@ -135,6 +135,10 @@ treats an archived product/price as sold. `/api/stock` (cached 60 s) feeds
 30-min expiry. A second payment for the same piece gets `oversold` in its
 metadata: refund it. `scripts/stripe-restock.mjs <priceId>` puts one back.
 
+**Counted pieces** (`edition: "stock"`) are ready-made and sold in fixed colours/sizes (no blank, no thread choice). Their units live on the Stripe price, metadata `stock` = JSON `{"<colour>|<size>": units}` (`src/lib/stock.ts`). The store program (Freak Gest, through the Supabase function `site-produtos` in the FREAK-CLIENTE repo) writes it when it puts a piece on sale or changes the units; the storefront webhook takes paid units off (sessions already counted are kept in `stock_sessions`). `/api/stock` returns `units` per price ID; the product page greys out sizes with 0 and shows how many are left; checkout refuses more than is left (`not_enough_stock`) and gives such sessions the 30-min expiry. A second payment beyond what was left gets `oversold`: refund it.
+
+**Freak Gest edits this catalogue.** The Supabase function `site-produtos` (FREAK-CLIENTE repo) adds and removes products here: it creates the Stripe Product + Price, then commits the new block to `products.ts` (after the last product of the same first category) and the photos to `public/images/products/<folder>/N.webp` in one commit, authored "Freak Gest". A price change is a new Stripe price and a new `_id`. Keep the block format (two-space `{` … `},` per product) so it can find them.
+
 **Important**: `discountPrice` is the actual final price shown to the customer. It is NOT a discount amount to subtract from `price`. Stripe prices are set to the correct final amounts.
 
 ## Stripe Integration

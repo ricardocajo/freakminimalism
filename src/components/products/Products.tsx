@@ -7,7 +7,7 @@ import { Product } from "@/types/types";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
-import { isUnique } from "@/data/options";
+import { isCounted, isUnique } from "@/data/options";
 import { useSoldOut } from "@/lib/useSoldOut";
 
 interface ProductsProps {
@@ -54,6 +54,11 @@ export const Products = ({ products, extraClassname = "" }: ProductsProps) => {
               {isUnique(product) && (
                 <span className="absolute top-2 right-2 z-10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white bg-black/70 border border-white/30 rounded-full">
                   {t("productDetails.uniquePiece")}
+                </span>
+              )}
+              {isCounted(product) && (
+                <span className="absolute top-2 right-2 z-10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white bg-black/70 border border-white/30 rounded-full">
+                  {t("productDetails.inStock")}
                 </span>
               )}
               {hasDiscount && (

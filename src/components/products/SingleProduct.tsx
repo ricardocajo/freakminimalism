@@ -14,8 +14,9 @@ import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
-import { useSoldOut } from "@/lib/useSoldOut";
-import { colorName, isUnique, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
+import { useSoldOut, useUnits } from "@/lib/useSoldOut";
+import { stockKey } from "@/lib/stockKey";
+import { colorName, isCounted, isReadyMade, isUnique, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
 
 interface SingleProductProps {
   product: Product;
@@ -30,10 +31,22 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
   const language = resolveLang(i18n.language);
   const options = productOptions(product);
   const unique = isUnique(product);
-  const sold = useSoldOut().has(product._id);
+  const counted = isCounted(product);
+  const soldOut = useSoldOut().has(product._id);
+  const units = useUnits(product._id);
   const [selectedColor, setSelectedColor] = useState<string | null>(only(options.colors)?.id ?? null);
   const [selectedSize, setSelectedSize] = useState<string | null>(only(options.sizes));
   const [selectedThread, setSelectedThread] = useState<string | null>(only(options.threadColors)?.id ?? null);
+
+  // Counted pieces: units left per colour/size (null until /api/stock answers).
+  const unitsOf = (color: string | null, size: string) =>
+    !counted || !units
+      ? null
+      : color
+        ? (units[stockKey(color, size)] ?? 0)
+        : options.colors.reduce((n, c) => n + (units[stockKey(c.id, size)] ?? 0), 0);
+  const left = selectedSize ? unitsOf(selectedColor, selectedSize) : null;
+  const sold = soldOut || (counted && left === 0 && !!selectedColor);
 
   const swatches = (list: ColorChoice[], selected: string | null, onSelect: (id: string) => void, small = false) =>
     list.map((color) => {
@@ -71,6 +84,10 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                 <span className="self-start px-2 py-0.5 text-xs font-semibold tracking-wide uppercase border rounded-full border-white/40">
                   {sold ? t("productDetails.sold") : t("productDetails.uniquePiece")}
                 </span>
+              ) : counted ? (
+                <span className="self-start px-2 py-0.5 text-xs font-semibold tracking-wide uppercase border rounded-full border-white/40">
+                  {soldOut ? t("productDetails.soldOut") : t("productDetails.inStock")}
+                </span>
               ) : null}
               <h1 className="text-3xl font-bold">
                 {product.translations[language].name}
@@ -97,26 +114,30 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                   <span className="text-lg font-semibold">{formatPrice(product.price, i18n.language)}</span>
                 )}
               </div>
-              {!unique && MADE_TO_ORDER_DAYS ? (
+              {!isReadyMade(product) && MADE_TO_ORDER_DAYS ? (
                 <p className="text-xs text-[#A1A1A1]">{t("productDetails.madeToOrder", { days: MADE_TO_ORDER_DAYS })}</p>
               ) : null}
             </div>
             <div className="flex flex-col gap-5 p-5">
               <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.size")}>
-                {options.sizes.map((size) => (
+                {options.sizes.map((size) => {
+                  const none = unitsOf(selectedColor, size) === 0;
+                  return (
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
                     aria-pressed={selectedSize === size}
+                    title={none ? t("productDetails.soldOut") : undefined}
                     className={`flex items-center justify-center min-w-[3.5rem] border border-solid px-3 py-1.5 rounded transition duration-150 ease text-13 ${
                       selectedSize === size
                         ? "bg-white text-black border-white"
                         : "bg-black border-border-primary hover:border-border-secondary"
-                    }`}
+                    }${none ? " line-through opacity-50" : ""}`}
                   >
                     <span>{t(`sizes.${size}`, { defaultValue: size })}</span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
               <div className="flex flex-col gap-2.5">
                 {options.colors.length > 1 ? (
@@ -129,6 +150,9 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
                   {swatches(options.colors, selectedColor, setSelectedColor)}
                 </div>
               </div>
+              {counted && left !== null && left > 0 && selectedColor ? (
+                <p className="text-xs text-[#A1A1A1]">{t("productDetails.unitsLeft", { count: left })}</p>
+              ) : null}
               {options.threadColors.length > 0 ? (
                 <div className="flex flex-col gap-2.5">
                   <span className="text-sm text-[#A1A1A1]">
@@ -143,7 +167,9 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
             </div>
             <div className="border-t border-solid border-border-primary">
               {sold ? (
-                <p className="p-5 text-sm text-center text-[#A1A1A1]">{t("productDetails.soldNote")}</p>
+                <p className="p-5 text-sm text-center text-[#A1A1A1]">
+                  {counted ? (soldOut ? t("productDetails.soldOutNote") : t("productDetails.variantSoldOut")) : t("productDetails.soldNote")}
+                </p>
               ) : (
               <AddToCart
                 product={product}

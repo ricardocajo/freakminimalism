@@ -115,7 +115,13 @@
     "uniquePiece": "One of a kind",
     "madeToOrder": "Made to order · ships in {{days}} working days",
     "sold": "Sold",
-    "soldNote": "This one-of-a-kind piece has found its owner. See other pieces below."
+    "soldNote": "This one-of-a-kind piece has found its owner. See other pieces below.",
+    "inStock": "In stock",
+    "soldOut": "Sold out",
+    "unitsLeft_one": "Only {{count}} left",
+    "unitsLeft_other": "{{count}} left",
+    "variantSoldOut": "Sold out in this colour and size. Pick another.",
+    "soldOutNote": "This piece has sold out. See other pieces below."
   },
   "sizeGuidePage": {
     "title": "Size guide",
@@ -192,7 +198,8 @@
     "too_many_units": "You can buy up to 20 units of each product per order.",
     "invalid_item": "A product in your cart is no longer available. Remove it and try again.",
     "empty_cart": "Your cart is empty.",
-    "sold_out": "A one-of-a-kind piece in your cart has just sold and was removed. Check your cart and try again."
+    "sold_out": "A one-of-a-kind piece in your cart has just sold and was removed. Check your cart and try again.",
+    "not_enough_stock": "There aren't enough units left of something in your cart. Check the quantities and try again."
   },
   "errorPage": {
     "title": "Something went wrong",

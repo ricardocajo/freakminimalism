@@ -71,10 +71,16 @@ const fromCatalogue = (name: string): ColorChoice => ({ id: name, css: colorMapp
 
 export const isUnique = (product: Product) => product.edition === "unique";
 
+/** Ready-made pieces with units counted per colour/size (see lib/stock.ts). */
+export const isCounted = (product: Product) => product.edition === "stock";
+
+/** Ready-made (unique or counted): own colours/sizes, no blank, no thread choice, no make-to-order wait. */
+export const isReadyMade = (product: Product) => isUnique(product) || isCounted(product);
+
 export function productOptions(product: Product): ProductOptions {
-  const blank = !isUnique(product) && product.blank ? BLANKS[product.blank] : undefined;
+  const blank = !isReadyMade(product) && product.blank ? BLANKS[product.blank] : undefined;
   const threads =
-    isUnique(product) || !product.threadColors
+    isReadyMade(product) || !product.threadColors
       ? []
       : product.threadColors === "all"
         ? THREAD_COLORS

@@ -5,7 +5,7 @@ import { isValidEmail } from '@/lib/email';
 import { isTestOnlyCart, shippingCentsFor, toCents } from '@/lib/shop';
 import { isUnique, isValidChoice } from '@/data/options';
 import type { Product } from '@/types/types';
-import { isSold, isUniqueId } from '@/lib/stock';
+import { getUnits, isCountedId, isSold, isUniqueId, stockKey } from '@/lib/stock';
 import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom } from '@/app/customize/pricing';
 import { validateCustomSpec } from '@/app/customize/validate';
 import { customDescription, customName, designPaths } from '@/app/customize/describe';
@@ -165,8 +165,8 @@ export async function POST(request: Request) {
       }
     }
 
-    // One-off pieces: refuse any that has already sold, and keep the payment
-    // page open only 30 minutes (Stripe's minimum) so two buyers rarely overlap.
+    // One-off and counted pieces: refuse any that has already sold, and keep the
+    // payment page open only 30 minutes (Stripe's minimum) so two buyers rarely overlap.
     const uniqueInCart = Array.from(unitsPerProduct.keys()).filter(isUniqueId);
     if (uniqueInCart.length > 0) {
       const soldFlags = await Promise.all(uniqueInCart.map((id) => isSold(stripe, id)));
@@ -175,7 +175,29 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'sold_out', ids: sold }, { status: 409 });
       }
     }
-    const expiry = uniqueInCart.length > 0 ? { expires_at: Math.floor(Date.now() / 1000) + 30 * 60 + 60 } : {};
+    // Counted pieces: refuse a colour/size asked for in more units than are left.
+    const countedInCart = Array.from(unitsPerProduct.keys()).filter(isCountedId);
+    if (countedInCart.length > 0) {
+      const left = new Map(
+        await Promise.all(countedInCart.map(async (id) => [id, await getUnits(stripe, id)] as const)),
+      );
+      const asked = new Map<string, number>();
+      for (const v of variants.values()) {
+        if (!isCountedId(v.product._id)) continue;
+        const k = v.product._id + '\n' + stockKey(v.color, v.size);
+        asked.set(k, (asked.get(k) || 0) + v.quantity);
+      }
+      const short = new Set<string>();
+      for (const [k, qty] of asked) {
+        const [id, variant] = k.split('\n');
+        if ((left.get(id)?.[variant] ?? 0) < qty) short.add(id);
+      }
+      if (short.size > 0) {
+        return NextResponse.json({ error: 'not_enough_stock', ids: Array.from(short) }, { status: 409 });
+      }
+    }
+    const holdsStock = uniqueInCart.length > 0 || countedInCart.length > 0;
+    const expiry = holdsStock ? { expires_at: Math.floor(Date.now() / 1000) + 30 * 60 + 60 } : {};
 
     // Stripe gets one line per price; the colour/size/thread of each unit goes
     // in the session metadata and the payment description, where the shop sees it.

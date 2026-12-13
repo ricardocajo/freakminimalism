@@ -32,8 +32,10 @@ export interface Product {
   /**
    * "unique": a one-off piece, sold once in the colour/size above.
    * "made-to-order" (default): unlimited, in every colour/size it can be made in.
+   * "stock": ready-made pieces counted per colour/size. The units live on the Stripe
+   *   price (metadata `stock`, see lib/stock.ts) and go down when an order is paid.
    */
-  edition?: "unique" | "made-to-order";
+  edition?: "unique" | "made-to-order" | "stock";
   /** BLANKS id in data/options.ts: sizes and colours come from that blank. */
   blank?: string;
   /** Thread colours the customer may pick: "all", a list of THREAD_COLORS ids, or none. */
