@@ -528,23 +528,6 @@ export const products: Product[] = [
     sizes: ["Tamanho Único"],
   },
   {
-    _id: "price_1UEpNBCTQhRcTCnZZX0dcdRD",
-    translations: {
-      en: { name: "Beaded Bracelet", description: "Handmade bracelet with purple and lilac beads on a cord. One-off piece: there is only this one.", composition: "To be confirmed", care: "Keep away from water, perfume and creams. Store somewhere dry." },
-      pt: { name: "Pulseira de Contas", description: "Pulseira feita à mão, com contas roxas e lilás num cordão. Peça única: só existe esta.", composition: "A confirmar", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
-      es: { name: "Pulsera de Cuentas", description: "Pulsera hecha a mano, con cuentas moradas y lilas en un cordón. Pieza única: solo existe esta.", composition: "Por confirmar", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
-    },
-    edition: "unique",
-    price: 2.5,
-    categories: ["artesanato"],
-    images: [
-      "/images/products/beaded-bracelet/1.webp",
-      "/images/products/beaded-bracelet/2.webp",
-    ],
-    colors: ["Purple"],
-    sizes: ["Tamanho Único"],
-  },
-  {
     _id: "price_1UEpNDCTQhRcTCnZVzw3sfYC",
     translations: {
       en: { name: "Painting “-”", description: "Abstract painting: geometric shapes in aqua, orange and black, with fluid swirls of purple and blue. One-off piece: there is only this one.", composition: "To be confirmed", care: "Hang away from direct sunlight and damp. Dust with a soft, dry cloth." },
