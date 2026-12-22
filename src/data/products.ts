@@ -460,24 +460,6 @@ export const products: Product[] = [
     threadColors: "all",
   },
   {
-    _id: "price_1UA9ciCTQhRcTCnZ4MyQ9c92",
-    translations: {
-      en: { name: "Substance Abuser T-Shirt", description: "T-shirt with “Substance Abuser” embroidered in white across the chest. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "T-Shirt Substance Abuser", description: "T-shirt com «Substance Abuser» bordado a branco no peito. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Camiseta Substance Abuser", description: "Camiseta con «Substance Abuser» bordado en blanco en el pecho. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
-    },
-    price: 17,
-    categories: ["man"],
-    images: [
-      "/images/products/substance-abuser-tshirt/1.webp",
-      "/images/products/substance-abuser-tshirt/2.webp",
-    ],
-    colors: ["Black"],
-    sizes: ["M"],
-    blank: "king-t-shirt-150",
-    threadColors: "all",
-  },
-  {
     _id: "price_1UA9cjCTQhRcTCnZXAlqZZLt",
     translations: {
       en: { name: "Sunflower T-Shirt", description: "T-shirt with a golden sunflower and pink flowers embroidered on the front. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
