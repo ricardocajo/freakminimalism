@@ -404,13 +404,13 @@ export const products: Product[] = [
     threadColors: "all",
   },
   {
-    _id: "price_1UA9cgCTQhRcTCnZLmmTunvo",
+    _id: "price_1UpVr4CTQhRcTCnZY180Zamp",
     translations: {
       en: { name: "Montijo T-Shirt", description: "T-shirt with a colour image of Montijo and the words “Montijo, Portugal”. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
       pt: { name: "T-Shirt Montijo", description: "T-shirt com uma imagem a cores do Montijo e a assinatura «Montijo, Portugal». Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
       es: { name: "Camiseta Montijo", description: "Camiseta con una imagen a color de Montijo y la firma «Montijo, Portugal». Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
     },
-    price: 17,
+    price: 12,
     categories: ["man"],
     images: [
       "/images/products/montijo-tshirt/1.webp",
