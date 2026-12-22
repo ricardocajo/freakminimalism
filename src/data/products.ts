@@ -296,24 +296,6 @@ export const products: Product[] = [
     sizes: ["Tamanho Único"],
   },
   {
-    _id: "price_1UA9cYCTQhRcTCnZR6BYtDcJ",
-    translations: {
-      en: { name: "Courage Dog Sweatshirt 1", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, looking as scared as ever. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Sweat Courage Dog 1", description: "Sweat preta com o Courage, o cão cobarde, bordado em grande nas costas, com o ar assustado de sempre. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Courage Dog 1", description: "Sudadera negra con Coraje, el perro cobarde, bordado en grande en la espalda, con su cara de susto de siempre. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
-    },
-    price: 45,
-    categories: ["man"],
-    images: [
-      "/images/products/courage-dog-set-1/1.webp",
-      "/images/products/courage-dog-set-1/2.webp",
-    ],
-    colors: ["Black"],
-    sizes: ["M"],
-    blank: "king-sweat",
-    threadColors: "all",
-  },
-  {
     _id: "price_1UA9cZCTQhRcTCnZETSOCvlK",
     translations: {
       en: { name: "Courage Dog Sweatshirt 2", description: "Black sweatshirt with Courage the Cowardly Dog embroidered large on the back, running off with red eyes. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
