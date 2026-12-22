@@ -494,23 +494,6 @@ export const products: Product[] = [
     sizes: ["Tamanho Único"],
   },
   {
-    _id: "price_1UEpN9CTQhRcTCnZ5dLMtRT0",
-    translations: {
-      en: { name: "Feather Earring", description: "Handmade earring with pink and white feathers and beads. One-off piece: there is only this one.", composition: "To be confirmed", care: "Keep away from water, perfume and creams. Store somewhere dry." },
-      pt: { name: "Brinco Pena", description: "Brinco feito à mão, com penas cor-de-rosa e brancas e contas. Peça única: só existe esta.", composition: "A confirmar", care: "Evita o contacto com água, perfume e cremes. Guarda num sítio seco." },
-      es: { name: "Pendiente Pluma", description: "Pendiente hecho a mano, con plumas rosas y blancas y cuentas. Pieza única: solo existe esta.", composition: "Por confirmar", care: "Evita el contacto con agua, perfume y cremas. Guárdala en un lugar seco." },
-    },
-    edition: "unique",
-    price: 5,
-    categories: ["artesanato"],
-    images: [
-      "/images/products/feather-earring/1.webp",
-      "/images/products/feather-earring/2.webp",
-    ],
-    colors: ["Pink"],
-    sizes: ["Tamanho Único"],
-  },
-  {
     _id: "price_1UEpNACTQhRcTCnZggfFb7bX",
     translations: {
       en: { name: "Medium Dreamcatcher", description: "Handmade dreamcatcher in purple and lilac, with tassels and a clip to hang it. One-off piece: there is only this one.", composition: "To be confirmed", care: "Dust gently with a dry cloth or a soft brush." },
