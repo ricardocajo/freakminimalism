@@ -314,24 +314,6 @@ export const products: Product[] = [
     threadColors: "all",
   },
   {
-    _id: "price_1UA9caCTQhRcTCnZBAcIq67E",
-    translations: {
-      en: { name: "Wonder Woman Hoodie", description: "Hoodie with the Wonder Woman emblem embroidered large on the front, in red, gold and blue. Made to order: pick the size, colour and thread colour.", composition: "100% cotton", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
-      pt: { name: "Hoodie Wonder Woman", description: "Hoodie com o emblema da Wonder Woman bordado em grande à frente, a vermelho, dourado e azul. Por encomenda: escolhe o tamanho, a cor e a cor da linha.", composition: "100% algodão", care: "Lava do avesso a 30 °C. Não passes a ferro por cima do design nem uses a máquina de secar." },
-      es: { name: "Sudadera Wonder Woman", description: "Sudadera con capucha con el emblema de Wonder Woman bordado en grande delante, en rojo, dorado y azul. Por encargo: elige la talla, el color y el color del hilo.", composition: "100% algodón", care: "Lava del revés a 30 °C. No planches sobre el diseño ni uses la secadora." },
-    },
-    price: 36,
-    categories: ["woman"],
-    images: [
-      "/images/products/wonder-woman-sweatshirt/1.webp",
-      "/images/products/wonder-woman-sweatshirt/2.webp",
-    ],
-    colors: ["Black"],
-    sizes: ["M"],
-    blank: "queen-hood",
-    threadColors: "all",
-  },
-  {
     _id: "price_1UA9cbCTQhRcTCnZMibfPIke",
     translations: {
       en: { name: "MandalaKaos Towel", description: "Grey towel with a line-drawn snake and the Freak Minimalism logo. In partnership with MandalaKaos.", composition: "To be confirmed", care: "Wash inside out at 30 °C. Don't iron over the design or tumble dry." },
