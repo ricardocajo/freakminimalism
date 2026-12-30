@@ -6,15 +6,19 @@ Last checked: 30 Dec 2026 (live site, Stripe account and FREAK CARD setup).
 
 Checked on the live site up to the Stripe page, without paying: Stripe's
 language and shipping line (PT/EN/ES), the back arrow (the cart is kept), a
-valid and a made-up promo code, the FREAK CARD email sent to Stripe, and a
+valid and a made-up promo code, and a
 T-shirt with two uploaded designs (price, `custom_1`, both files stored). Only
 a real payment can prove these:
 
-- [ ] **Shop + FREAK CARD:** buy a hoodie with a member's email in "És membro
-  FREAK CARD?", without changing the thread colour. The payment description
-  has the size and colour and says "linha como na foto"; the points appear on
-  the card (3 per €, times the plan, shipping excluded). Refund it: the points
-  go away.
+- [ ] **Shop + FREAK CARD:** in the cart, open "És membro FREAK CARD?", sign in
+  with the emailed code and buy a hoodie without changing the thread colour.
+  With an Ultimate account the total loses 10% and the shipping, and Stripe
+  shows the same total as the cart. The payment description starts with
+  "[Ultimate Freak]", has the size and colour and says "linha como na foto";
+  the points appear on the card (3 per €, times the plan, shipping excluded).
+  Refund it: the points go away.
+- [ ] **Free embroidery (Ultimate):** customise a T-shirt with a small
+  embroidery: 5 € come off. After paying, the next one the same month pays it.
 - [ ] **One-off piece:** see "One-off pieces" below.
 - [ ] **Restricted promo code** (first order only, or a minimum amount): the
   cart shows the "invalid code" message. No such code exists today, so test it

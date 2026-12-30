@@ -75,7 +75,10 @@ src/
     whatsapp.ts           # Shop number, whatsappHref()
     shop.ts               # Shipping rate, test-cart rule, formatPrice: shared by checkout and the UI
     site.ts               # SITE_URL (from NEXT_PUBLIC_SITE_URL)
-    freakCard.ts          # FREAK CARD member cookie
+    freakCardAuth.ts      # FREAK CARD sign-in in the browser (code by email, session)
+    freakCardServer.ts    # Asks Supabase for the member's perks (checkout route only)
+    memberPerks.ts        # orderPerks(): what a plan takes off an order, shared by cart and checkout
+    release.ts, useLaunch.ts # Launch dates (`releaseAt`) and members' early access
     email.ts              # Email validation
   libs/utils.ts           # resolveLang, misc helpers
   helpers/colorMapping.ts # Product colour name → CSS colour for swatches
@@ -144,6 +147,13 @@ treats an archived product/price as sold. `/api/stock` (cached 60 s) feeds
 "Vendida". Checkout refuses them (`sold_out`) and gives sessions with one a
 30-min expiry. A second payment for the same piece gets `oversold` in its
 metadata: refund it. `scripts/stripe-restock.mjs <priceId>` puts one back.
+
+**Launches** (`releaseAt`, ISO date with time zone, e.g. `"2027-01-15T18:00:00Z"`):
+until then the product stays out of the grids, search and sitemap; its direct
+link shows "Disponível a …" and only members with early access can buy it
+(Ultimate 48 h before, Mega 24 h). The checkout refuses everyone else
+(`not_released`). The page unlocks by itself at launch time, but the grids and
+sitemap are built at deploy: **redeploy at launch time** so it appears in them.
 
 **Counted pieces** (`edition: "stock"`) are ready-made and sold in fixed colours/sizes (no blank, no thread choice). Their units live on the Stripe price, metadata `stock` = JSON `{"<colour>|<size>": units}` (`src/lib/stock.ts`). The store program (Freak Gest, through the Supabase function `site-produtos` in the FREAK-CLIENTE repo) writes it when it puts a piece on sale or changes the units; the storefront webhook takes paid units off (sessions already counted are kept in `stock_sessions`). `/api/stock` returns `units` per price ID; the product page greys out sizes with 0 and shows how many are left; checkout refuses more than is left (`not_enough_stock`) and gives such sessions the 30-min expiry. A second payment beyond what was left gets `oversold`: refund it.
 
