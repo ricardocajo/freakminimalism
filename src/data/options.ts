@@ -55,7 +55,7 @@ export interface ColorChoice {
 export interface ProductOptions {
   sizes: string[];
   colors: ColorChoice[];
-  /** Empty when the thread colour can't be chosen (it stays as in the photo). */
+  /** Alternatives to the thread colours in the photo; empty when they can't be changed. */
   threadColors: ColorChoice[];
 }
 
@@ -77,6 +77,19 @@ export const isCounted = (product: Product) => product.edition === "stock";
 /** Ready-made (unique or counted): own colours/sizes, no blank, no thread choice, no make-to-order wait. */
 export const isReadyMade = (product: Product) => isUnique(product) || isCounted(product);
 
+/** Fails the build when a photo colour isn't one the product can be made in (e.g. renamed in the spreadsheet). */
+function pickPhotoColors(product: Product, available: ColorChoice[]): ColorChoice[] {
+  return Object.keys(product.photoColors!).map((id) => {
+    const color = available.find((c) => c.id === id);
+    if (!color) throw new Error(`${product.translations.pt.name} (${product._id}): photo colour "${id}" is not available`);
+    return color;
+  });
+}
+
+/** Photo of the product in a colour; the main photo when that colour has none of its own. */
+export const photoFor = (product: Product, color: string | null): string =>
+  (color && product.photoColors?.[color]) || product.images[0];
+
 export function productOptions(product: Product): ProductOptions {
   const blank = !isReadyMade(product) && product.blank ? BLANKS[product.blank] : undefined;
   const threads =
@@ -85,9 +98,10 @@ export function productOptions(product: Product): ProductOptions {
       : product.threadColors === "all"
         ? THREAD_COLORS
         : THREAD_COLORS.filter((c) => (product.threadColors as string[]).includes(c.id));
+  const colors = blank ? blank.colors.map(fromOption) : product.colors.map(fromCatalogue);
   return {
     sizes: blank?.sizes ?? product.sizes,
-    colors: blank ? blank.colors.map(fromOption) : product.colors.map(fromCatalogue),
+    colors: product.photoColors ? pickPhotoColors(product, colors) : colors,
     threadColors: threads.map(fromOption),
   };
 }
@@ -100,7 +114,7 @@ export function isValidChoice(
   const opts = productOptions(product);
   if (typeof choice.color !== "string" || !opts.colors.some((c) => c.id === choice.color)) return false;
   if (typeof choice.size !== "string" || !opts.sizes.includes(choice.size)) return false;
-  if (opts.threadColors.length === 0) return choice.threadColor === undefined || choice.threadColor === null;
+  if (choice.threadColor === undefined || choice.threadColor === null) return true;
   return typeof choice.threadColor === "string" && opts.threadColors.some((c) => c.id === choice.threadColor);
 }
 

@@ -56,6 +56,7 @@ src/
       page.tsx            # Customization order page (client component, large)
       data.ts             # Static data: CATEGORIES, COLOR_CODE_MAP, helpers
     delivery/             # Delivery info (Portugal only; price from lib/shop.ts)
+    safe-shopping/        # "Compra segura": how payment, delivery and help work (only state what is true today)
     size-guide/           # Supplier size charts per category (`charts` list in page.tsx)
     success/              # Post-checkout success page
     actions.ts            # Product lookup helpers (pure functions, no async)
@@ -70,6 +71,8 @@ src/
   contexts/
     CartContext.tsx        # Cart state with localStorage persistence
   lib/
+    search.ts             # Search over name, category, colour and synonyms (add words people type to SYNONYMS)
+    whatsapp.ts           # Shop number, whatsappHref()
     shop.ts               # Shipping rate, test-cart rule, formatPrice: shared by checkout and the UI
     site.ts               # SITE_URL (from NEXT_PUBLIC_SITE_URL)
     freakCard.ts          # FREAK CARD member cookie
@@ -104,7 +107,8 @@ interface Product {
   categories: string[];  // Lowercase tags e.g. ["hats"], ["tshirts"], ["parcerias"]
   edition?: "unique" | "made-to-order"; // default made-to-order
   blank?: string;        // BLANKS id in data/options.ts: sizes/colours come from the blank
-  threadColors?: "all" | string[]; // THREAD_COLORS ids the customer may pick
+  photoColors?: Record<string, string>; // colours seen in the photos → the photo showing each; the only ones sold
+  threadColors?: "all" | string[]; // THREAD_COLORS ids the customer may pick instead of the photo's
 }
 ```
 
@@ -112,7 +116,13 @@ interface Product {
 sizes/colours/thread colours through `productOptions()` in
 [src/data/options.ts](src/data/options.ts) (never `product.colors` directly).
 `BLANKS`, `THREAD_COLORS`, `MADE_TO_ORDER_DAYS` and `CUSTOM_DAYS` live there.
-With several options nothing is pre-selected.
+`photoColors` limits a product to the colours in its photos (blank colour ids for
+products with a `blank`) and gives the photo shown in the gallery and cart for
+each. A colour the blank doesn't have makes the build fail on purpose. Without
+`photoColors`, a product with a `blank` offers every colour of the blank.
+The colour of the first photo starts selected; the size never does (a wrong
+default would be ordered by mistake). The thread colour is optional: none means
+"as in the photo" ("linha como na foto" in the payment description).
 
 **Catalogue data comes from `docs/catalogue-data.xlsx`.** Edit the spreadsheet
 (prices, sizes, colours you can sell, thread colours, embroidery/patch prices,
@@ -148,7 +158,7 @@ metadata: refund it. `scripts/stripe-restock.mjs <priceId>` puts one back.
 - Every cart line's colour/size/thread is checked against `productOptions()`. Catalogue lines go to Stripe grouped by price ID; the variants are in session metadata `items` (`priceId:size:color:thread:qty;…`, split into `items_2`… past 500 chars) and in the payment description. Customised pieces (Personalizar) go as `price_data` lines priced on the server, with `custom_N` / `custom_N_notes` metadata.
 - Stripe's page language follows the site: the cart sends `locale`, the route sets `locale: 'pt' | 'en-GB' | 'es'` and a matching shipping label.
 - Promo codes: resolved server-side via `stripe.promotionCodes.list()` before session creation
-- Success URL includes `?session_id={CHECKOUT_SESSION_ID}` — the success page validates this param before clearing the cart. Direct `/success` visits redirect home.
+- Success URL includes `?session_id={CHECKOUT_SESSION_ID}` — the success page validates this param before clearing the cart. Direct `/success` visits redirect home. The page stays open (no timed redirect) and says what happens next.
 - Required env vars: `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL`; `STRIPE_WEBHOOK_SECRET` once one-off pieces are used.
 
 ### Local Stripe access (for scripted catalogue changes)
@@ -213,11 +223,13 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 ## Customize Page
 
 - [src/app/customize/page.tsx](src/app/customize/page.tsx) — guided order in four steps (piece → colour & size → embroidery → summary; patches: piece → size → design → summary) with a stepper and a sticky price bar. Pedido Especial is a WhatsApp link on the first step.
-- [data.ts](src/app/customize/data.ts) — `CATEGORIES` (each model has a card `image`: a real front photo, white so it reads on the dark page), print profiles and areas, size scaling (`SIZE_FACTOR`: XS–3XL, kids 2–14 anos; it stops growing above XL), `densityOptions`, WhatsApp number.
+- [data.ts](src/app/customize/data.ts) — `CATEGORIES` (each model has a card `image`: a real front photo, white so it reads on the dark page), print profiles and areas, size scaling (`SIZE_FACTOR`: XS–3XL, kids 2–14 anos; it stops growing above XL), `densityOptions`.
+- Defaults: the first position of the profile (smallest, cheapest) and the colour of the model's card photo start selected; one position always stays. "Continuar" is never disabled: it scrolls to what is missing (`stepMissing`). Without a design file the customer ticks "envio por WhatsApp" and the summary ends on WhatsApp.
+- Each step is a history entry (`?step=N`), so the phone's back button goes back a step. The order is kept in `sessionStorage` ([draft.ts](src/app/customize/draft.ts)) and survives a refresh.
 - [pricing.ts](src/app/customize/pricing.ts) — base price per blank (`blankIdFor`: `king-t-shirt-150`, `chapeus-basebol`…, the ids of the "Blanks" tab), price per embroidery tier (`AREA_TIER`), patch prices by size and quantity, all from `catalogue.generated.ts`. `sizesForModel` / `sellableColors` give a model's sizes and colours from its blank (page and `validate.ts`). **A model without a price can't be bought online**: its summary ends in a WhatsApp order instead. Patches sell online up to 50 units and 200 mm (the largest bracket); beyond that, a WhatsApp quote.
 - [validate.ts](src/app/customize/validate.ts) (shared by cart and checkout), [describe.ts](src/app/customize/describe.ts) (Portuguese text for Stripe/WhatsApp; `customDescriptionFor` translates for the cart), [useGarmentPhotos.ts](src/app/customize/useGarmentPhotos.ts) (photo folder, colours, views), `components/Preview.tsx`, `components/DesignDrop.tsx`.
 - Design files upload from the browser to Supabase Storage (see "Design uploads" below); online checkout needs a design for every chosen position.
-- Category/model names, sides, sizes and area labels stay Portuguese in `data.ts` (the shop reads them on Stripe and WhatsApp); the page translates them only for display (`customize.names`, `customize.sides`, `customize.sizes`, `customize.areas`, falling back to the Portuguese value).
+- Category/model names, sides, sizes and area labels stay Portuguese in `data.ts` (the shop reads them on Stripe and WhatsApp); the page translates them only for display, in Portuguese too (King → Homem, "150 g/m² — Luanda" → "Normal") (`customize.names`, `customize.densities`, `customize.sides`, `customize.sizes`, `customize.areas`, falling back to the Portuguese value).
 - Images are listed by [src/app/api/personalizar/images/route.ts](src/app/api/personalizar/images/route.ts). Path traversal is prevented with `SAFE_SEGMENT = /^[a-zA-Z0-9 ._-]+$/` (spaces allowed — real folder names like `MANGA CUMPRIDA` contain spaces) plus a `path.resolve` prefix check.
 - `AbortController` is used for fetch calls so that rapid model/density changes don't cause stale responses to overwrite newer ones. Arrow keys switch views only while the photo has focus.
 
@@ -229,6 +241,7 @@ The `[category]` segment is cosmetic for product pages — lookup is by `[id]` (
 - Customize colour picker shows swatches whose colours come from `customize/swatches.json`, sampled from the photos by `scripts/build-color-swatches.mjs`. **After adding or replacing photos in `public/images/personalizar/`, first run `node scripts/darken-personalizar-photos.mjs` (black background, removes the supplier logo, shrinks to 1600px; preview with `--out DIR`, check any photos it lists as suspicious), then `npm run swatches`** (a colour without an entry shows a striped placeholder). Photos in front/side/back folders must be named `<Model>_<Colour>_Front|Side|Back.jpg` (or `_F/_L/_C`); a misnamed front photo isn't found by the page.
 - Cart icon is a PNG shopping bag (`/carrinho.png`). Keep it; use `drop-shadow` for polish.
 - Color scheme: dark site, all new UI should follow dark theme conventions.
+- Size charts open over the page (`SizeGuideButton`, chart per blank in `data/sizeCharts.ts`) so choices aren't lost. A new blank with a chart needs an entry there.
 - Phones first: product grids are two columns below `sm`; text inputs use `text-base sm:text-sm` (iOS zooms into inputs under 16px); nothing may overflow sideways (wide content such as size charts scrolls inside its own `overflow-x-auto` box). Check new UI at 360px and 390px wide as well as desktop.
 
 ## Supabase / FREAK CARD Integration
@@ -297,7 +310,7 @@ After editing `package.json` (e.g. bumping `stripe` version), run `npm install` 
    Price and writes the real ID back. (Or paste an existing Price ID straight
    from the Stripe dashboard.)
 2. Add product images to `public/images/products/<slug>/`, numbered `1.webp`, `2.webp`, ... — one folder per product. Source photos are converted with sharp: `.rotate()` (bakes in EXIF orientation), resized to 2400px on the long side, WebP quality 90. That lands ~150-500KB per image and matches the `aspect-[2/3]` product grid at 1600x2400.
-3. Fill in `name`, `description`, `composition` and `care` in all three languages (`pt`, `en`, `es`) (they are the page's text for shoppers and Google). A colour not used before needs an entry in the `colors` group of both locale files and in `helpers/colorMapping.ts`.
+3. Fill in `name`, `description`, `composition` and `care` in all three languages (`pt`, `en`, `es`) (they are the page's text for shoppers and Google; leave `composition` empty if unknown and it isn't shown). For a product with a `blank`, set `photoColors` to the colours in the photos. A colour not used before needs an entry in the `colors` group of both locale files and in `helpers/colorMapping.ts`.
 4. If it belongs to a new category, add nav links in the Navbar, a `categorySlugAlias` entry in `actions.ts` if the URL slug differs from the category tag, the slug in `CATEGORY_PATHS` (`src/app/sitemap.ts`) and, for an aliased slug, `menuKeyFor` in `src/app/[category]/page.tsx` (tab title).
 
 5. Run `npm run game:export` to refresh the "Keep It Minimal" game on the FREAK CARD site (writes product thumbnails + `js/jogo-produtos.js` into `../FREAK-CLIENTE`), then commit there and bump `CACHE` in its `sw.js`.

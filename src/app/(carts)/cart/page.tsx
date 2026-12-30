@@ -3,6 +3,7 @@
 import { useCart, maxUnitsOf, unitsOfProduct } from "@/contexts/CartContext";
 import { CUSTOM_DAYS, colorName, productOptions } from "@/data/options";
 import { customDescriptionFor } from "@/app/customize/describe";
+import { WhatsAppHelp } from "@/components/common/WhatsAppHelp";
 import { isValidEmail } from "@/lib/email";
 import { CartItem } from "@/contexts/CartContext";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ShieldCheck } from "lucide-react";
 import { getProduct, productHref } from "@/app/actions";
 import { resolveLang } from "@/libs/utils";
 import { FREE_SHIPPING_THRESHOLD_CENTS, formatPrice, isTestOnlyCart, shippingCentsFor, toCents } from "@/lib/shop";
@@ -149,7 +150,7 @@ export default function CartPage() {
               <div className="w-6/12 sm:w-full flex justify-between flex-col gap-2.5 p-3.5 bg-background-secondary z-10">
                 <div className="flex justify-between w-full">
                   <Link href={href} className="w-10/12">
-                    <h2 className="text-sm font-semibold truncate">{name}</h2>
+                    <h2 className="text-sm font-semibold line-clamp-2">{name}</h2>
                   </Link>
                   <button
                     aria-label={t("cartPage.remove")}
@@ -209,7 +210,6 @@ export default function CartPage() {
                       +
                     </button>
                   </div>
-                  <div className="text-sm">{price((item.discountPrice ?? item.price) * item.quantity)}</div>
                 </div>
                 <div className="items-center justify-between hidden sm:flex">
                   <div className="flex bg-black w-min">
@@ -366,6 +366,13 @@ export default function CartPage() {
           </div>
         </div>
         )}
+        {cart.length > 0 && (
+          <Link href="/safe-shopping" className="mx-auto mt-6 flex w-fit items-center gap-2 text-sm text-[#A1A1A1] underline-offset-2 hover:text-white hover:underline">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden />
+            {t("cartPage.secure")}
+          </Link>
+        )}
+        {cart.length > 0 && <WhatsAppHelp message="Olá, preciso de ajuda para terminar a minha encomenda no site." className="mt-4" />}
     </div>
   );
 }

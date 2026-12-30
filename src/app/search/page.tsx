@@ -5,17 +5,12 @@ import { Suspense, useMemo } from "react";
 import { storefrontProducts as allProducts } from "@/data/products";
 import { useSoldOut } from "@/lib/useSoldOut";
 import { CustomizeBanner } from "@/components/common/CustomizeBanner";
-import { Product } from "@/types/types";
+import { searchProducts } from "@/lib/search";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
-
-const normalizeText = (text: string): string => {
-  if (!text) return "";
-  return text.normalize("NFD").replace(/[^\w\s]/g, "").toLowerCase();
-};
 
 const SearchContent = () => {
   const searchParams = useSearchParams();
@@ -24,21 +19,10 @@ const SearchContent = () => {
   const language = resolveLang(i18n.language);
 
   const sold = useSoldOut();
-  const filteredProducts = useMemo<Product[]>(() => {
-    const available = allProducts.filter((p) => !sold.has(p._id));
-    if (!query) return available;
-    const normalizedSearch = normalizeText(query.trim());
-
-    return available.filter((product) => {
-      const en = normalizeText(product.translations.en.name);
-      const pt = normalizeText(product.translations.pt.name);
-      const es = normalizeText(product.translations.es.name);
-
-      return (
-        [en, pt, es].some((n) => n.includes(normalizedSearch) || normalizedSearch.includes(n))
-      );
-    });
-  }, [query, sold]);
+  const filteredProducts = useMemo(
+    () => searchProducts(allProducts.filter((p) => !sold.has(p._id)), query),
+    [query, sold],
+  );
 
   return (
     <section>

@@ -1,0 +1,22 @@
+/** Supplier size chart (public/images/measurements/<chart>.png) of each blank that has one. */
+export const SIZE_CHARTS: Record<string, string> = {
+  "king-t-shirt-150": "man-tshirt",
+  "king-t-shirt-190": "man-tshirt",
+  "king-hood": "man-hood",
+  "king-sweat": "man-sweat",
+  "king-polo": "man-polo",
+  "king-manga-comprida": "man-longsleeve",
+  "king-zipp": "man-zipp",
+  "queen-t-shirt-150": "woman-tshirt",
+  "queen-t-shirt-190": "woman-tshirt",
+  "queen-hood": "woman-hood",
+  "queen-sweat": "woman-sweat",
+  "queen-polo": "woman-polo",
+  "queen-manga-comprida": "woman-longsleeve",
+  "queen-zipp": "woman-zipp",
+  "kid-t-shirt": "kid-tshirt",
+  "kid-hooded-kids": "kid-hood",
+  "kid-sweat": "kid-sweat",
+  "kid-zipp-kids": "kid-zipp",
+  "unisex-cavas": "man-cavas",
+};

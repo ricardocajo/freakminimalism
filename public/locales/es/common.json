@@ -3,8 +3,7 @@
     "limit_reached": "Puedes añadir hasta 20 unidades de cada producto.",
     "title": "Carrito",
     "added_to_cart": "Añadido al carrito",
-    "add_to_cart": "Añadir al carrito",
-    "adding_to_cart": "Añadiendo al carrito..."
+    "add_to_cart": "Añadir al carrito"
   },
   "navbar": {
     "about": "Sobre nosotros",
@@ -51,7 +50,8 @@
     "customize": "Personalizar",
     "sizeGuide": "Guía de tallas",
     "delivery": "Envíos",
-    "trademark": "Marca registrada"
+    "trademark": "Marca registrada",
+    "safeShopping": "Compra segura"
   },
   "about": {
     "title": "Esencia",
@@ -61,9 +61,8 @@
   "products": {
     "customizeButton": "Envíanos tu idea",
     "customizeMessage": "◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑",
-    "no_size_message": "Tienes que elegir una talla para guardar el producto",
-    "no_color_message": "Elige un color",
-    "no_thread_message": "Elige el color del hilo"
+    "no_size_message": "Elige una talla para continuar.",
+    "no_color_message": "Elige un color para continuar."
   },
   "cartPage": {
     "emailInvalid": "Este email no parece correcto. Revísalo o deja el campo vacío.",
@@ -99,17 +98,17 @@
       "ariaLabel": "Email FREAK CARD",
       "signIn": "Entra en FREAK CARD para ganar puntos automáticamente"
     },
-    "customGarment": "{{model}} personalizada",
-    "customPatch": "Parche personalizado"
+    "customGarment": "Personalizado: {{model}}",
+    "customPatch": "Parche personalizado",
+    "secure": "Pago seguro con Stripe. Más información"
   },
   "productDetails": {
     "composition": "COMPOSICIÓN",
     "care": "CUIDADOS",
     "youMightAlsoLike": "TAMBIÉN TE PUEDE GUSTAR...",
     "color": "Color",
-    "shippingNote": "Envío a Portugal: {{price}}, gratis desde {{threshold}} · 3-7 días laborables",
+    "shippingNote": "Envío a Portugal: {{price}}, gratis desde {{threshold}} · llega 3-7 días laborables después del envío",
     "size": "Talla",
-    "chooseColor": "elige un color",
     "thread": "hilo",
     "threadColor": "Color del hilo del bordado",
     "uniquePiece": "Pieza única",
@@ -121,7 +120,8 @@
     "unitsLeft_one": "Solo queda {{count}}",
     "unitsLeft_other": "Quedan {{count}}",
     "variantSoldOut": "Agotado en este color y talla. Elige otro.",
-    "soldOutNote": "Este artículo se ha agotado. Mira otras piezas abajo."
+    "soldOutNote": "Este artículo se ha agotado. Mira otras piezas abajo.",
+    "threadAsPhoto": "Como en la foto"
   },
   "sizeGuidePage": {
     "title": "Guía de tallas",
@@ -149,7 +149,8 @@
       "baseball": "Camiseta béisbol",
       "cavas": "Camiseta de tirantes"
     },
-    "chartAlt": "Tabla de tallas: {{garment}} ({{category}})"
+    "chartAlt": "Tabla de tallas: {{garment}} ({{category}})",
+    "howToRead": "A es el ancho del pecho y B el largo, en cm. Mide una prenda tuya y compara. En el móvil, desliza la tabla hacia un lado."
   },
   "deliveryPage": {
     "title": "Información de envío",
@@ -157,16 +158,16 @@
     "shippingOptions": {
       "title": "Plazos y costes",
       "processing": {
-        "title": "Preparación del pedido",
-        "duration": "1-2 días laborables"
+        "title": "Piezas listas",
+        "duration": "Envío en 1-2 días laborables"
       },
       "personalize": {
         "title": "Piezas personalizadas",
-        "duration": "1-2 semanas de producción"
+        "duration": "Envío en unos {{customDays}} días laborables"
       },
       "mainland": {
         "title": "Portugal continental",
-        "duration": "3-7 días laborables",
+        "duration": "Llega 3-7 días laborables después del envío",
         "price": "Envío: {{price}}",
         "free": "Gratis en pedidos desde {{threshold}}"
       },
@@ -175,6 +176,10 @@
         "duration": "Plazo en evaluación",
         "price": "Envío: {{price}}",
         "free": "Gratis en pedidos desde {{threshold}}"
+      },
+      "madeToOrder": {
+        "title": "Piezas hechas por encargo",
+        "duration": "Envío en {{madeToOrderDays}} días laborables"
       }
     },
     "onlyPortugal": "Por ahora solo enviamos a direcciones en Portugal.",
@@ -185,8 +190,13 @@
   },
   "successPage": {
     "title": "¡Pago realizado!",
-    "description": "Gracias por tu compra. En breve volverás a la página de inicio.",
-    "toast": "¡Pago realizado! Hemos recibido tu pedido."
+    "description": "Gracias por tu compra. Ya hemos recibido tu pedido.",
+    "toast": "¡Pago realizado! Hemos recibido tu pedido.",
+    "nextTitle": "Qué pasa ahora",
+    "nextPrepare": "Preparamos tu pedido. Las piezas hechas por encargo salen en {{madeToOrderDays}} días laborables y las personalizadas en unos {{customDays}}.",
+    "nextTracking": "Cuando la enviemos, recibirás el número de seguimiento por email.",
+    "nextArrival": "En Portugal continental, llega 3-7 días laborables después.",
+    "continue": "Seguir viendo la tienda"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -216,7 +226,8 @@
       "sizeTitle": "Tamaño del parche",
       "limits": "Entre 10 y 300 mm por lado.",
       "designTitle": "Tu diseño",
-      "unitPrice": "Precio por parche"
+      "unitPrice": "Precio por parche",
+      "custom": "O escribe tu tamaño:"
     },
     "productImage": "Imagen del producto",
     "approxBackBadge": "Espalda · vista aproximada",
@@ -225,7 +236,7 @@
     "view": "Vista:",
     "approxBack": "Espalda (aproximada — sin foto de la espalda)",
     "embroidery": "Bordado:",
-    "density": "Gramaje",
+    "density": "Grosor del tejido",
     "size": "Talla",
     "views": {
       "Front": "Delante",
@@ -258,7 +269,20 @@
       "Gorro": "Gorro",
       "Panamá": "Panamá",
       "Panamá Curto": "Panamá de ala corta",
-      "Tradicional": "Tradicional"
+      "Tradicional": "Tradicional",
+      "King": "Hombre",
+      "Queen": "Mujer",
+      "Kid": "Niños",
+      "T-Shirt": "Camiseta",
+      "Hood": "Sudadera con capucha",
+      "Sweat": "Sudadera",
+      "Zipp": "Sudadera con cremallera",
+      "Zipp Kids": "Sudadera con cremallera",
+      "Hooded Kids": "Sudadera con capucha",
+      "Polos": "Polo",
+      "Polar Gama Women": "Chaqueta polar",
+      "Cavas": "Camiseta de tirantes",
+      "Patches": "Parches"
     },
     "intro": "Elige la pieza, el color y dónde quieres el bordado, sube tu diseño y mira el precio al momento.",
     "progress": "Pasos del pedido",
@@ -271,13 +295,13 @@
       "design": "Diseño"
     },
     "choosePiece": "¿Qué pieza quieres personalizar?",
-    "chooseModel": "Modelos de {{category}}",
+    "chooseModel": "Modelos: {{category}}",
     "from": "desde {{price}}",
     "modelsCount_one": "{{count}} modelo",
     "modelsCount_other": "{{count}} modelos",
     "patchesCard": "Parches bordados para coser o pegar",
     "sizeGuide": "Guía de tallas",
-    "embroideryIntro": "Elige dónde quieres el bordado: hasta una posición delante y una detrás. La caja verde de la foto muestra el tamaño real.",
+    "embroideryIntro": "Ya hemos elegido una posición por ti; cámbiala si quieres. Puedes tener un bordado delante y otro detrás. La foto muestra el tamaño real.",
     "designFor": "Diseño para: {{position}}",
     "threadColor": "Color del hilo",
     "threadDesign": "Colores de mi diseño",
@@ -288,7 +312,6 @@
     "quantity": "Cantidad",
     "notesLabel": "Notas para la tienda (opcional)",
     "notesPlaceholder": "Ej.: colores del bordado, texto exacto, tamaño del logotipo...",
-    "needDesigns": "Sube el diseño de cada posición para pagar online.",
     "buyNow": "Comprar ahora",
     "addToCart": "Añadir al carrito",
     "paymentNote": "Pago seguro con Stripe. Revisamos tu diseño antes de bordar y te contactamos si algo no está claro.",
@@ -300,9 +323,10 @@
     "back": "Volver",
     "next": "Continuar",
     "need": {
-      "garment1": "Elige un color y una talla para continuar.",
-      "garment2": "Elige al menos una posición para el bordado.",
-      "patch1": "Indica el ancho y el alto (entre 10 y 300 mm)."
+      "size": "Elige una talla para continuar.",
+      "design": "Falta el diseño para: {{position}}. Súbelo o marca abajo que lo envías por WhatsApp.",
+      "patchDesign": "Falta tu diseño. Súbelo o marca abajo que lo envías por WhatsApp.",
+      "patch1": "Elige un tamaño o escribe el ancho y el alto (entre 10 y 300 mm)."
     },
     "previewKeys": "Foto de la pieza. Usa las flechas izquierda y derecha para cambiar de vista.",
     "special": {
@@ -320,7 +344,24 @@
       "failed": "No se ha podido subir el archivo. Inténtalo de nuevo."
     },
     "leadTime": "Hecho para ti: envío en unos {{days}} días laborables (incluye preparar el bordado).",
-    "complexNote": "Precios base. Si tu diseño es muy complejo de bordar, hablamos contigo antes de seguir."
+    "complexNote": "Precios base. Si tu diseño es muy complejo de bordar, hablamos contigo antes de seguir.",
+    "densities": {
+      "150": "Normal (150 g/m²)",
+      "190": "Más gruesa (190 g/m²)"
+    },
+    "colorUnavailable": "{{color}} no existe en esta opción. Hemos elegido {{other}}; puedes cambiarlo.",
+    "removeArea": "Quitar este bordado",
+    "designLater": "No tengo el archivo, lo envío por WhatsApp",
+    "designLaterNote": "Terminas el pedido por WhatsApp, en vez de pagar aquí.",
+    "designByWhatsApp": "Envíanos el pedido por WhatsApp y después la imagen de tu diseño. Nos ocupamos del resto contigo.",
+    "uploadInstead": "Prefiero subir el diseño y pagar aquí",
+    "sizeHints": {
+      "card": "tarjeta de visita",
+      "postcard": "postal",
+      "a5": "media hoja A4",
+      "a4": "hoja A4",
+      "a3": "dos hojas A4"
+    }
   },
   "colors": {
     "Black": "Negro",
@@ -333,6 +374,8 @@
     "Purple": "Morado",
     "Teal": "Verde azulado",
     "White": "Blanco",
+    "Dark Green": "Verde oscuro",
+    "Black and White": "Blanco y negro",
     "Black/White": "Negro con rejilla blanca"
   },
   "sizes": {
@@ -355,5 +398,38 @@
     "step3": "Recíbela en casa",
     "cta": "Empezar",
     "imageAlt": "Sudadera negra con sol y luna bordados"
+  },
+  "help": {
+    "whatsapp": "¿Necesitas ayuda? Escríbenos",
+    "close": "Cerrar"
+  },
+  "safeShopping": {
+    "title": "Compra segura",
+    "intro": "Somos una marca portuguesa pequeña, con marca registrada (n.º 716875). Así cuidamos de tu compra.",
+    "payment": {
+      "title": "Pago protegido",
+      "text": "Pagas en la página de Stripe, un servicio de pagos usado en todo el mundo. Nosotros nunca vemos ni guardamos los datos de tu tarjeta."
+    },
+    "price": {
+      "title": "Sin sorpresas en el precio",
+      "text": "El carrito muestra el total con envío e IVA antes de pagar. Ese es el importe que cobra Stripe."
+    },
+    "delivery": {
+      "title": "Entrega con seguimiento",
+      "text": "Enviamos a todo Portugal. Cuando sale tu pedido, recibes el número de seguimiento por email.",
+      "link": "Ver plazos y costes"
+    },
+    "design": {
+      "title": "Revisamos tu diseño",
+      "text": "En las piezas personalizadas, vemos tu diseño antes de bordar. Si algo no está claro, hablamos contigo primero."
+    },
+    "problem": {
+      "title": "¿Algo ha salido mal?",
+      "text": "Si la pieza llega con un defecto o distinta de lo que pediste, o tienes dudas sobre cambios y devoluciones, escríbenos. Hablarás con una persona, no con un robot. Tus derechos como consumidor se aplican siempre."
+    },
+    "privacy": {
+      "title": "Tus datos",
+      "text": "Usamos tu nombre, dirección, email y diseño para hacer y entregar tu pedido."
+    }
   }
 }

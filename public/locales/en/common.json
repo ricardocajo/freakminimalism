@@ -3,8 +3,7 @@
     "limit_reached": "You can add up to 20 units of each product.",
     "title": "Cart",
     "added_to_cart": "Added to cart",
-    "add_to_cart": "Add to cart",
-    "adding_to_cart": "Adding to cart..."
+    "add_to_cart": "Add to cart"
   },
   "navbar": {
     "about": "About",
@@ -51,7 +50,8 @@
     "customize": "Customise",
     "sizeGuide": "Size guide",
     "delivery": "Delivery",
-    "trademark": "Registered trademark"
+    "trademark": "Registered trademark",
+    "safeShopping": "Safe shopping"
   },
   "about": {
     "title": "Essence",
@@ -61,9 +61,8 @@
   "products": {
     "customizeButton": "Send us your idea",
     "customizeMessage": "◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑",
-    "no_size_message": "You have to select a size to save the product",
-    "no_color_message": "Choose a colour",
-    "no_thread_message": "Choose the thread colour"
+    "no_size_message": "Choose a size to continue.",
+    "no_color_message": "Choose a colour to continue."
   },
   "cartPage": {
     "emailInvalid": "This email doesn't look right. Check it, or leave it empty.",
@@ -100,16 +99,16 @@
       "signIn": "Sign in to FREAK CARD to earn points automatically"
     },
     "customGarment": "Customised {{model}}",
-    "customPatch": "Customised patch"
+    "customPatch": "Customised patch",
+    "secure": "Secure payment with Stripe. Learn more"
   },
   "productDetails": {
     "composition": "COMPOSITION",
     "care": "CARE",
     "youMightAlsoLike": "YOU MIGHT ALSO LIKE...",
     "color": "Colour",
-    "shippingNote": "Shipping in Portugal: {{price}}, free from {{threshold}} · 3-7 working days",
+    "shippingNote": "Shipping in Portugal: {{price}}, free from {{threshold}} · arrives 3-7 working days after dispatch",
     "size": "Size",
-    "chooseColor": "choose a colour",
     "thread": "thread",
     "threadColor": "Embroidery thread colour",
     "uniquePiece": "One of a kind",
@@ -121,7 +120,8 @@
     "unitsLeft_one": "Only {{count}} left",
     "unitsLeft_other": "{{count}} left",
     "variantSoldOut": "Sold out in this colour and size. Pick another.",
-    "soldOutNote": "This piece has sold out. See other pieces below."
+    "soldOutNote": "This piece has sold out. See other pieces below.",
+    "threadAsPhoto": "As in the photo"
   },
   "sizeGuidePage": {
     "title": "Size guide",
@@ -149,7 +149,8 @@
       "baseball": "Baseball T-shirt",
       "cavas": "Tank top"
     },
-    "chartAlt": "Size chart: {{garment}} ({{category}})"
+    "chartAlt": "Size chart: {{garment}} ({{category}})",
+    "howToRead": "A is the chest width and B the length, in cm. Measure a piece you own and compare. On a phone, swipe the table sideways."
   },
   "deliveryPage": {
     "title": "Delivery information",
@@ -157,16 +158,16 @@
     "shippingOptions": {
       "title": "Times and costs",
       "processing": {
-        "title": "Order preparation",
-        "duration": "1-2 working days"
+        "title": "Ready-made pieces",
+        "duration": "Ships in 1-2 working days"
       },
       "personalize": {
         "title": "Customised pieces",
-        "duration": "1-2 weeks to make"
+        "duration": "Ships in about {{customDays}} working days"
       },
       "mainland": {
         "title": "Mainland Portugal",
-        "duration": "3-7 working days",
+        "duration": "Arrives 3-7 working days after dispatch",
         "price": "Shipping: {{price}}",
         "free": "Free on orders from {{threshold}}"
       },
@@ -175,6 +176,10 @@
         "duration": "Delivery time under assessment",
         "price": "Shipping: {{price}}",
         "free": "Free on orders from {{threshold}}"
+      },
+      "madeToOrder": {
+        "title": "Made-to-order pieces",
+        "duration": "Ships in {{madeToOrderDays}} working days"
       }
     },
     "onlyPortugal": "For now we only ship to addresses in Portugal.",
@@ -185,8 +190,13 @@
   },
   "successPage": {
     "title": "Payment successful!",
-    "description": "Thank you for your purchase. You will be redirected to the home page shortly.",
-    "toast": "Payment successful! Your order has been placed."
+    "description": "Thank you for your purchase. We have received your order.",
+    "toast": "Payment successful! Your order has been placed.",
+    "nextTitle": "What happens next",
+    "nextPrepare": "We prepare your order. Made-to-order pieces ship in {{madeToOrderDays}} working days and customised ones in about {{customDays}}.",
+    "nextTracking": "Once it ships, you get the tracking number by email.",
+    "nextArrival": "In mainland Portugal it arrives 3-7 working days later.",
+    "continue": "Keep browsing the shop"
   },
   "notFound": {
     "title": "Page not found",
@@ -216,7 +226,8 @@
       "sizeTitle": "Patch size",
       "limits": "Between 10 and 300 mm on each side.",
       "designTitle": "Your design",
-      "unitPrice": "Price per patch"
+      "unitPrice": "Price per patch",
+      "custom": "Or type your own size:"
     },
     "productImage": "Product image",
     "approxBackBadge": "Back · approximate view",
@@ -225,7 +236,7 @@
     "view": "View:",
     "approxBack": "Back (approximate — no photo of the back)",
     "embroidery": "Embroidery:",
-    "density": "Fabric weight",
+    "density": "Fabric thickness",
     "size": "Size",
     "views": {
       "Front": "Front",
@@ -258,7 +269,18 @@
       "Gorro": "Beanie",
       "Panamá": "Panama",
       "Panamá Curto": "Short-brim panama",
-      "Tradicional": "Traditional"
+      "Tradicional": "Traditional",
+      "King": "Men",
+      "Queen": "Women",
+      "Kid": "Kids",
+      "Hood": "Hoodie",
+      "Sweat": "Sweatshirt",
+      "Zipp": "Zip hoodie",
+      "Zipp Kids": "Zip hoodie",
+      "Hooded Kids": "Hoodie",
+      "Polos": "Polo",
+      "Polar Gama Women": "Fleece jacket",
+      "Cavas": "Tank top"
     },
     "intro": "Pick the piece, the colour and where you want the embroidery, upload your design and see the price straight away.",
     "progress": "Order steps",
@@ -271,13 +293,13 @@
       "design": "Design"
     },
     "choosePiece": "Which piece do you want to customise?",
-    "chooseModel": "{{category}} models",
+    "chooseModel": "Models: {{category}}",
     "from": "from {{price}}",
     "modelsCount_one": "{{count}} model",
     "modelsCount_other": "{{count}} models",
     "patchesCard": "Embroidered patches to sew or stick on",
     "sizeGuide": "Size guide",
-    "embroideryIntro": "Choose where you want the embroidery: up to one position on the front and one on the back. The green box on the photo shows the real size.",
+    "embroideryIntro": "We’ve picked a position for you; change it if you like. You can have one embroidery on the front and one on the back. The photo shows the real size.",
     "designFor": "Design for: {{position}}",
     "threadColor": "Thread colour",
     "threadDesign": "My design's colours",
@@ -288,7 +310,6 @@
     "quantity": "Quantity",
     "notesLabel": "Notes for the shop (optional)",
     "notesPlaceholder": "E.g. embroidery colours, exact text, logo size...",
-    "needDesigns": "Upload the design for each position to pay online.",
     "buyNow": "Buy now",
     "addToCart": "Add to cart",
     "paymentNote": "Secure payment with Stripe. We check your design before embroidering and get in touch if anything is unclear.",
@@ -300,9 +321,10 @@
     "back": "Back",
     "next": "Continue",
     "need": {
-      "garment1": "Choose a colour and a size to continue.",
-      "garment2": "Choose at least one embroidery position.",
-      "patch1": "Enter the width and height (10 to 300 mm)."
+      "size": "Choose a size to continue.",
+      "design": "The design for {{position}} is missing. Upload it, or tick below that you’ll send it on WhatsApp.",
+      "patchDesign": "Your design is missing. Upload it, or tick below that you’ll send it on WhatsApp.",
+      "patch1": "Pick a size or type the width and height (10 to 300 mm)."
     },
     "previewKeys": "Photo of the piece. Use the left and right arrow keys to change the view.",
     "special": {
@@ -320,7 +342,24 @@
       "failed": "Couldn't upload the file. Please try again."
     },
     "leadTime": "Made for you: ships in about {{days}} working days (including preparing the embroidery).",
-    "complexNote": "Base prices. If your design is very complex to embroider, we’ll talk to you before going ahead."
+    "complexNote": "Base prices. If your design is very complex to embroider, we’ll talk to you before going ahead.",
+    "densities": {
+      "150": "Regular (150 g/m²)",
+      "190": "Thicker (190 g/m²)"
+    },
+    "colorUnavailable": "{{color}} isn’t available in this option. We picked {{other}}; you can change it.",
+    "removeArea": "Remove this embroidery",
+    "designLater": "I don’t have the file, I’ll send it on WhatsApp",
+    "designLaterNote": "You finish the order on WhatsApp instead of paying here.",
+    "designByWhatsApp": "Send us the order on WhatsApp, then the image of your design. We’ll sort out the rest with you.",
+    "uploadInstead": "I’d rather upload the design and pay here",
+    "sizeHints": {
+      "card": "business card",
+      "postcard": "postcard",
+      "a5": "half an A4 sheet",
+      "a4": "A4 sheet",
+      "a3": "two A4 sheets"
+    }
   },
   "colors": {
     "Black": "Black",
@@ -333,6 +372,8 @@
     "Purple": "Purple",
     "Teal": "Teal",
     "White": "White",
+    "Dark Green": "Dark green",
+    "Black and White": "Black and white",
     "Black/White": "Black with white mesh"
   },
   "sizes": {
@@ -355,5 +396,38 @@
     "step3": "Get it delivered",
     "cta": "Start",
     "imageAlt": "Black hoodie with an embroidered sun and moon"
+  },
+  "help": {
+    "whatsapp": "Need help? Chat with us",
+    "close": "Close"
+  },
+  "safeShopping": {
+    "title": "Safe shopping",
+    "intro": "We are a small Portuguese brand with a registered trademark (no. 716875). This is how we look after your purchase.",
+    "payment": {
+      "title": "Protected payment",
+      "text": "You pay on the page of Stripe, a payment service used all over the world. We never see or store your card details."
+    },
+    "price": {
+      "title": "No price surprises",
+      "text": "The cart shows the total with shipping and VAT before you pay. That is the amount Stripe charges."
+    },
+    "delivery": {
+      "title": "Tracked delivery",
+      "text": "We ship across Portugal. When your order leaves, you get the tracking number by email.",
+      "link": "See times and costs"
+    },
+    "design": {
+      "title": "We check your design",
+      "text": "For customised pieces, we look at your design before embroidering. If anything is unclear, we talk to you first."
+    },
+    "problem": {
+      "title": "Something went wrong?",
+      "text": "If the piece arrives faulty or different from what you ordered, or you have a question about exchanges and returns, write to us. You’ll talk to a person, not a bot. Your consumer rights always apply."
+    },
+    "privacy": {
+      "title": "Your data",
+      "text": "We use your name, address, email and design to make and deliver your order."
+    }
   }
 }

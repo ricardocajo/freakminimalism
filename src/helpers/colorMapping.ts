@@ -12,6 +12,8 @@ export const colorMapping: ColorMapping = {
   Grey: "#808080",
   "Navy-blue": "rgb(10, 8, 21)",
   "Dark Grey": "rgb(63, 63, 63)",
+  "Dark Green": "#17303a",
   // Two-tone (cap with a white mesh back): half and half.
   "Black/White": "linear-gradient(135deg, #000 50%, #fff 50%)",
+  "Black and White": "linear-gradient(135deg, #000 50%, #fff 50%)",
 };

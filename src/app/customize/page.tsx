@@ -1,16 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Minus, Plus, ShoppingBag } from "lucide-react";
 import type { CustomSpec, CartItem } from "@/types/types";
 import { useCart } from "@/contexts/CartContext";
-import { CUSTOM_DAYS, THREAD_COLORS, garmentColorName } from "@/data/options";
+import { SizeGuideButton } from "@/components/common/SizeGuideButton";
+import { WhatsAppHelp } from "@/components/common/WhatsAppHelp";
+import { CUSTOM_DAYS, garmentColorName } from "@/data/options";
 import { formatPrice } from "@/lib/shop";
+import { whatsappHref } from "@/lib/whatsapp";
 import { resolveLang } from "@/libs/utils";
 import {
   CATEGORIES,
@@ -18,16 +20,18 @@ import {
   type PrintArea,
   type PrintSide,
   type Subcategory,
-  WHATSAPP_PHONE,
   densityOptions,
   printAreaMm,
   printProfileFor,
 } from "./data";
-import { MAX_CUSTOM_GARMENTS, MAX_PATCHES_QUOTE, priceCustom, sellableColors, sizesForModel, startingPriceCents } from "./pricing";
+import { MAX_CUSTOM_GARMENTS, MAX_PATCHES_QUOTE, blankIdFor, priceCustom, sellableColors, sizesForModel, startingPriceCents } from "./pricing";
 import { customDescription, customName } from "./describe";
 import { useGarmentPhotos } from "./useGarmentPhotos";
 import { Preview } from "./components/Preview";
 import { DesignDrop, type DesignFile } from "./components/DesignDrop";
+import { ThreadPicker } from "./components/ThreadPicker";
+import { type AreaChoice, type Draft, readDraft, saveDraft } from "./draft";
+import { sizeHintKey } from "./sizeHint";
 
 // Personalizar: a guided order in four steps. Garments: piece → colour & size
 // → embroidery (positions + design files) → summary. Patches: piece → size →
@@ -37,12 +41,10 @@ import { DesignDrop, type DesignFile } from "./components/DesignDrop";
 
 type Step = 0 | 1 | 2 | 3;
 type Flow = "garment" | "patch";
+/** What still has to be chosen before leaving a step. */
+type Missing = "size" | "color" | "design" | "patchSize";
 
-interface AreaChoice {
-  areaId: string;
-  design: DesignFile | null;
-  thread?: string;
-}
+const PATCH_PRESETS_MM = [50, 80, 100];
 
 const GARMENT_CATEGORIES = CATEGORIES.filter((c) => c.subcategories.length > 0);
 const PATCH_PHOTO = "/images/customize-banner.webp";
@@ -63,7 +65,20 @@ const categoryStartCents = (category: Category) => {
   return prices.length ? Math.min(...prices) : null;
 };
 
+const stepFromUrl = (): Step => {
+  const step = Number(new URLSearchParams(window.location.search).get("step"));
+  return step === 1 || step === 2 || step === 3 ? step : 0;
+};
+
+const noopSubscribe = () => () => {};
+
 export default function CustomizePage() {
+  // The saved order only exists in the browser: render empty first, then restart from it.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  return <Customizer key={String(hydrated)} draft={hydrated ? readDraft() : null} />;
+}
+
+function Customizer({ draft }: { draft: Draft | null }) {
   const { t, i18n } = useTranslation();
   const lang = resolveLang(i18n.language);
   const router = useRouter();
@@ -74,16 +89,20 @@ export default function CustomizePage() {
   const areaName = (area: PrintArea) => t(`customize.areas.${area.id}`, { defaultValue: area.label });
   const sideLabel = (side: PrintSide) => t(`customize.sides.${side}`, { defaultValue: side });
 
-  const [flow, setFlow] = useState<Flow>("garment");
-  const [step, setStep] = useState<Step>(0);
-  const [category, setCategory] = useState<Category | null>(null);
-  const [sub, setSub] = useState<Subcategory | null>(null);
-  const [density, setDensity] = useState<string | null>(null);
-  const [size, setSize] = useState<string | null>(null);
-  const [areas, setAreas] = useState<Partial<Record<PrintSide, AreaChoice>>>({});
-  const [notes, setNotes] = useState("");
-  const [quantity, setQuantity] = useState(1);
-  const [patch, setPatch] = useState({ width: "", height: "", design: null as DesignFile | null });
+  const [flow, setFlow] = useState<Flow>(draft?.flow ?? "garment");
+  const [requestedStep, setRequestedStep] = useState<Step>(() => (draft ? stepFromUrl() : 0));
+  const [category, setCategory] = useState<Category | null>(draft?.category ?? null);
+  const [sub, setSub] = useState<Subcategory | null>(draft?.sub ?? null);
+  const [density, setDensity] = useState<string | null>(draft?.density ?? null);
+  const [size, setSize] = useState<string | null>(draft?.size ?? null);
+  const [areas, setAreas] = useState<Partial<Record<PrintSide, AreaChoice>>>(draft?.areas ?? {});
+  // The customer has no design file at hand: the order ends on WhatsApp.
+  const [designLater, setDesignLater] = useState(draft?.designLater ?? false);
+  const [notes, setNotes] = useState(draft?.notes ?? "");
+  const [quantity, setQuantity] = useState(draft?.quantity ?? 1);
+  const [patch, setPatch] = useState(draft?.patch ?? { width: "", height: "", design: null as DesignFile | null });
+  const [showMissing, setShowMissing] = useState(false);
+  const missingRef = useRef<HTMLDivElement>(null);
   const modelsRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -91,10 +110,10 @@ export default function CustomizePage() {
   const profile = printProfileFor(cat, model);
   const sizes = sizesForModel(category?.name ?? "", sub?.name ?? "", density ?? undefined, profile);
   const densities = densityOptions(cat, model);
-  const photos = useGarmentPhotos(flow === "garment" ? sub : null, density);
   // Only the colours the shop can get for this blank (e.g. supplier codes without a name are left out).
   const sellable = category && sub ? sellableColors(category.name, sub.name, density ?? undefined) : null;
-  const colorOptions = sellable ? photos.colorOptions.filter((o) => sellable.has(o.label)) : photos.colorOptions;
+  const photos = useGarmentPhotos(flow === "garment" ? sub : null, density, { sellable, initialColor: draft?.color ?? null });
+  const { colorOptions } = photos;
   const chosenAreas = (["Frente", "Trás"] as PrintSide[])
     .map((side) => areas[side])
     .filter((a): a is AreaChoice => !!a)
@@ -140,21 +159,65 @@ export default function CustomizePage() {
   const canBuyOnline = !!priced && designsReady;
 
   // Step rules --------------------------------------------------------------
-  const patchSizeOk = flow === "patch" && spec !== null;
-  const stepDone: boolean[] =
+  const stepMissing: (Missing | null)[] =
     flow === "patch"
-      ? [true, patchSizeOk, true, true]
-      : [!!sub, !!photos.colorValue && !!effectiveSize, chosenAreas.length > 0, true];
+      ? [null, spec ? null : "patchSize", designsReady || designLater ? null : "design", null]
+      : [
+          null,
+          !effectiveSize ? "size" : photos.colorLabel || photos.loading ? null : "color",
+          chosenAreas.length > 0 && (designsReady || designLater) ? null : "design",
+          null,
+        ];
+  const pieceChosen = flow === "patch" || !!sub;
   const stepNames =
     flow === "patch"
       ? [t("customize.steps.piece"), t("customize.steps.size"), t("customize.steps.design"), t("customize.steps.summary")]
       : [t("customize.steps.piece"), t("customize.steps.look"), t("customize.steps.embroidery"), t("customize.steps.summary")];
-  const canGoTo = (target: number) => stepDone.slice(0, target).every(Boolean);
-  const goTo = (target: number) => {
-    if (target < 0 || target > 3 || !canGoTo(target)) return;
-    setStep(target as Step);
+  const canGoTo = (target: number) => target === 0 || (pieceChosen && stepMissing.slice(0, target).every((m) => !m));
+  const step: Step = canGoTo(requestedStep) ? requestedStep : 0;
+  const missing = showMissing ? stepMissing[step] : null;
+  const scrollToTop = () =>
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+
+  // One history entry per step, so the phone's back button goes back a step.
+  const openStep = (target: Step) => {
+    setShowMissing(false);
+    if (target < step) {
+      window.history.go(target - step);
+      return;
+    }
+    for (let next = step + 1; next <= target; next++) window.history.pushState(null, "", `/customize?step=${next}`);
+    setRequestedStep(target);
+    scrollToTop();
   };
+  const goTo = (target: number) => {
+    if (target !== step && target >= 0 && target <= 3 && canGoTo(target)) openStep(target as Step);
+  };
+  const goNext = () => {
+    if (stepMissing[step]) {
+      setShowMissing(true);
+      requestAnimationFrame(() => missingRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }));
+      return;
+    }
+    goTo(step + 1);
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      setShowMissing(false);
+      setRequestedStep(stepFromUrl());
+      requestAnimationFrame(() => topRef.current?.scrollIntoView({ block: "start" }));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const color = photos.colorLabel ?? draft?.color ?? null;
+  useEffect(() => {
+    // Nothing chosen yet, e.g. the empty first render, which must not replace a saved order.
+    if (flow === "garment" && !sub) return;
+    saveDraft({ flow, category, sub, density, color, size, areas, designLater, notes, quantity, patch });
+  }, [flow, category, sub, density, color, size, areas, designLater, notes, quantity, patch]);
 
   // Choices -------------------------------------------------------------------
   // Coming back from patches (up to 1000 for a quote), keep the quantity within the garment limit.
@@ -171,35 +234,35 @@ export default function CustomizePage() {
       const d = dirsOf(s);
       setDensity(densityOptions(d.cat, d.model)[0]?.value ?? null);
       setSize(null);
-      setAreas({});
+      // Start with the first position (the smallest and cheapest), so there is always one.
+      const [first] = printProfileFor(d.cat, d.model).areas;
+      setAreas({ [first.side]: { areaId: first.id, design: areas[first.side]?.design ?? null } });
     }
     setCategory(c);
     setSub(s);
     setFlow("garment");
     clampForGarments();
-    setStep(1);
-    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    openStep(1);
   };
   const choosePatches = () => {
     setFlow("patch");
     setCategory(null);
     setSub(null);
-    setStep(1);
-    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    openStep(1);
   };
-  const toggleArea = (area: PrintArea) => {
-    setAreas((prev) => {
-      const current = prev[area.side];
-      if (current?.areaId === area.id) {
-        const next = { ...prev };
-        delete next[area.side];
-        return next;
-      }
-      // Keep an already uploaded design when switching position on the same side.
-      return { ...prev, [area.side]: { areaId: area.id, design: current?.design ?? null, thread: current?.thread } };
-    });
+  const chooseArea = (area: PrintArea) => {
+    // Keep an already uploaded design when switching position on the same side.
+    setAreas((prev) => ({
+      ...prev,
+      [area.side]: { areaId: area.id, design: prev[area.side]?.design ?? null, thread: prev[area.side]?.thread },
+    }));
     photos.showSide(area.side);
   };
+  const removeArea = (side: PrintSide) => {
+    setAreas((prev) => ({ ...prev, [side]: undefined }));
+    photos.showSide(side === "Frente" ? "Trás" : "Frente");
+  };
+  const positionName = (choice: AreaChoice) => areaName(profile.areas.find((a) => a.id === choice.areaId)!);
   const updateArea = (side: PrintSide, patchArea: Partial<AreaChoice>) =>
     setAreas((prev) => (prev[side] ? { ...prev, [side]: { ...prev[side]!, ...patchArea } } : prev));
 
@@ -249,7 +312,7 @@ export default function CustomizePage() {
     }
     if (notes.trim()) lines.push("", `Notas: ${notes.trim()}`);
     if (!designsReady) lines.push("", "Envio a imagem do design numa mensagem à parte, logo a seguir a esta.");
-    window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    window.open(whatsappHref(lines.join("\n")), "_blank");
   };
 
   // Rendering -----------------------------------------------------------------
@@ -271,7 +334,9 @@ export default function CustomizePage() {
       loading={photos.loading}
       profile={profile}
       size={previewSize}
-      areas={chosenAreas.map((x) => x.area).filter((a) => a.side === photos.photoSide)}
+      areas={chosenAreas
+        .filter(({ area }) => area.side === photos.photoSide)
+        .map(({ area, choice }) => ({ area, designSrc: choice.design?.preview }))}
       approxBack={photos.approxBack}
       canChangeView={!!photos.src && (photos.hasViews || profile.areas.some((a) => a.side === "Trás"))}
       viewLabel={viewLabel}
@@ -279,6 +344,7 @@ export default function CustomizePage() {
     />
   );
 
+  const startCents = category && sub ? modelStartCents(category, sub) : null;
   const priceSummary = priced ? (
     <span className="flex flex-col leading-tight">
       <span className="text-[11px] uppercase tracking-wide text-[#A1A1A1]">{t("customize.total")}</span>
@@ -287,7 +353,30 @@ export default function CustomizePage() {
   ) : spec && !priced ? (
     <span className="text-xs text-[#A1A1A1] max-w-[11rem]">{t("customize.priceOnRequest")}</span>
   ) : (
-    <span className="text-xs text-[#7F7F7F]">{stepNames[step]}</span>
+    <span className="text-sm text-[#A1A1A1]">
+      {startCents !== null ? t("customize.from", { price: price(startCents) }) : stepNames[step]}
+    </span>
+  );
+  const missingBox = "-m-3 rounded-lg p-3 ring-2 ring-amber-400";
+  const missingText = (text: string) => (
+    <p role="alert" className="mt-2 text-sm text-amber-300">
+      {text}
+    </p>
+  );
+  const densityLabel = (d: { value: string; label: string }) => t(`customize.densities.${d.value}`, { defaultValue: d.label });
+  const designLaterToggle = !designsReady && (
+    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border-primary bg-[#0b0b0b] p-3 text-sm">
+      <input
+        type="checkbox"
+        checked={designLater}
+        onChange={(e) => setDesignLater(e.target.checked)}
+        className="mt-0.5 h-5 w-5 shrink-0 accent-cyan-400"
+      />
+      <span className="flex flex-col gap-0.5">
+        {t("customize.designLater")}
+        <span className="text-xs text-[#A1A1A1]">{t("customize.designLaterNote")}</span>
+      </span>
+    </label>
   );
 
   return (
@@ -417,7 +506,7 @@ export default function CustomizePage() {
           <p className="text-center text-sm text-[#A1A1A1]">
             {t("customize.special.prompt")}{" "}
             <a
-              href={`https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent("Olá, gostaria de fazer um pedido especial:")}`}
+              href={whatsappHref("Olá, gostaria de fazer um pedido especial:")}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-cyan-300 underline-offset-2 hover:underline"
@@ -447,19 +536,27 @@ export default function CustomizePage() {
                     <div className="flex flex-wrap gap-2">
                       {densities.map((d) => (
                         <button key={d.value} type="button" className={chip(density === d.value)} onClick={() => setDensity(d.value)}>
-                          {d.label}
+                          {densityLabel(d)}
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
-                {densities.length === 1 && <p className="text-sm text-[#A1A1A1]">{t("customize.density")}: {densities[0].label}</p>}
+                {densities.length === 1 && <p className="text-sm text-[#A1A1A1]">{t("customize.density")}: {densityLabel(densities[0])}</p>}
 
-                <div>
+                <div ref={missing === "color" ? missingRef : undefined}>
                   <h2 className={`${sectionTitle} mb-2.5`}>
                     {t("customize.color")}
                     {photos.colorLabel ? <span className="ml-2 normal-case tracking-normal font-normal text-white">{garmentColorName(photos.colorLabel, lang)}</span> : null}
                   </h2>
+                  {photos.unavailableColor && photos.colorLabel ? (
+                    <p className="mb-2.5 text-sm text-amber-300">
+                      {t("customize.colorUnavailable", {
+                        color: garmentColorName(photos.unavailableColor, lang),
+                        other: garmentColorName(photos.colorLabel, lang),
+                      })}
+                    </p>
+                  ) : null}
                   {colorOptions.length === 0 && !photos.loading ? (
                     <p className="text-sm text-[#7F7F7F]">{t("customize.noColors")}</p>
                   ) : (
@@ -486,8 +583,13 @@ export default function CustomizePage() {
                   )}
                 </div>
 
-                <div>
-                  <h2 className={`${sectionTitle} mb-2.5`}>{t("customize.size")}</h2>
+                <div ref={missing === "size" ? missingRef : undefined} className={missing === "size" ? missingBox : ""}>
+                  <div className="mb-2.5 flex items-center justify-between gap-3">
+                    <h2 className={sectionTitle}>{t("customize.size")}</h2>
+                    {sizes.length > 1 && category ? (
+                      <SizeGuideButton blank={blankIdFor(category.name, sub.name, density ?? undefined)} />
+                    ) : null}
+                  </div>
                   {sizes.length === 1 ? (
                     <p className="text-sm">{sizeLabel(sizes[0])}</p>
                   ) : (
@@ -499,9 +601,7 @@ export default function CustomizePage() {
                       ))}
                     </div>
                   )}
-                  <Link href="/size-guide" className="mt-2 inline-block text-xs text-[#A1A1A1] underline-offset-2 hover:text-white hover:underline">
-                    {t("customize.sizeGuide")}
-                  </Link>
+                  {missing === "size" ? missingText(t("customize.need.size")) : null}
                 </div>
               </>
             )}
@@ -516,7 +616,7 @@ export default function CustomizePage() {
                   return (
                     <div key={side} className="flex flex-col gap-2.5">
                       <h2 className={sectionTitle}>{sideLabel(side)}</h2>
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      <div role="radiogroup" aria-label={sideLabel(side)} className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         {onSide.map((area) => {
                           const mm = printAreaMm(profile, area, effectiveSize ?? "Médio (M)");
                           const active = choice?.areaId === area.id;
@@ -524,59 +624,48 @@ export default function CustomizePage() {
                             <button
                               key={area.id}
                               type="button"
-                              aria-pressed={active}
-                              onClick={() => toggleArea(area)}
+                              role="radio"
+                              aria-checked={active}
+                              onClick={() => chooseArea(area)}
                               className={`flex items-center justify-between gap-2 rounded-lg border p-3 text-left transition sm:flex-col sm:items-start ${
                                 active ? "border-emerald-400 bg-emerald-500/10" : "border-border-primary bg-[#0b0b0b] hover:border-white/40"
                               }`}
                             >
                               <span className="text-sm font-semibold">{areaName(area)}</span>
-                              <span className="text-xs text-[#A1A1A1]">
+                              <span className="text-right text-xs text-[#A1A1A1] sm:text-left">
                                 {mm.width} × {mm.height} mm
+                                <span className="block">≈ {t(`customize.sizeHints.${sizeHintKey(mm.width, mm.height)}`)}</span>
                               </span>
                             </button>
                           );
                         })}
                       </div>
                       {choice && (
-                        <div className="flex flex-col gap-2.5 rounded-lg border border-white/10 bg-[#0d0d0d] p-3">
-                          <p className="text-xs text-[#A1A1A1]">
-                            {t("customize.designFor", { position: areaName(profile.areas.find((a) => a.id === choice.areaId)!) })}
-                          </p>
-                          <DesignDrop value={choice.design} onChange={(design) => updateArea(side, { design })} compact />
-                          {THREAD_COLORS.length > 0 && (
-                            <div className="flex flex-col gap-2">
-                              <span className="text-xs text-[#A1A1A1]">{t("customize.threadColor")}</span>
-                              <div className="flex flex-wrap items-center gap-2">
-                                <button
-                                  type="button"
-                                  className={`rounded-full border px-3 py-1 text-xs ${
-                                    !choice.thread || choice.thread === "design" ? "border-white bg-white text-black" : "border-border-primary"
-                                  }`}
-                                  onClick={() => updateArea(side, { thread: "design" })}
-                                >
-                                  {t("customize.threadDesign")}
-                                </button>
-                                {THREAD_COLORS.map((c) => (
-                                  <button
-                                    key={c.id}
-                                    type="button"
-                                    title={c[lang]}
-                                    aria-label={c[lang]}
-                                    aria-pressed={choice.thread === c.id}
-                                    onClick={() => updateArea(side, { thread: c.id })}
-                                    className={`h-7 w-7 rounded-full border border-white/25 ${choice.thread === c.id ? "ring-2 ring-cyan-300 ring-offset-2 ring-offset-black" : ""}`}
-                                    style={{ backgroundColor: c.hex }}
-                                  />
-                                ))}
-                              </div>
-                            </div>
-                          )}
+                        <div
+                          ref={missing === "design" && !choice.design ? missingRef : undefined}
+                          className="flex flex-col gap-2.5 rounded-lg border border-white/10 bg-[#0d0d0d] p-3"
+                        >
+                          <div className="flex items-center justify-between gap-3 text-xs">
+                            <span className="text-[#A1A1A1]">{t("customize.designFor", { position: positionName(choice) })}</span>
+                            {chosenAreas.length > 1 && (
+                              <button type="button" onClick={() => removeArea(side)} className="shrink-0 py-1 text-cyan-300 underline-offset-2 hover:underline">
+                                {t("customize.removeArea")}
+                              </button>
+                            )}
+                          </div>
+                          <DesignDrop
+                            value={choice.design}
+                            onChange={(design) => updateArea(side, { design })}
+                            compact
+                            missing={missing === "design" ? t("customize.need.design", { position: positionName(choice) }) : undefined}
+                          />
+                          <ThreadPicker value={choice.thread} onChange={(thread) => updateArea(side, { thread })} />
                         </div>
                       )}
                     </div>
                   );
                 })}
+                {designLaterToggle}
               </>
             )}
 
@@ -585,7 +674,7 @@ export default function CustomizePage() {
                 rows={[
                   [t("customize.color"), photos.colorLabel ? garmentColorName(photos.colorLabel, lang) : ""],
                   [t("customize.size"), effectiveSize ? sizeLabel(effectiveSize) : ""],
-                  ...(density && densities.length ? [[t("customize.density"), densities.find((d) => d.value === density)?.label ?? ""] as [string, string]] : []),
+                  ...(density && densities.length ? [[t("customize.density"), densityLabel(densities.find((d) => d.value === density) ?? densities[0])] as [string, string]] : []),
                   ...chosenAreas.map(
                     ({ area, choice }) =>
                       [
@@ -618,6 +707,7 @@ export default function CustomizePage() {
                 designsReady={designsReady}
                 onAdd={addItem}
                 onWhatsApp={whatsappOrder}
+                onUpload={() => goTo(2)}
               />
             )}
           </div>
@@ -628,8 +718,24 @@ export default function CustomizePage() {
       {flow === "patch" && step > 0 && (
         <section className="mx-auto flex max-w-2xl flex-col gap-7">
           {step === 1 && (
-            <div className="flex flex-col gap-4">
+            <div
+              ref={missing === "patchSize" ? missingRef : undefined}
+              className={`flex flex-col gap-4 ${missing === "patchSize" ? missingBox : ""}`}
+            >
               <h2 className={sectionTitle}>{t("customize.patches.sizeTitle")}</h2>
+              <div className="flex flex-wrap gap-2">
+                {PATCH_PRESETS_MM.map((mm) => (
+                  <button
+                    key={mm}
+                    type="button"
+                    className={chip(patch.width === String(mm) && patch.height === String(mm))}
+                    onClick={() => setPatch((p) => ({ ...p, width: String(mm), height: String(mm) }))}
+                  >
+                    {mm / 10} × {mm / 10} cm
+                  </button>
+                ))}
+              </div>
+              <p className="text-sm text-[#A1A1A1]">{t("customize.patches.custom")}</p>
               <div className="grid grid-cols-2 gap-4">
                 {(["width", "height"] as const).map((dim) => (
                   <label key={dim} className="flex flex-col gap-1.5 text-sm">
@@ -647,13 +753,22 @@ export default function CustomizePage() {
                   </label>
                 ))}
               </div>
-              <p className="text-xs text-[#7F7F7F]">{t("customize.patches.limits")}</p>
+              {missing === "patchSize" ? (
+                missingText(t("customize.need.patch1"))
+              ) : (
+                <p className="text-xs text-[#7F7F7F]">{t("customize.patches.limits")}</p>
+              )}
             </div>
           )}
           {step === 2 && (
-            <div className="flex flex-col gap-3">
+            <div ref={missing === "design" ? missingRef : undefined} className="flex flex-col gap-3">
               <h2 className={sectionTitle}>{t("customize.patches.designTitle")}</h2>
-              <DesignDrop value={patch.design} onChange={(design) => setPatch((p) => ({ ...p, design }))} />
+              <DesignDrop
+                value={patch.design}
+                onChange={(design) => setPatch((p) => ({ ...p, design }))}
+                missing={missing === "design" ? t("customize.need.patchDesign") : undefined}
+              />
+              {designLaterToggle}
             </div>
           )}
           {step === 3 && (
@@ -680,6 +795,7 @@ export default function CustomizePage() {
                 designsReady={designsReady}
                 onAdd={addItem}
                 onWhatsApp={whatsappOrder}
+                onUpload={() => goTo(2)}
               />
             </>
           )}
@@ -700,18 +816,15 @@ export default function CustomizePage() {
           <div className="min-w-0 flex-1">{priceSummary}</div>
           <button
             type="button"
-            onClick={() => goTo(step + 1)}
-            disabled={!stepDone[step]}
-            className="flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-black transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-40"
+            onClick={goNext}
+            className="flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-black transition hover:bg-neutral-200"
           >
             {t("customize.next")}
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       )}
-      {step > 0 && step < 3 && !stepDone[step] && (
-        <p className="mt-2 text-center text-xs text-[#7F7F7F]">{t(`customize.need.${flow}${step}`)}</p>
-      )}
+      {step > 0 && <WhatsAppHelp message="Olá, preciso de ajuda para personalizar uma peça no site." className="mt-6" />}
     </div>
   );
 }
@@ -759,6 +872,7 @@ function OrderPanel({
   designsReady,
   onAdd,
   onWhatsApp,
+  onUpload,
 }: {
   t: ReturnType<typeof useTranslation>["t"];
   priced: ReturnType<typeof priceCustom>;
@@ -772,8 +886,18 @@ function OrderPanel({
   designsReady: boolean;
   onAdd: (goToCart: boolean) => void;
   onWhatsApp: () => void;
+  onUpload: () => void;
 }) {
   const qtyButton = "flex h-10 w-10 items-center justify-center rounded-lg border border-border-primary hover:border-white/40 disabled:opacity-40";
+  const whatsappButton = (
+    <button
+      type="button"
+      onClick={onWhatsApp}
+      className="flex h-12 items-center justify-center gap-2 rounded-lg bg-[#128C7E] font-semibold text-white transition hover:bg-[#0f6f63]"
+    >
+      <MessageCircle className="h-5 w-5" /> {t("customize.sendWhatsApp")}
+    </button>
+  );
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
@@ -828,39 +952,42 @@ function OrderPanel({
             <span className="text-sm">{t("customize.total")}</span>
             <span className="text-2xl font-bold">{price(priced.unitCents * quantity)}</span>
           </div>
-          {!designsReady && <p className="text-xs text-amber-300">{t("customize.needDesigns")}</p>}
-          <div className="grid gap-2 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => onAdd(true)}
-              disabled={!designsReady}
-              className="flex h-12 items-center justify-center gap-2 rounded-lg bg-white font-semibold text-black transition hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {t("customize.buyNow")}
-            </button>
-            <button
-              type="button"
-              onClick={() => onAdd(false)}
-              disabled={!designsReady}
-              className="flex h-12 items-center justify-center gap-2 rounded-lg border border-white/40 font-semibold transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ShoppingBag className="h-4 w-4" /> {t("customize.addToCart")}
-            </button>
-          </div>
-          <p className="text-center text-xs text-[#7F7F7F]">{t("customize.paymentNote")}</p>
+          {designsReady ? (
+            <>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onAdd(true)}
+                  className="flex h-12 items-center justify-center gap-2 rounded-lg bg-white font-semibold text-black transition hover:bg-neutral-200"
+                >
+                  {t("customize.buyNow")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onAdd(false)}
+                  className="flex h-12 items-center justify-center gap-2 rounded-lg border border-white/40 font-semibold transition hover:bg-white/10"
+                >
+                  <ShoppingBag className="h-4 w-4" /> {t("customize.addToCart")}
+                </button>
+              </div>
+              <p className="text-center text-xs text-[#7F7F7F]">{t("customize.paymentNote")}</p>
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-[#A1A1A1]">{t("customize.designByWhatsApp")}</p>
+              {whatsappButton}
+              <button type="button" onClick={onUpload} className="text-sm text-cyan-300 underline-offset-2 hover:underline">
+                {t("customize.uploadInstead")}
+              </button>
+            </>
+          )}
           {CUSTOM_DAYS ? <p className="text-center text-xs text-[#A1A1A1]">{t("customize.leadTime", { days: CUSTOM_DAYS })}</p> : null}
           <p className="text-center text-xs text-[#7F7F7F]">{t("customize.complexNote")}</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3 rounded-xl border border-border-primary bg-background-secondary p-4">
           <p className="text-sm text-[#A1A1A1]">{t("customize.quoteNote")}</p>
-          <button
-            type="button"
-            onClick={onWhatsApp}
-            className="flex h-12 items-center justify-center gap-2 rounded-lg bg-[#128C7E] font-semibold text-white transition hover:bg-[#0f6f63]"
-          >
-            <MessageCircle className="h-5 w-5" /> {t("customize.sendWhatsApp")}
-          </button>
+          {whatsappButton}
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 "use client";
 import { useTranslation } from "react-i18next";
-import { Truck, Clock, Palette, MapPin, Info } from "lucide-react";
+import { Truck, Clock, Palette, Scissors, MapPin, Info } from "lucide-react";
+import { CUSTOM_DAYS, MADE_TO_ORDER_DAYS } from "@/data/options";
 import { FREE_SHIPPING_THRESHOLD_EUR, SHIPPING_EUR, formatPrice } from "@/lib/shop";
 
 type Option = { title: string; duration: string; price?: string; free?: string };
@@ -11,6 +12,7 @@ interface DeliveryTranslations {
   shippingOptions: {
     title: string;
     processing: Option;
+    madeToOrder: Option;
     personalize: Option;
     mainland: Option;
     islands: Option;
@@ -24,11 +26,17 @@ export default function DeliveryPage() {
   const price = formatPrice(SHIPPING_EUR, i18n.language);
   // Whole euros read better here: "100 €", not "100,00 €".
   const threshold = formatPrice(FREE_SHIPPING_THRESHOLD_EUR, i18n.language).replace(/[.,]00/, "");
-  const translations = t("deliveryPage", { returnObjects: true, price, threshold }) as DeliveryTranslations;
+  const translations = t("deliveryPage", { returnObjects: true,
+    price,
+    threshold,
+    madeToOrderDays: MADE_TO_ORDER_DAYS,
+    customDays: CUSTOM_DAYS,
+  }) as DeliveryTranslations;
   const o = translations.shippingOptions;
 
   const options = [
     { icon: Clock, ...o.processing },
+    { icon: Scissors, ...o.madeToOrder },
     { icon: Palette, ...o.personalize },
     { icon: Truck, ...o.mainland },
     { icon: MapPin, ...o.islands },

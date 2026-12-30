@@ -105,8 +105,30 @@ Already set up (5 Dec 2026): Stripe webhook `we_1UjJ2rCTQhRcTCnZJxieAZUj`
 ## Product composition
 
 Clothes (T-shirts, hoodies, sweats) say "100% algodão". Hats, the apron,
-the tote bag, the towel, the 3D pieces, handcraft and art say "A confirmar"
-(placeholder): replace it in `src/data/products.ts` once known.
+the tote bag, the towel, the 3D pieces, handcraft and art have an empty
+composition, so the page doesn't show it. Fill it in in `src/data/products.ts`
+once known.
+
+## Product colours
+
+Each product sells only the colours in its photos (`photoColors` in
+`products.ts`), matched to the supplier's colours and confirmed by the owner.
+
+- [ ] Boné FM: the version with a white mesh is on sale without a photo. Add one.
+- [ ] Products added by Freak Gest get no `photoColors`: if one has a `blank`, it
+  offers every colour of it until `photoColors` is added.
+
+## Returns, privacy and terms
+
+The site has a short "Compra segura" page (`/safe-shopping`). The full legal
+pages wait for the business details: draft in `docs/legal-pages-draft.md`.
+
+## Tests after deploying the usability changes
+
+- [ ] Personalizar: upload a real design and pay; the file is in the bucket and
+  the Stripe payment shows it.
+- [ ] Buy a hoodie without changing the thread colour: the Stripe description
+  says "linha como na foto".
 
 ## Islands delivery time
 

@@ -3,8 +3,7 @@
     "limit_reached": "Podes adicionar até 20 unidades de cada produto.",
     "title": "Carrinho",
     "added_to_cart": "Adicionado ao carrinho",
-    "add_to_cart": "Adicionar ao carrinho",
-    "adding_to_cart": "A adicionar ao carrinho..."
+    "add_to_cart": "Adicionar ao carrinho"
   },
   "navbar": {
     "about": "Sobre",
@@ -51,7 +50,8 @@
     "customize": "Personalizar",
     "sizeGuide": "Guia de tamanhos",
     "delivery": "Entrega",
-    "trademark": "Marca registada"
+    "trademark": "Marca registada",
+    "safeShopping": "Compra segura"
   },
   "about": {
     "title": "Essência",
@@ -61,9 +61,8 @@
   "products": {
     "customizeButton": "Envia-nos a tua ideia",
     "customizeMessage": "◐ 𝔇𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔳𝔦𝔰𝔦𝔬𝔫, 𝔡𝔦𝔣𝔣𝔢𝔯𝔢𝔫𝔱 𝔰𝔱𝔶𝔩𝔢 ◑",
-    "no_size_message": "Tens de selecionar um tamanho para guardar o produto",
-    "no_color_message": "Escolhe uma cor",
-    "no_thread_message": "Escolhe a cor da linha"
+    "no_size_message": "Escolhe um tamanho para continuar.",
+    "no_color_message": "Escolhe uma cor para continuar."
   },
   "cartPage": {
     "emailInvalid": "Este email não parece correto. Verifica-o ou deixa o campo vazio.",
@@ -99,17 +98,17 @@
       "ariaLabel": "Email FREAK CARD",
       "signIn": "Entra no FREAK CARD para ganhares pontos automaticamente"
     },
-    "customGarment": "{{model}} personalizada",
-    "customPatch": "Patch personalizado"
+    "customGarment": "Personalizado: {{model}}",
+    "customPatch": "Patch personalizado",
+    "secure": "Pagamento seguro com Stripe. Sabe mais"
   },
   "productDetails": {
     "composition": "COMPOSIÇÃO",
     "care": "CUIDADOS",
     "youMightAlsoLike": "TAMBÉM PODERÁS GOSTAR DE...",
     "color": "Cor",
-    "shippingNote": "Envio para Portugal: {{price}}, grátis a partir de {{threshold}} · 3-7 dias úteis",
+    "shippingNote": "Envio para Portugal: {{price}}, grátis a partir de {{threshold}} · chega 3-7 dias úteis depois de enviado",
     "size": "Tamanho",
-    "chooseColor": "escolhe uma cor",
     "thread": "linha",
     "threadColor": "Cor da linha do bordado",
     "uniquePiece": "Peça única",
@@ -121,7 +120,8 @@
     "unitsLeft_one": "Só resta {{count}}",
     "unitsLeft_other": "Restam {{count}}",
     "variantSoldOut": "Esgotado nesta cor e tamanho. Escolhe outro.",
-    "soldOutNote": "Este artigo esgotou. Vê outras peças em baixo."
+    "soldOutNote": "Este artigo esgotou. Vê outras peças em baixo.",
+    "threadAsPhoto": "Como na foto"
   },
   "sizeGuidePage": {
     "title": "Guia de tamanhos",
@@ -149,7 +149,8 @@
       "baseball": "T-shirt baseball",
       "cavas": "Cavas"
     },
-    "chartAlt": "Tabela de medidas: {{garment}} ({{category}})"
+    "chartAlt": "Tabela de medidas: {{garment}} ({{category}})",
+    "howToRead": "A é a largura do peito e B o comprimento, em cm. Mede uma peça tua e compara. No telemóvel, desliza a tabela para o lado."
   },
   "deliveryPage": {
     "title": "Informações de entrega",
@@ -157,16 +158,16 @@
     "shippingOptions": {
       "title": "Prazos e custos",
       "processing": {
-        "title": "Preparação da encomenda",
-        "duration": "1-2 dias úteis"
+        "title": "Peças prontas",
+        "duration": "Envio em 1-2 dias úteis"
       },
       "personalize": {
         "title": "Peças personalizadas",
-        "duration": "1-2 semanas de produção"
+        "duration": "Envio em cerca de {{customDays}} dias úteis"
       },
       "mainland": {
         "title": "Portugal continental",
-        "duration": "3-7 dias úteis",
+        "duration": "Chega 3-7 dias úteis depois de enviada",
         "price": "Portes: {{price}}",
         "free": "Grátis a partir de {{threshold}}"
       },
@@ -175,6 +176,10 @@
         "duration": "Prazo em avaliação",
         "price": "Portes: {{price}}",
         "free": "Grátis a partir de {{threshold}}"
+      },
+      "madeToOrder": {
+        "title": "Peças feitas por encomenda",
+        "duration": "Envio em {{madeToOrderDays}} dias úteis"
       }
     },
     "onlyPortugal": "De momento só enviamos para moradas em Portugal.",
@@ -185,8 +190,13 @@
   },
   "successPage": {
     "title": "Pagamento efetuado com sucesso!",
-    "description": "Obrigado pela tua compra. Vais ser redirecionado para a página inicial em breve.",
-    "toast": "Pagamento efetuado! A tua encomenda foi recebida."
+    "description": "Obrigado pela tua compra. Já recebemos a tua encomenda.",
+    "toast": "Pagamento efetuado! A tua encomenda foi recebida.",
+    "nextTitle": "O que acontece agora",
+    "nextPrepare": "Preparamos a tua encomenda. As peças feitas por encomenda seguem em {{madeToOrderDays}} dias úteis e as personalizadas em cerca de {{customDays}}.",
+    "nextTracking": "Quando for enviada, recebes o número de seguimento por email.",
+    "nextArrival": "Em Portugal continental, chega 3-7 dias úteis depois.",
+    "continue": "Continuar a ver a loja"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -216,7 +226,8 @@
       "sizeTitle": "Tamanho do patch",
       "limits": "Entre 10 e 300 mm de cada lado.",
       "designTitle": "O teu design",
-      "unitPrice": "Preço por patch"
+      "unitPrice": "Preço por patch",
+      "custom": "Ou escreve o teu tamanho:"
     },
     "productImage": "Imagem do produto",
     "approxBackBadge": "Costas · vista aproximada",
@@ -225,7 +236,7 @@
     "view": "Vista:",
     "approxBack": "Costas (aproximada — sem foto das costas)",
     "embroidery": "Bordado:",
-    "density": "Densidade",
+    "density": "Grossura do tecido",
     "size": "Tamanho",
     "views": {
       "Front": "Frente",
@@ -247,13 +258,13 @@
       "design": "Design"
     },
     "choosePiece": "Que peça queres personalizar?",
-    "chooseModel": "Modelos de {{category}}",
+    "chooseModel": "Modelos: {{category}}",
     "from": "desde {{price}}",
     "modelsCount_one": "{{count}} modelo",
     "modelsCount_other": "{{count}} modelos",
     "patchesCard": "Bordados para coser ou colar",
     "sizeGuide": "Guia de tamanhos",
-    "embroideryIntro": "Escolhe onde queres o bordado: até uma posição à frente e uma atrás. A caixa verde na foto mostra o tamanho real.",
+    "embroideryIntro": "Já escolhemos uma posição por ti; muda-a se quiseres. Podes ter um bordado à frente e outro atrás. A foto mostra o tamanho real.",
     "designFor": "Design para: {{position}}",
     "threadColor": "Cor da linha",
     "threadDesign": "Cores do meu design",
@@ -264,7 +275,6 @@
     "quantity": "Quantidade",
     "notesLabel": "Notas para a loja (opcional)",
     "notesPlaceholder": "Ex.: cores do bordado, texto exato, tamanho do logótipo...",
-    "needDesigns": "Carrega o design de cada posição para poderes pagar online.",
     "buyNow": "Comprar agora",
     "addToCart": "Adicionar ao carrinho",
     "paymentNote": "Pagamento seguro com Stripe. Revemos o teu design antes de bordar e falamos contigo se algo não estiver claro.",
@@ -276,9 +286,10 @@
     "back": "Voltar",
     "next": "Continuar",
     "need": {
-      "garment1": "Escolhe uma cor e um tamanho para continuar.",
-      "garment2": "Escolhe pelo menos uma posição para o bordado.",
-      "patch1": "Indica a largura e a altura (entre 10 e 300 mm)."
+      "size": "Escolhe um tamanho para continuar.",
+      "design": "Falta o design para: {{position}}. Carrega-o ou marca, em baixo, que o envias por WhatsApp.",
+      "patchDesign": "Falta o teu design. Carrega-o ou marca, em baixo, que o envias por WhatsApp.",
+      "patch1": "Escolhe um tamanho ou escreve a largura e a altura (entre 10 e 300 mm)."
     },
     "previewKeys": "Foto da peça. Usa as setas esquerda e direita para mudar de vista.",
     "special": {
@@ -296,7 +307,36 @@
       "failed": "Não foi possível carregar o ficheiro. Tenta novamente."
     },
     "leadTime": "Feito para ti: envio em cerca de {{days}} dias úteis (inclui preparar o bordado).",
-    "complexNote": "Preços base. Se o teu desenho for muito complexo de bordar, falamos contigo antes de avançar."
+    "complexNote": "Preços base. Se o teu desenho for muito complexo de bordar, falamos contigo antes de avançar.",
+    "densities": {
+      "150": "Normal (150 g/m²)",
+      "190": "Mais grossa (190 g/m²)"
+    },
+    "colorUnavailable": "{{color}} não existe nesta opção. Escolhemos {{other}}; podes mudar.",
+    "removeArea": "Retirar este bordado",
+    "designLater": "Não tenho o ficheiro, envio por WhatsApp",
+    "designLaterNote": "Terminas o pedido no WhatsApp, em vez de pagares aqui.",
+    "designByWhatsApp": "Envia-nos o pedido por WhatsApp e, a seguir, a imagem do teu design. Tratamos do resto contigo.",
+    "uploadInstead": "Prefiro carregar o design e pagar aqui",
+    "sizeHints": {
+      "card": "cartão de visita",
+      "postcard": "postal",
+      "a5": "meia folha A4",
+      "a4": "folha A4",
+      "a3": "duas folhas A4"
+    },
+    "names": {
+      "King": "Homem",
+      "Queen": "Mulher",
+      "Kid": "Criança",
+      "Hood": "Hoodie",
+      "Sweat": "Sweatshirt",
+      "Zipp": "Casaco com fecho",
+      "Zipp Kids": "Casaco com fecho",
+      "Hooded Kids": "Hoodie",
+      "Polos": "Polo",
+      "Polar Gama Women": "Casaco polar"
+    }
   },
   "colors": {
     "Black": "Preto",
@@ -309,6 +349,8 @@
     "Purple": "Roxo",
     "Teal": "Azul-petróleo",
     "White": "Branco",
+    "Dark Green": "Verde-escuro",
+    "Black and White": "Preto e branco",
     "Black/White": "Preto com rede branca"
   },
   "sizes": {
@@ -331,5 +373,38 @@
     "step3": "Recebe em casa",
     "cta": "Começar",
     "imageAlt": "Hoodie preto com sol e lua bordados"
+  },
+  "help": {
+    "whatsapp": "Precisas de ajuda? Fala connosco",
+    "close": "Fechar"
+  },
+  "safeShopping": {
+    "title": "Compra segura",
+    "intro": "Somos uma marca portuguesa pequena, com marca registada (n.º 716875). É assim que tratamos da tua compra.",
+    "payment": {
+      "title": "Pagamento protegido",
+      "text": "Pagas na página da Stripe, um serviço de pagamentos usado em todo o mundo. Nós nunca vemos nem guardamos os dados do teu cartão."
+    },
+    "price": {
+      "title": "Sem surpresas no preço",
+      "text": "O carrinho mostra o total com portes e IVA antes de pagares. É esse valor que a Stripe cobra."
+    },
+    "delivery": {
+      "title": "Entrega com seguimento",
+      "text": "Enviamos para todo o Portugal. Quando a encomenda sai, recebes o número de seguimento por email.",
+      "link": "Ver prazos e portes"
+    },
+    "design": {
+      "title": "Revemos o teu design",
+      "text": "Nas peças personalizadas, vemos o teu design antes de bordar. Se algo não estiver claro, falamos contigo primeiro."
+    },
+    "problem": {
+      "title": "Algo não correu bem?",
+      "text": "Se a peça chegar com defeito ou diferente do que pediste, ou se tiveres dúvidas sobre trocas e devoluções, escreve-nos. Falas com uma pessoa, não a um robô. Os teus direitos de consumidor aplicam-se sempre."
+    },
+    "privacy": {
+      "title": "Os teus dados",
+      "text": "Usamos o teu nome, morada, email e design para fazer e entregar a encomenda."
+    }
   }
 }

@@ -19,10 +19,13 @@ export function DesignDrop({
   value,
   onChange,
   compact,
+  missing,
 }: {
   value: DesignFile | null;
   onChange: (file: DesignFile | null) => void;
   compact?: boolean;
+  /** Message to show when the customer tried to go on without a design. */
+  missing?: string;
 }) {
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
@@ -94,7 +97,7 @@ export function DesignDrop({
         disabled={progress !== null}
         className={`flex w-full items-center gap-3 rounded-lg border border-dashed px-3 text-left transition-colors ${
           compact ? "py-2.5" : "py-4"
-        } ${over ? "border-cyan-300 bg-cyan-400/10" : "border-white/25 hover:border-cyan-300/70 hover:bg-white/5"}`}
+        } ${over ? "border-cyan-300 bg-cyan-400/10" : missing ? "border-amber-400 bg-amber-400/10" : "border-white/25 hover:border-cyan-300/70 hover:bg-white/5"}`}
       >
         {progress !== null ? (
           <Loader2 className="h-5 w-5 shrink-0 animate-spin text-cyan-300" aria-hidden />
@@ -119,6 +122,7 @@ export function DesignDrop({
         }}
       />
       {error ? <p className="mt-1.5 text-xs text-red-400">{error}</p> : null}
+      {missing && !error ? <p role="alert" className="mt-1.5 text-sm text-amber-300">{missing}</p> : null}
     </div>
   );
 }

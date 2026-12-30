@@ -8,9 +8,11 @@ import { resolveLang } from "@/libs/utils";
 
 interface ProductImagesProps {
   product: Product;
+  /** Photo of the chosen colour, shown before the others. */
+  first: string;
 }
 
-export const ProductImages = ({ product }: ProductImagesProps) => {
+export const ProductImages = ({ product, first }: ProductImagesProps) => {
   const { i18n } = useTranslation();
   const language = resolveLang(i18n.language);
   const alt = product.translations[language].name;
@@ -19,18 +21,20 @@ export const ProductImages = ({ product }: ProductImagesProps) => {
     return null;
   }
 
+  const images = [first, ...product.images.filter((image) => image !== first)];
+
   return (
     <div className="flex flex-wrap justify-between">
       {/* Phone: swipeable track carrying every image */}
       <div className="grow-999 basis-0 lg:hidden">
-        <MobileGallery images={product.images} alt={alt} />
+        <MobileGallery key={first} images={images} alt={alt} />
       </div>
 
       {/* Desktop: two-column gallery of all images */}
       <div className="lg:grid hidden grid-cols-2 gap-0.5 min-w-grid-img">
-        {product.images.map((image, index) => (
+        {images.map((image, index) => (
           <div
-            key={index}
+            key={image}
             className="inline-block w-full max-w-2xl mx-auto overflow-hidden rounded"
           >
             <Images

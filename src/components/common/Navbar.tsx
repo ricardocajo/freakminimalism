@@ -34,8 +34,10 @@ export const Navbar = () => {
     setIsHeaderOpen(false);
   };
 
-  const linksData = [
-    { path: "/about", name: t("navbar.about") },
+  // Phone menu: what people come to buy first, then the brand pages.
+  const menuLinks: { path: string; name: string; external?: boolean }[] = [
+    { path: "/", name: t("cartPage.viewAll") },
+    { path: "/customize", name: t("navbar.customize") },
     { path: "/woman", name: t("navbar.woman") },
     { path: "/man", name: t("navbar.man") },
     { path: "/kids", name: t("navbar.kids") },
@@ -45,6 +47,8 @@ export const Navbar = () => {
     { path: "/handcraft", name: t("navbar.handcraft") },
     { path: "/3dworks", name: t("navbar.3dworks") },
     { path: "/partnerships", name: t("navbar.partnerships") },
+    { path: "https://cliente.freak-minimalism.com/", name: "FREAK CARD", external: true },
+    { path: "/about", name: t("navbar.about") },
   ];
 
   return (
@@ -92,30 +96,10 @@ export const Navbar = () => {
         </ul>
 
         <div className="flex items-center justify-center h-full max-h-[90%]">
-          <ul className="flex flex-col justify-between text-sm gap-9">
-            <li className="flex items-center justify-center">
-              <Link href="https://cliente.freak-minimalism.com/" target="_blank" onClick={closeHeader}>
-                FREAK CARD
-              </Link>
-            </li>
-            <li className="flex items-center justify-center">
-              <Link href={linksData[0].path} onClick={closeHeader}>
-                {linksData[0].name}
-              </Link>
-            </li>
-            <li className="flex items-center justify-center">
-              <Link href="/" onClick={closeHeader}>
-                {t("cartPage.viewAll")}
-              </Link>
-            </li>
-            <li className="flex items-center justify-center">
-              <Link href="/customize" onClick={closeHeader}>
-                {t("navbar.customize")}
-              </Link>
-            </li>
-            {linksData.slice(1).map((link) => (
+          <ul className="flex flex-col justify-between text-base gap-5">
+            {menuLinks.map((link) => (
               <li key={link.path} className="flex items-center justify-center">
-                <Link href={link.path} onClick={closeHeader}>
+                <Link href={link.path} target={link.external ? "_blank" : undefined} onClick={closeHeader} className="px-6 py-1.5">
                   {link.name}
                 </Link>
               </li>

@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 
 // Category URLs as the menu links them.
 const CATEGORY_PATHS = ["woman", "man", "kids", "hats", "accessories", "art", "handcraft", "3dworks", "partnerships"];
-const PAGES = ["", "/customize", "/about", "/delivery", "/size-guide"];
+const PAGES = ["", "/customize", "/about", "/delivery", "/safe-shopping", "/size-guide"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

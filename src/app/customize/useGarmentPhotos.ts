@@ -30,7 +30,11 @@ const swatchHex = (key: string): string | undefined => (SWATCHES as Record<strin
 const cycleView = (view: View, delta: number) =>
   VIEW_ORDER[(VIEW_ORDER.indexOf(view) + delta + VIEW_ORDER.length) % VIEW_ORDER.length];
 
-export function useGarmentPhotos(sub: Subcategory | null, density: string | null) {
+export function useGarmentPhotos(
+  sub: Subcategory | null,
+  density: string | null,
+  { sellable, initialColor }: { sellable: Set<string> | null; initialColor: string | null },
+) {
   const [, cat, model] = sub?.path.split("/").filter(Boolean) ?? [];
   const [productImages, setProductImages] = useState<string[]>([]);
   const [imageMode, setImageMode] = useState<ImageMode>("simple");
@@ -38,10 +42,9 @@ export function useGarmentPhotos(sub: Subcategory | null, density: string | null
   const [nameMode, setNameMode] = useState<NameMode>("brand_color_view");
   // Differs from the model for QUEEN/POLAR, whose photos live under "POLAR GAMA WOMEN".
   const [modelDir, setModelDir] = useState("");
-  const [loading, setLoading] = useState(false);
-  // Photo-per-colour products: the chosen file. Front/side/back sets: the colour name.
-  const [pickedImage, setPickedImage] = useState<string | null>(null);
-  const [selectedColor, setSelectedColor] = useState<string | null>(null);
+  const [loading, setLoading] = useState(!!sub);
+  // Kept by name, so the colour survives a change of fabric or model that also has it.
+  const [chosenLabel, setChosenLabel] = useState(initialColor);
   const [selectedView, setSelectedView] = useState<View>("Front");
   // Photo-per-colour products have no back photo: the back is approximated.
   const [simpleSide, setSimpleSide] = useState<PrintSide>("Frente");
@@ -100,10 +103,6 @@ export function useGarmentPhotos(sub: Subcategory | null, density: string | null
         setModelDir(dir);
         setSelectedView("Front");
         setSimpleSide("Frente");
-        // Nothing pre-selected: the customer picks the colour. The first photo
-        // is shown meanwhile so the step isn't empty.
-        setSelectedColor(null);
-        setPickedImage(null);
       } catch (err) {
         if (cancelled || (err as { name?: string })?.name === "AbortError") return;
         setProductImages([]);
@@ -122,7 +121,7 @@ export function useGarmentPhotos(sub: Subcategory | null, density: string | null
   const parse = nameMode === "polar_gw" ? parsePolarGWName : parseTeeName;
   const imageDir = cat ? `${cat}/${modelDir || model}/${folderPrefix}` : "";
 
-  const colorOptions: ColorOption[] = useMemo(() => {
+  const photoColors: ColorOption[] = useMemo(() => {
     if (!hasViews) {
       return productImages.map((file) => ({ value: file, label: simpleColorLabel(file), hex: swatchHex(imageDir + file) }));
     }
@@ -135,25 +134,29 @@ export function useGarmentPhotos(sub: Subcategory | null, density: string | null
     });
   }, [hasViews, productImages, parse, imageDir]);
 
-  // The chosen colour (or, before choosing, the first one) in the chosen view,
-  // falling back to another view of that colour when a photo is missing.
-  const shownColor = hasViews ? selectedColor ?? colorOptions[0]?.value ?? null : null;
+  const colorOptions = sellable ? photoColors.filter((o) => sellable.has(o.label)) : photoColors;
+  // Until the customer picks one: the colour on the model's card, which is what they tapped.
+  const cardFile = sub?.image.split("/").pop() ?? "";
+  const cardColor = hasViews ? parse(cardFile)?.color : cardFile;
+  const chosen = colorOptions.find((o) => o.label === chosenLabel);
+  const current = chosen ?? colorOptions.find((o) => o.value === cardColor) ?? colorOptions[0] ?? null;
+  const colorValue = current?.value ?? null;
+
+  // That colour in the chosen view, falling back to another view when a photo is missing.
   const selectedImage = useMemo(() => {
-    if (!hasViews) return pickedImage ?? productImages[0] ?? null;
-    if (!shownColor) return null;
+    if (!colorValue) return null;
+    if (!hasViews) return colorValue;
     for (const v of [selectedView, "Front", "Side", "Back"] as View[]) {
       const match = productImages.find((n) => {
         const p = parse(n);
-        return p && p.color === shownColor && p.view === v;
+        return p && p.color === colorValue && p.view === v;
       });
       if (match) return match;
     }
     return null;
-  }, [hasViews, pickedImage, productImages, shownColor, selectedView, parse]);
+  }, [hasViews, productImages, colorValue, selectedView, parse]);
 
-  const colorValue = hasViews ? selectedColor : pickedImage;
-  const setColor = (value: string) => (hasViews ? setSelectedColor(value) : setPickedImage(value));
-  const colorLabel = colorOptions.find((o) => o.value === colorValue)?.label ?? null;
+  const setColor = (value: string) => setChosenLabel(colorOptions.find((o) => o.value === value)?.label ?? null);
 
   // Side of the garment in the photo (front/side shots show no areas from the back).
   const shownView = selectedImage && hasViews ? parse(selectedImage)?.view : undefined;
@@ -178,7 +181,9 @@ export function useGarmentPhotos(sub: Subcategory | null, density: string | null
     hasViews,
     colorOptions,
     colorValue,
-    colorLabel,
+    colorLabel: current?.label ?? null,
+    /** The colour picked earlier, when this fabric or model doesn't come in it. */
+    unavailableColor: !loading && current && chosenLabel && !chosen ? chosenLabel : null,
     setColor,
     selectedView,
     photoSide,

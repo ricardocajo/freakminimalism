@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { type PrintArea, type PrintProfile, printAreaBox, printAreaMm } from "../data";
 
 // Supplier photo with the chosen embroidery positions drawn on it as green
-// boxes at their real size. Arrows (or ←/→ while the photo has focus) switch
+// boxes at their real size, or the uploaded design in their place. Arrows (or ←/→ while the photo has focus) switch
 // between front, side and back.
 
 export function Preview({
@@ -26,8 +26,8 @@ export function Preview({
   loading?: boolean;
   profile: PrintProfile;
   size: string;
-  /** Positions on the side of the garment in the photo. */
-  areas: PrintArea[];
+  /** Positions on the side of the garment in the photo, each with its uploaded design when there is an image of it. */
+  areas: { area: PrintArea; designSrc?: string }[];
   approxBack: boolean;
   canChangeView: boolean;
   viewLabel?: string;
@@ -63,18 +63,24 @@ export function Preview({
           <span className="text-sm text-[#7F7F7F]">{t("customize.productImage")}</span>
         )}
 
-        {areas.map((area) => {
+        {areas.map(({ area, designSrc }) => {
           const box = printAreaBox(profile, area, size);
           const mm = printAreaMm(profile, area, size);
-          // Small boxes (nape, chest S) can't fit the label: put it underneath.
-          const labelInside = box.width >= 10 && box.height >= 7;
+          // Small boxes (nape, chest S) and designs can't hold the label: put it underneath.
+          const labelInside = !designSrc && box.width >= 10 && box.height >= 7;
           return (
             <div
               key={area.id}
               aria-hidden="true"
-              className="pointer-events-none absolute flex items-center justify-center bg-[#22ff22]/55 border-2 border-[#00c800] transition-all duration-300"
+              className={`pointer-events-none absolute flex items-center justify-center transition-all duration-300 ${
+                designSrc ? "border border-dashed border-[#00c800]" : "border-2 border-[#00c800] bg-[#22ff22]/55"
+              }`}
               style={{ left: `${box.left}%`, top: `${box.top}%`, width: `${box.width}%`, height: `${box.height}%` }}
             >
+              {designSrc ? (
+                // eslint-disable-next-line @next/next/no-img-element -- local object URL
+                <img src={designSrc} alt="" className="h-full w-full object-contain" />
+              ) : null}
               <span
                 className={`font-semibold leading-tight text-center whitespace-nowrap ${
                   labelInside

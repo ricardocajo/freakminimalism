@@ -87,7 +87,8 @@ function variantMetadata(variants: Variant[]): Record<string, string> {
 const variantSummary = (variants: Variant[]) =>
   variants
     .map((v) => {
-      const parts = [v.size, v.color, ...(v.threadColor ? [`linha ${v.threadColor}`] : [])];
+      const thread = v.threadColor ? [`linha ${v.threadColor}`] : v.product.threadColors ? ['linha como na foto'] : [];
+      const parts = [v.size, v.color, ...thread];
       return `${v.quantity}× ${v.product.translations.pt.name} (${parts.join(', ')})`;
     })
     .join('; ')

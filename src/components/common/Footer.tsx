@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export const Footer = () => {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ export const Footer = () => {
       image: "/images/social/instagram.svg"
     },
     {
-      href: "https://api.whatsapp.com/send?phone=351963601750",
+      href: whatsappHref(),
       title: "WhatsApp",
       image: "/images/social/whatsapp.svg"
     },
@@ -77,6 +78,11 @@ export const Footer = () => {
             <li className={liStyles}>
               <Link href="/delivery" className={linkStyles}>
                 {t('footer.delivery')}
+              </Link>
+            </li>
+            <li className={liStyles}>
+              <Link href="/safe-shopping" className={linkStyles}>
+                {t('footer.safeShopping')}
               </Link>
             </li>
           </ul>

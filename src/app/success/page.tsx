@@ -1,6 +1,9 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { WhatsAppHelp } from "@/components/common/WhatsAppHelp";
+import { CUSTOM_DAYS, MADE_TO_ORDER_DAYS } from "@/data/options";
 import { useCart } from "@/contexts/CartContext";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
@@ -63,16 +66,6 @@ const SuccessHandler = ({ onValid }: { onValid: () => void }) => {
     toast.success(t("successPage.toast"));
   }, [router, emptyCart, searchParams, onValid, t]);
 
-  // Kept out of the guarded effect above: that one re-runs (and would cancel
-  // this timer) when the language switches from PT to EN shortly after load,
-  // and its `handled` guard would then stop the redirect from being rescheduled.
-  useEffect(() => {
-    const sessionId = searchParams.get("session_id");
-    if (!sessionId || !STRIPE_SESSION_ID_RE.test(sessionId)) return;
-    const redirect = setTimeout(() => router.push("/"), 3000);
-    return () => clearTimeout(redirect);
-  }, [router, searchParams]);
-
   return null;
 };
 
@@ -83,9 +76,21 @@ export default function SuccessPage() {
   return (
     <div className="container mx-auto py-12">
       {valid && (
-        <div className="text-center">
-          <h1 className="text-3xl font-bold mb-4 mx-auto glow-title">{t("successPage.title")}</h1>
-          <p className="text-lg mb-8">{t("successPage.description")}</p>
+        <div className="mx-auto flex max-w-xl flex-col items-center gap-6 px-4 text-center">
+          <h1 className="text-3xl font-bold mx-auto glow-title">{t("successPage.title")}</h1>
+          <p className="text-lg">{t("successPage.description")}</p>
+          <section className="w-full rounded-xl border border-border-primary bg-background-secondary p-5 text-left">
+            <h2 className="mb-3 font-semibold">{t("successPage.nextTitle")}</h2>
+            <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm text-[#D4D4D4]">
+              <li>{t("successPage.nextPrepare", { madeToOrderDays: MADE_TO_ORDER_DAYS, customDays: CUSTOM_DAYS })}</li>
+              <li>{t("successPage.nextTracking")}</li>
+              <li>{t("successPage.nextArrival")}</li>
+            </ol>
+          </section>
+          <Link href="/" className="rounded-lg bg-white px-6 py-3 font-semibold text-black transition hover:bg-neutral-200">
+            {t("successPage.continue")}
+          </Link>
+          <WhatsAppHelp message="Olá, tenho uma dúvida sobre a encomenda que acabei de fazer no site." />
         </div>
       )}
       <Suspense fallback={null}>

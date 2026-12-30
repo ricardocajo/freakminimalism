@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Product } from "@/types/types";
 import { ProductImages } from "./ProductImages";
-import { AddToCart } from "@/components/cart/AddToCart";
+import { AddToCart, type MissingChoice } from "@/components/cart/AddToCart";
+import { SizeGuideButton } from "@/components/common/SizeGuideButton";
+import { WhatsAppHelp } from "@/components/common/WhatsAppHelp";
 import {
   Accordion,
   AccordionContent,
@@ -16,15 +18,17 @@ import { resolveLang } from "@/libs/utils";
 import { formatPrice } from "@/lib/shop";
 import { useSoldOut, useUnits } from "@/lib/useSoldOut";
 import { stockKey } from "@/lib/stockKey";
-import { colorName, isCounted, isReadyMade, isUnique, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
+import { colorName, isCounted, isReadyMade, isUnique, photoFor, productOptions, MADE_TO_ORDER_DAYS, type ColorChoice } from "@/data/options";
 
 interface SingleProductProps {
   product: Product;
 }
 
-// With a single option there is nothing to choose, so it starts selected;
-// with several the customer has to pick (no silent default).
+// With a single option there is nothing to choose, so it starts selected; the
+// size is otherwise always the customer's choice (no silent default).
 const only = <T,>(list: T[]) => (list.length === 1 ? list[0] : null);
+
+const missingStyle = "-m-3 rounded-lg p-3 ring-2 ring-amber-400";
 
 export const SingleProduct = ({ product }: SingleProductProps) => {
   const { t, i18n } = useTranslation();
@@ -34,9 +38,29 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
   const counted = isCounted(product);
   const soldOut = useSoldOut().has(product._id);
   const units = useUnits(product._id);
-  const [selectedColor, setSelectedColor] = useState<string | null>(only(options.colors)?.id ?? null);
+  const [selectedColor, setSelectedColor] = useState<string | null>(
+    // The colour in the first photo, since that is the one on screen.
+    only(options.colors)?.id ?? Object.keys(product.photoColors ?? {})[0] ?? null,
+  );
   const [selectedSize, setSelectedSize] = useState<string | null>(only(options.sizes));
-  const [selectedThread, setSelectedThread] = useState<string | null>(only(options.threadColors)?.id ?? null);
+  const [selectedThread, setSelectedThread] = useState<string | null>(null);
+  const [threadOpen, setThreadOpen] = useState(false);
+  const [missing, setMissing] = useState<MissingChoice | null>(null);
+  const sizeRef = useRef<HTMLDivElement>(null);
+  const colorRef = useRef<HTMLDivElement>(null);
+
+  const askFor = (choice: MissingChoice) => {
+    setMissing(choice);
+    (choice === "size" ? sizeRef : colorRef).current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  const chooseSize = (size: string) => {
+    setSelectedSize(size);
+    setMissing((m) => (m === "size" ? null : m));
+  };
+  const chooseColor = (color: string) => {
+    setSelectedColor(color);
+    setMissing((m) => (m === "color" ? null : m));
+  };
 
   // Counted pieces: units left per colour/size (null until /api/stock answers).
   const unitsOf = (color: string | null, size: string) =>
@@ -55,6 +79,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
       return (
         <button
           key={color.id}
+          type="button"
           onClick={() => onSelect(color.id)}
           aria-label={label}
           aria-pressed={isSelected}
@@ -75,7 +100,7 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
     <div className="flex flex-col gap-10">
       <div className="flex flex-wrap justify-between gap-8">
         <div className="grow-999 basis-0">
-          <ProductImages product={product} />
+          <ProductImages product={product} first={photoFor(product, selectedColor)} />
         </div>
         <div className="sticky flex flex-col items-center justify-center w-full h-full gap-5 grow basis-600 top-8">
           <div className="w-full border border-solid rounded border-border-primary bg-background-secondary">
@@ -119,49 +144,80 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
               ) : null}
             </div>
             <div className="flex flex-col gap-5 p-5">
-              <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.size")}>
-                {options.sizes.map((size) => {
-                  const none = unitsOf(selectedColor, size) === 0;
-                  return (
-                  <button
-                    key={size}
-                    onClick={() => setSelectedSize(size)}
-                    aria-pressed={selectedSize === size}
-                    title={none ? t("productDetails.soldOut") : undefined}
-                    className={`flex items-center justify-center min-w-[3.5rem] border border-solid px-3 py-1.5 rounded transition duration-150 ease text-13 ${
-                      selectedSize === size
-                        ? "bg-white text-black border-white"
-                        : "bg-black border-border-primary hover:border-border-secondary"
-                    }${none ? " line-through opacity-50" : ""}`}
-                  >
-                    <span>{t(`sizes.${size}`, { defaultValue: size })}</span>
-                  </button>
-                  );
-                })}
-              </div>
-              <div className="flex flex-col gap-2.5">
-                {options.colors.length > 1 ? (
-                  <span className="text-sm text-[#A1A1A1]">
-                    {t("productDetails.color")}
-                    {selectedColor ? <span className="ml-2 text-white">{nameOf(options.colors, selectedColor)}</span> : null}
-                  </span>
-                ) : null}
-                <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.color")}>
-                  {swatches(options.colors, selectedColor, setSelectedColor)}
+              <div ref={sizeRef} className={`flex flex-col gap-2.5 ${missing === "size" ? missingStyle : ""}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-[#A1A1A1]">{t("productDetails.size")}</span>
+                  {options.sizes.length > 1 ? <SizeGuideButton blank={product.blank} /> : null}
                 </div>
+                <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.size")}>
+                  {options.sizes.map((size) => {
+                    const none = unitsOf(selectedColor, size) === 0;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => chooseSize(size)}
+                        aria-pressed={selectedSize === size}
+                        title={none ? t("productDetails.soldOut") : undefined}
+                        className={`flex items-center justify-center min-w-[3.5rem] min-h-11 border border-solid px-3 py-1.5 rounded transition duration-150 ease text-13 ${
+                          selectedSize === size
+                            ? "bg-white text-black border-white"
+                            : "bg-black border-border-primary hover:border-border-secondary"
+                        }${none ? " line-through opacity-50" : ""}`}
+                      >
+                        <span>{t(`sizes.${size}`, { defaultValue: size })}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {missing === "size" ? <p role="alert" className="text-sm text-amber-300">{t("products.no_size_message")}</p> : null}
+              </div>
+              <div ref={colorRef} className={`flex flex-col gap-2.5 ${missing === "color" ? missingStyle : ""}`}>
+                <span className="text-sm text-[#A1A1A1]">
+                  {t("productDetails.color")}
+                  {selectedColor ? <span className="ml-2 text-white">{nameOf(options.colors, selectedColor)}</span> : null}
+                </span>
+                {options.colors.length > 1 ? (
+                  <div className="flex flex-wrap gap-2.5" role="group" aria-label={t("productDetails.color")}>
+                    {swatches(options.colors, selectedColor, chooseColor)}
+                  </div>
+                ) : null}
+                {missing === "color" ? <p role="alert" className="text-sm text-amber-300">{t("products.no_color_message")}</p> : null}
               </div>
               {counted && left !== null && left > 0 && selectedColor ? (
                 <p className="text-xs text-[#A1A1A1]">{t("productDetails.unitsLeft", { count: left })}</p>
               ) : null}
               {options.threadColors.length > 0 ? (
                 <div className="flex flex-col gap-2.5">
-                  <span className="text-sm text-[#A1A1A1]">
-                    {t("productDetails.threadColor")}
-                    {selectedThread ? <span className="ml-2 text-white">{nameOf(options.threadColors, selectedThread)}</span> : null}
-                  </span>
-                  <div className="flex flex-wrap gap-2" role="group" aria-label={t("productDetails.threadColor")}>
-                    {swatches(options.threadColors, selectedThread, setSelectedThread, true)}
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-[#A1A1A1]">
+                      {t("productDetails.threadColor")}
+                      <span className="ml-2 text-white">
+                        {selectedThread ? nameOf(options.threadColors, selectedThread) : t("productDetails.threadAsPhoto")}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setThreadOpen((open) => !open)}
+                      aria-expanded={threadOpen}
+                      className="shrink-0 text-cyan-300 underline-offset-2 hover:underline"
+                    >
+                      {t(threadOpen ? "help.close" : "customize.edit")}
+                    </button>
                   </div>
+                  {threadOpen ? (
+                    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("productDetails.threadColor")}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedThread(null)}
+                        aria-pressed={!selectedThread}
+                        className={`rounded-full border px-3 py-1 text-xs ${selectedThread ? "border-border-primary" : "border-white bg-white text-black"}`}
+                      >
+                        {t("productDetails.threadAsPhoto")}
+                      </button>
+                      {swatches(options.threadColors, selectedThread, setSelectedThread, true)}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -173,16 +229,17 @@ export const SingleProduct = ({ product }: SingleProductProps) => {
               ) : (
               <AddToCart
                 product={product}
-                options={options}
                 selectedColor={selectedColor}
                 selectedSize={selectedSize}
                 selectedThread={selectedThread}
+                onMissing={askFor}
               />
               )}
             </div>
           </div>
+          <WhatsAppHelp message={`Olá, tenho uma dúvida sobre este artigo: ${product.translations.pt.name}`} />
           <div className="w-full" data-orientation="vertical">
-            <Accordion type="single" defaultValue="composition" collapsible>
+            <Accordion type="single" defaultValue={composition ? "composition" : "care"} collapsible>
               {composition ? (
                 <AccordionItem value="composition" className="border-b border-[#2E2E2E]">
                   <AccordionTrigger className="flex flex-1 items-center justify-between py-4 font-medium transition-all [&[data-state=open]>.lucide-chevron-down]:rotate-180 text-sm">

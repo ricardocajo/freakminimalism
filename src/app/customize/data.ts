@@ -177,8 +177,6 @@ export const prettyColorLabel = (raw: string) => {
     .replace(/Marinho/gi, "Marinho");
 };
 
-export const WHATSAPP_PHONE = "351963601750";
-
 export const VIEW_ORDER = ["Front", "Side", "Back"] as const;
 export type View = (typeof VIEW_ORDER)[number];
 
@@ -307,8 +305,6 @@ export const printProfileFor = (cat?: string, model?: string): PrintProfile => {
   if (cat === "QUEEN") return QUEEN;
   return ADULT;
 };
-
-export const DEFAULT_FRONT_AREA_ID = "frente-media";
 
 
 // Real print size (mm) of an area for a garment size.

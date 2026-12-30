@@ -3,7 +3,7 @@
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import { type CartItem } from "@/types/types";
 import { products } from "@/data/products";
-import { isUnique, isValidChoice } from "@/data/options";
+import { isUnique, isValidChoice, photoFor } from "@/data/options";
 import { MAX_CUSTOM_GARMENTS, MAX_PATCHES, priceCustom } from "@/app/customize/pricing";
 import { validateCustomSpec } from "@/app/customize/validate";
 import { customName } from "@/app/customize/describe";
@@ -89,7 +89,7 @@ function reconcile(item: CartItem): CartItem | null {
     // Always pull these from the catalog, never trust localStorage:
     price: product.price,
     discountPrice: product.discountPrice,
-    image: product.images[0] ?? item.image,
+    image: photoFor(product, item.color) ?? item.image,
     quantity: qty,
   };
 }

@@ -38,7 +38,12 @@ export interface Product {
   edition?: "unique" | "made-to-order" | "stock";
   /** BLANKS id in data/options.ts: sizes and colours come from that blank. */
   blank?: string;
-  /** Thread colours the customer may pick: "all", a list of THREAD_COLORS ids, or none. */
+  /**
+   * Colours seen in the photos, each with the photo that shows it: the only ones sold.
+   * Without it, a product made on a `blank` offers every colour of that blank.
+   */
+  photoColors?: Record<string, string>;
+  /** Thread colours the customer may pick instead of those in the photo: "all", a list of THREAD_COLORS ids, or none. */
   threadColors?: "all" | string[];
 }
 
@@ -81,7 +86,7 @@ export interface CartItem {
   discountPrice?: number;
   color: string;
   size: string;
-  /** THREAD_COLORS id, when the product lets the customer choose it. */
+  /** THREAD_COLORS id, when the customer changed it; absent means the thread colours of the photo. */
   threadColor?: string;
   image: string;
   quantity: number;
