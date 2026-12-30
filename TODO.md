@@ -29,10 +29,6 @@ a real payment can prove these:
 
 ## Decisions (you say yes, Claude does it)
 
-- [ ] **Site address:** the site lives at `www.freak-minimalism.com`, but the
-  sitemap, the canonical links and the Stripe return links use the address
-  without `www`, which redirects. It works, but Google prefers one address. Fix:
-  `NEXT_PUBLIC_SITE_URL` on Vercel with `www`, then redeploy.
 - [ ] **Prices in dollars on Stripe:** in some of the tests Stripe offered US
   dollars first, with a 4% conversion fee. It is Stripe's "Adaptive Pricing";
   it can be turned off in the Stripe dashboard so everyone pays in euros.
