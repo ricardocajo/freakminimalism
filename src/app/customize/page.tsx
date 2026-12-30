@@ -334,8 +334,9 @@ function Customizer({ draft }: { draft: Draft | null }) {
       loading={photos.loading}
       profile={profile}
       size={previewSize}
+      // Not on the colour step: the box would look like a choice already made.
       areas={chosenAreas
-        .filter(({ area }) => area.side === photos.photoSide)
+        .filter(({ area }) => step >= 2 && area.side === photos.photoSide)
         .map(({ area, choice }) => ({ area, designSrc: choice.design?.preview }))}
       approxBack={photos.approxBack}
       canChangeView={!!photos.src && (photos.hasViews || profile.areas.some((a) => a.side === "Trás"))}
